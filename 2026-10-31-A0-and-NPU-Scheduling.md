@@ -7,7 +7,7 @@
 | 项目 | 当前值 | 口径 |
 | --- | --- | --- |
 | 实验身份 | `SAEA-SLURP-STAGE3-L338-LEVER-COLUMN-FOLD-B-PHASE-WIDTH-V5-NPU-V1` | 当前 A0，保持运行，不重启、不迁移、不重放 |
-| 数据进度 | 约 **428 / 1,080** 行 | 仅计入持久化且完整渲染的 checkpoint 行 |
+| 数据进度 | 约 **427 / 1,080** 行 | 仅计入持久化且完整渲染的 checkpoint 行 |
 | 模型调用 | 约 8,108 次 | 审计字段，不能当作完成行数 |
 | 音频处理量 | 约 16,109.6 秒 | 审计字段 |
 | 有效效率 | 约 **38–39 秒/条**（约 93–95 条/小时） | 从已完成行和有效墙钟计算 |
@@ -25,13 +25,13 @@ A0 每行约 17 次模型 contact，但 native OpenJiuwen 路径使用 Python �
 
 ## 2026-10-31 受控停止与 successor 门禁
 
-按“实验效率优先、NPU 利用率优先”原则，当前低并发 A0 已受控停止，不再等待剩余约 7 小时。队列将该身份记录为 `FAILED/STOPPED`，原因是人工发出的 SIGTERM；这不是模型或评分失败。停止时已保留 **428 / 1,080** 个完整 checkpoint 行、约 8,108 次调用和 21,550.3 秒音频，原 attempt、checkpoint、receipt 和日志均不可覆盖。
+按“实验效率优先、NPU 利用率优先”原则，当前低并发 A0 已受控停止，不再等待剩余约 7 小时。队列将该身份记录为 `FAILED/STOPPED`，原因是人工发出的 SIGTERM；这不是模型或评分失败。停止时已保留 **427 / 1,080** 个完整 checkpoint 行、约 8,108 次调用和 21,550.3 秒音频，原 attempt、checkpoint、receipt 和日志均不可覆盖。
 
 公开 `main` 已包含显式 contact executor 修复（`4948f16c`）。在正式 successor 启动前必须完成：
 
 1. 正式 study 容器中的并发回归，确认 4/40/96 槽位无重复 slot、取消可排空、异常不重试；
 2. 新部署/新运行身份的 4 行诊断，记录端点 assigned/completed/inflight/error、逐卡利用率和实际秒/条；
-3. 诊断通过后从 checkpoint 读取器得到的 428 个已完成 sample ID，successor 只提交剩余 652 行；任何未知请求先核对 receipt 和账本，禁止盲目重放。
+3. 诊断通过后从 checkpoint 读取器得到的 427 个已完成 sample ID，successor 只提交剩余 653 行；任何未知请求先核对 receipt 和账本，禁止盲目重放。
 
 若修复版没有实测提升或未达到持续八卡任务满载，保留当前停止证据，不继续消耗 NPU 时间。
 
