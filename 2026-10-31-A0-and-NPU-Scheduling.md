@@ -41,6 +41,8 @@ A0 每行约 17 次模型 contact，但 native OpenJiuwen 路径使用 Python �
 
 完整行累计 7,259 次调用、19,367.59425 音频秒；原 attempt 总消耗为 8,108 次调用、21,550.3005 音频秒。差额 **849 次调用、2,182.70625 音频秒**没有形成完整行检查点，仍计入旧 attempt 成本；不能把 653 个未完成样本统称为“从未处理”。这不是最终评分或全部调用的持久化证明。
 
+恢复工程已合入 `main` [`6b683f6d`](https://github.com/chaosxingxc-orion/omni/commit/6b683f6d)：从固定 Git 前驱重建配置、核验源码差异、保持原模型/数据/方法/roster，恢复完整行并只派发缺失行；协调器拒绝复用 successor attempt。公开树容器回归 **101 passed**。这证明恢复路径及拒绝边界，不代表真实 successor 已运行；登记、供给与 FIT 前驱核对仍待完成。较宽的 native-episode 测试组在 37 分钟、2 项通过后人工中断，未记作整组通过。
+
 ## 断点续推与恢复规则
 
 每个实验按样本/步骤写入原子 checkpoint、attempt 状态和完成清单。SSH 中断只影响观察，不取消 detached guardian/runner；恢复时读取已有 checkpoint，跳过已完成行，只提交缺失行。未知请求结果先核对 receipt、请求账本和 checkpoint，不能自动重放。终态身份不可复活；工程修复必须创建 successor identity，并记录 predecessor、代码哈希、数据哈希和续推起点。
