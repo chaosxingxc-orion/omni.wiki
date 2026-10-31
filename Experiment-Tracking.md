@@ -9,8 +9,8 @@
 | Direct lock | TRAIN Fold B 1,080 行 | FINALIZED/PASS | 45.1178% | 完整官方评分 |
 | Direct aa | 同上 | FINALIZED/PASS | 45.6633% | 重复噪声估计 |
 | Direct ab | 同上 | FINALIZED/PASS | 45.2940% | 重复噪声估计 |
-| 初始 Agent A0 | 同上 | ABORTED；427/1,080 完整 checkpoint 行，653 行待 successor 续推 | 待完成 | 局部 checkpoint 非全量官方评分 |
-| Fold A 编码、检索准备 | TRAIN Fold A 1,080 行 | 已排队，等待 A0 和 paired read 成功 | 不适用 | 准备工作不是任务指标 |
+| 初始 Agent A0 | 同上 | ABORTED；427/1,080 完整 checkpoint 行，653 行待 successor 续推；共享读取器已验证 427 行可保留 | 待完成 | 局部 checkpoint 非全量官方评分 |
+| Fold A 编码、检索准备 | TRAIN Fold A 1,080 行 | 编码 1,080/1,080 已 SEALED/FINALIZED；检索接续待核对 | 不适用 | 编码约 1.72 秒/条，2 workers、32 CPU 核、0 NPU；外层退出 127 记录保留 |
 | 当前 A0 方法的 Fold A 评估 | TRAIN Fold A 1,080 行 | 独立准入、完整推理及六列诊断已入队，待上游 | 待运行 | 真实预检与推理尚未执行 |
 | TFRL | 首轮 625 条 construction rows | 等待 D0/A0 lock | 待运行 | 313/312 split，K=4，最多三轮 |
 | 最终三系统比较 | 全部 13,078 条 test | 方法冻结后执行 | 待运行 | 10,068 子集仅作补充 |
