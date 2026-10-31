@@ -165,6 +165,14 @@ A0 仍由原 detached runner（PID 2357443）和 campaign worker（PID 2357554�
 
 后续满载验收必须在新的、方法不变的 NPU identity 上完成：记录逐卡利用率时间窗（均值、低分位、空闲比例）、端点运行/等待请求、有效完成行和吞吐，并证明下一项已授权 NPU 任务能无间隙接续。当前 A0 不因调度观察而重启或修改；D0/A0 lock 之前不启动 TFRL。
 
+## 06:58 UTC：约束复核
+
+当前 A0 仍在原 `agent-phase-width-v5` 队列中运行；该身份、runner 和 worker 均未重启。它结束前不做迁移，避免重复模型调用。双队列实现已补充回归：NPU job 若等待 CPU queue 的终态文件会被配置校验拒绝，防止“CPU 分析完成后才允许下一项 NPU 实验”的串行依赖重新出现。
+
+后续新 NPU identity 使用独立 NPU queue，队列只放已授权且声明卡门禁的有效实验，并在当前实验结束前准备好下一项；CPU queue 独立消费已落盘 checkpoint、评分、诊断和基线锁定证据。CPU 分析可以按依赖有序执行，但不会阻塞 NPU queue 的任务供给。两条 queue 都由 detached guardian 管理，SSH 中断只影响观察，不取消任务，也不触发身份重放。
+
+这次回归只验证调度约束，没有声称当前八卡已满载。满载仍以实机窗口中的逐卡利用率、有效完成吞吐、端点运行/等待请求和无间隙任务接续共同验收。
+
 ## 06:46 UTC：NPU 实验队列与 CPU 分析队列解耦
 
 根据新的工程约束，后续调度采用两个独立的 detached queue family：NPU queue 只接收已授权、需要卡资源的模型实验；CPU queue 只接收 checkpoint 读取、官方评分、诊断、准备和基线锁定。CPU job 若声明 `requires_cards_free` 会在配置校验阶段被拒绝，NPU job 若没有卡门禁也会被拒绝，防止分析任务占用实验通道或实验任务绕过八卡资源门禁。
