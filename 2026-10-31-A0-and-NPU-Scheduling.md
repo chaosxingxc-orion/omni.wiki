@@ -11,7 +11,7 @@
 | 旧效率基线 | 约 **38–39 秒/条，93–95 条/小时** |
 | 资源 | **8 张 NPU、4 个 vLLM 实例、每实例 TP2**；旧任务停止后服务驻留，尚不能宣称恢复任务满载 |
 | 旧利用率 | 8 卡 AI 利用率均值约 **52%–57%**；观测窗口内 8 卡同时达到 90% 的比例为 0 |
-| 恢复状态 | 新 attempt 登记、admission、供给输出一致性及真实环境 preflight 已通过；后台队列已启动，新 attempt OPENED；截至 09:28:38 UTC 尚无模型请求 |
+| 恢复状态 | 新 attempt 登记、admission、供给输出一致性及真实环境 preflight 已通过；恢复推理已开始；09:31:20 UTC 四实例共有 95 个运行请求 |
 | 恢复后效率与 ETA | **待持续窗口实测**；不沿用旧任务剩余 7 小时估计，也不预先宣称 10 倍提速 |
 
 旧 A0 已按效率优先原则受控停止，attempt 为 **ABORTED**。原实验身份为 `SAEA-SLURP-STAGE3-L338-LEVER-COLUMN-FOLD-B-PHASE-WIDTH-V5-NPU-V1`；恢复使用同一 run 和新的 `attempt-slurp-l338-fold-b-generation-phase-width-v5-npu-v1-efficiency-rec1`。原记录、checkpoint 和成本不覆盖。
@@ -22,7 +22,7 @@
 
 显式线程池修复已合入公开 `main` [`4948f16c`](https://github.com/chaosxingxc-orion/omni/commit/4948f16c)，断点兼容及缺失样本派发代码已合入 [`6b683f6d`](https://github.com/chaosxingxc-orion/omni/commit/6b683f6d)。公开树容器针对性回归 **101 项通过**。较宽的 native-episode 测试组曾在 37 分钟、2 项完成后中断，不列为整组通过。
 
-真实恢复预检在研究树 `a0e915bd` 通过：**427 条保留、653 条续推、prepared artifacts 合格、readiness ready**。新供给与旧供给输出完全一致；模型、数据、方法和完整 roster 保持不变。旧租约已在保留 generation guard 和证据后核销；NPU 与 CPU 后台队列于 09:25:27 UTC 启动。09:28:38 UTC 新 attempt 为 OPENED、调用数仍为 0，尚处于启动准备，不能报告为满载。FIT 跨 attempt 分析衔接继续在独立工作树完成。
+真实恢复预检在研究树 `a0e915bd` 通过：**427 条保留、653 条续推、prepared artifacts 合格、readiness ready**。新供给与旧供给输出完全一致；模型、数据、方法和完整 roster 保持不变。旧租约已在保留 generation guard 和证据后核销；NPU 与 CPU 后台队列于 09:25:27 UTC 启动。09:31:20 UTC 四实例运行请求分别为 24、24、23、24，合计 95；8 卡瞬时 AI 利用率为 52%–63%，尚未满载。新完整样本尚不足以估计稳定吞吐与 ETA。FIT 跨 attempt 分析衔接继续在独立工作树完成。
 
 ## 断点与成本
 
@@ -42,3 +42,7 @@ A0 全量完成后先锁定 Direct/A0 首轮收益和稳定性，再做 TFRL（6
 本页原位刷新结果和资源、效率、ETA；历史过程通过 Git 版本及运行账本追踪。显存驻留、单实例繁忙和合成压测均不能替代真实样本吞吐与八卡利用率证据。
 
 当前调度限制：后台 CPU 分析已独立，但共享 campaign 命令仍等待其官方评分结束后才退出外层 NPU 队列；后续实验也尚未填满队列。完整的连续供给与评分解耦仍需完成，不能以启动两个 guardian 视为验收通过。
+
+## 并发判断修正
+
+每实例 24 并发不是已证明的吞吐最优点。历史 L32 的唯一拒绝原因是稳定阶段出现 waiting；当时 1,152 请求无错误、超时或抢占。该无等待门槛偏保守，不适合离线吞吐优先目标。当前服务上限为每实例 32，真实 L24 的 KV 使用约 10%–13%、无抢占，支持下一步比较 28/32。允许稳定有限排队，以完整样本吞吐及资源效率选档；32 以上须重验服务端上限。升档尚未执行。
