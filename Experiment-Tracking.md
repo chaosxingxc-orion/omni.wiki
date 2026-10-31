@@ -33,3 +33,9 @@
 - Adoption identity `SAEA-SLURP-FOLD-A-SPEECH-QUERY-CPU-ISOLATED-ADOPTION-V1` records `replayed=false`, zero added model/encoder contacts, CPU 32--63, and generation overlap. The failed outer wrapper identity remains preserved and is not retried. The queue marks that failed job disabled so its existing detached runner can continue after A0 without replay.
 - A0 phase-width-v5 remains live. Latest authoritative checkpoint: 5,317 calls, 273 complete checkpoint rows, 14,296.67 audio seconds; attempt remains `OPENED`. Four vLLM endpoints are healthy, with 8/6/8/10 running requests and zero waiting requests in the latest probe.
 - Eight-card acceptance remains open: all eight cards are occupied by our vLLM workers, but the latest AI utilization sample was `[48,60,65,65,50,53,57,57]%`. This demonstrates effective work on every card, not sustained full-load acceptance.
+
+## 2026-10-31 A0 live checkpoint update
+
+- The detached A0 campaign remains live under the original identity; no restart or replay occurred. At the latest read it had 5,537 calls, 14,893.36 audio seconds, 286 checkpoint lines, and 285 complete rows; the attempt remains `OPENED`.
+- The queue runner remains the single owner of the live A0 job. Its queue file contains the full 12-job continuation, while the state file intentionally exposes only the currently supervised A0 and its immediate paired successor until A0 reaches a terminal state. The runner will hot-reload the remaining jobs at the next scheduling boundary.
+- The latest npu2 card sample remains all eight cards owned, with AI utilization `[48,50,54,58,58,53,46,59]%`; the eight-card sustained-full-load gate remains open.
