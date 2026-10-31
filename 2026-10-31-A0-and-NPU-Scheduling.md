@@ -180,3 +180,11 @@ A0 仍由原 detached runner（PID 2357443）和 campaign worker（PID 2357554�
 两条队列拥有独立的 queue directory、runner lock、state 和 guardian。CPU 分析消费已经落盘的 durable evidence，不等待分析完成才允许 NPU queue 继续；NPU identity 仍按任务队列持续执行。终态队列只保留证据，不自动重试或重放 identity；SSH 只负责控制和观察，guardian/runner 继续 detached 运行。
 
 公开实现已推送到 `main`，提交为 `be72e57b`，入口为 `scripts/npu/dual_queue.py`，配置样例为 `scripts/npu/dual_queue.example.json`，离线测试 4 项通过。当前 A0 queue 不迁移、不修改，仍由原 runner 执行。
+
+## 07:15 UTC：CPU 并行准备的真实结果
+
+独立 Fold A CPU 编码在 A0 继续推理期间完成了 1,080 个 encoder contacts，使用 CPU 32–63，NPU hours 为 0，并生成 `SEALED` receipt。它证明 CPU/NPU 可以在资源隔离后并行推进。
+
+该队列身份随后因 wrapper 的路径拼写错误以 exit 127 结束；封存 receipt、输出和失败日志均保留，不能把它记为完整队列成功，也不能用同一身份重放编码。后续只允许基于 receipt 做只读 adoption，再进入 retrieval 输入准备。
+
+同时，队列 runner 暴露出热追加任务未立即写入 `state.json` 的持久化缺口。已在 `main` 的 `59fde5f2` 修复并增加 35 项队列回归；当前 A0 runner 不热更新，修复只用于新队列身份。
