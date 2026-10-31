@@ -1,12 +1,14 @@
 # A0、真实数据工程基线与后续优化
 
-更新：2026-10-31 22:42 UTC（Fold A最近硬件快照仍为22:33:24，十分钟观察器运行中）。真实500工程基准与完整1080条A0收益已锁定；首轮construction625/625官方评分完成。K4 vote相对lock下降0.4040pp，按预定门槛停止当前家族。
+更新：2026-10-31 23:24 UTC。真实500工程基准、Fold A/Fold B完整1080条A0结果与首轮construction625/625结果均已封存。K4 vote相对lock下降0.4040pp，按预定门槛停止当前家族。
 
 ## 当前结论
 
 真实500条的三组工程比较均已完成推理和官方评分。**本轮TP4-128最快：8卡、2实例、23.05分钟、2.766秒/条**。TP8-256耗时38.85分钟，吞吐没有收益，不追加384。选择依据是完整500条墙钟耗时；单轮结果不证明全局最优或统计显著优势。
 
 **完整Fold B首轮收益已锁定。** 1080/1080条A0官方SLU-F1为**73.2225%**、Intent为**85.3704%**；相对同名单Direct lock提升**28.1046/7.3148个百分点**。SLU-F1配对95%区间为**[+25.7315,+30.5277]个百分点**。历史427条、工程候选新增300条及接续353条逐条来源核验后统一评分；不平均子集F1。详见[完整锁定记录](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-a0-full1080-baseline-lock-zh.md)。
+
+**独立 Fold A 当前 A0 控制也已完成。** 1080/1080 条官方评分封存，SLU-F1 **73.3139%**、Intent **85.7407%**、Scenario **89.5370%**、Span-F1 **64.4628%**；8卡、2×TP4、每实例 `max_num_seqs=128`，生成封存 2773.60 秒（2.568 秒/条），2160 次调用，checkpoint 成本已对账。该结果是独立 Fold A 控制基线，不与 Fold B 混合平均，也不替代完整 13078 条 test。
 
 ## 精度、效率与资源
 
@@ -129,7 +131,7 @@ H1完整313条由修复后310条和3条历史上下文完整记录合并并完�
 
 [失败诊断与具体实验草案](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-next-method-plan-zh.md)；[Fold A真实配置准备结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-fold-a-confirmation-inputs-zh.md)。
 
-Fold A完整1080条任务已完成登记、现有S128服务核验、准入与共享预检，并于22:32:55 UTC建立独立后台启动记录。22:33:24 UTC观察：**0/1080条，8卡、2×TP4，生成容器存活，仍在启动准备**；两实例请求与八卡AI利用率均为0，暂无有效秒/条和ETA，不宣称满载或精度结果。每600秒观察，完整结果CPU导出已独立排队；102项登记验证测试、15项导出验证测试、2项观察器测试通过。原准备产物1080/1080及向量数值不变核验继续有效。
+Fold A完整1080条任务已完成登记、现有S128服务核验、准入与共享预检。生成任务已正常退出（terminal 0），checkpoint 1080/1080，CPU导出和官方评分成功完成。最终生成封存 2773.60 秒、2.568 秒/条，2160 次调用，分配卡时 6.164；该卡时是资源分配上界，不等于逐卡持续利用率。结果凭证为 `work/codex/fold-a-c2-verified-result-v1.json`，checkpoint SHA256 为 `23ddab92e0af05a207ac2ccd70a2e2efaf850b71401038f3bc1dbd84e3cf6bfc`。
 
 ## 不同证据方案的CPU准备结果
 
