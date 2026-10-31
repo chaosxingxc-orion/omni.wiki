@@ -164,3 +164,11 @@ A0 仍由原 detached runner（PID 2357443）和 campaign worker（PID 2357554�
 本次 `npu2` 实机复核中，四个 TP=2 vLLM 端点的运行请求为 13/4/8/7，等待请求均为 0；8 张卡 AI 利用率为 50%、49%、47%、45%、46%、60%、64%、63%。因此 8 卡均有有效计算和模型进程覆盖，但当前均值约 53% 且没有持续高利用率证据，仍不能宣称“8 卡任务满载”。显存驻留、端点存在或单个实例繁忙不计入满载证明。
 
 后续满载验收必须在新的、方法不变的 NPU identity 上完成：记录逐卡利用率时间窗（均值、低分位、空闲比例）、端点运行/等待请求、有效完成行和吞吐，并证明下一项已授权 NPU 任务能无间隙接续。当前 A0 不因调度观察而重启或修改；D0/A0 lock 之前不启动 TFRL。
+
+## 06:46 UTC：NPU 实验队列与 CPU 分析队列解耦
+
+根据新的工程约束，后续调度采用两个独立的 detached queue family：NPU queue 只接收已授权、需要卡资源的模型实验；CPU queue 只接收 checkpoint 读取、官方评分、诊断、准备和基线锁定。CPU job 若声明 `requires_cards_free` 会在配置校验阶段被拒绝，NPU job 若没有卡门禁也会被拒绝，防止分析任务占用实验通道或实验任务绕过八卡资源门禁。
+
+两条队列拥有独立的 queue directory、runner lock、state 和 guardian。CPU 分析消费已经落盘的 durable evidence，不等待分析完成才允许 NPU queue 继续；NPU identity 仍按任务队列持续执行。终态队列只保留证据，不自动重试或重放 identity；SSH 只负责控制和观察，guardian/runner 继续 detached 运行。
+
+公开实现已推送到 `main`，提交为 `be72e57b`，入口为 `scripts/npu/dual_queue.py`，配置样例为 `scripts/npu/dual_queue.example.json`，离线测试 4 项通过。当前 A0 queue 不迁移、不修改，仍由原 runner 执行。
