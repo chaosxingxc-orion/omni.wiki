@@ -18,3 +18,11 @@
 旧 Agent 部分运行已封存，不与当前 A0 混合。中间准备失败保留为工程诊断，不纳入效果表。TFRL 相对固定 A0 至少提升 1 个百分点且通过完整评估后才接受。
 
 [详细运行与工程记录](https://github.com/chaosxingxc-orion/omni/wiki/2026-10-31-A0-and-NPU-Scheduling)
+
+## 2026-10-31 main integration and eight-card utilization gate
+
+- Public code `chaosxingxc-orion/omni` `main` now includes commit `b6d69c35` (`feat: add one-shot Agent campaign coordinator`). The commit adds the campaign-family selector, one-shot full-campaign coordinator, repeat-custody and column-read modules, and their unit tests. It is pushed to `main`.
+- The coordinator is deliberately one-shot: each step writes an intent and terminal record, preserves partial evidence on failure, and refuses replay after an existing attempt or output directory. This matches the detached execution rule after SSH interruption.
+- A0 remains live and is not restarted. The independent CPU preparation attempt remains live and is not restarted. Current queue evidence still shows `agent-phase-width-v5` running `a0-campaign`; the independent CPU attempt is around 548/1080 contacts and has no terminal marker yet.
+- The eight-card requirement is an acceptance gate for effective work across cards. The latest npu2 watchdog sample shows cards 0--7 owned, with AI utilization `[60,69,47,64,59,52,63,51]%`; this proves participation but does **not** pass sustained full-load acceptance. CPU preparation does not count toward NPU utilization. Future queued NPU jobs must transition continuously and report per-card utilization over a sustained window before claiming full load.
+- Local pytest could not run because the publication host has no `pytest` executable. Python bytecode compilation and `git diff --check` passed. Run the targeted unit tests in the study development environment before the next code change.
