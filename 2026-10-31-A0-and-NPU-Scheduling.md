@@ -124,6 +124,10 @@ H1完整313条由修复后310条和3条历史上下文完整记录合并并完�
 
 68/625条获得正向credit（10.88%）；99条对照不稳定，337条无超越基线收益，121条无intent正确候选。经验库真实完成：H1为35示例/0规则，H2为32示例/1规则，合并库64示例/1规则；176次tokenizer请求、0新增生成。经验库产出不等于收益，不绕过停止条件。
 
+## 不稳定学习候选的完整625条审计
+
+复用原625条官方计数，新增模型/tokenizer/评分调用均0：439条至少一个aa/lock有意图或精确槽位错误，保留学习候选；其中94条有超过两次对照的候选对比，345条需诊断或补测；186条暂留回归评价。原99条不稳定样本全部保留，其中18条有对比；9条属于意图修正但槽位F1不变。共享P不能估计完整系统长期错误率，故确认统计难例和可发布新规则仍为0。原K4停止结论不改写。实现树54项、公开仓39项定向测试通过，原有测试集合不同。详见[方法与实物审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfrl-learning-method-zh.md)。
+
 ## 完整答案聚合筛查结果
 
 固定规则、+1pp SLU且Intent不下降的门槛均在首次评分前登记。完整625条一次官方CPU评分完成：SLU-F1 **67.7474%**、Intent **77.44%**；相对lock **+0.5434pp**，相对原vote **+0.9474pp**。未过门槛，停止该候选，不降低标准、不搜索新阈值，旧K4家族仍停止。
@@ -154,7 +158,7 @@ odd40 的625条真实construction供给审计已完成（625/625变化、0回退
 
 原始train标注的CPU审计：11514个唯一语句、60个意图、55个槽位类型，观察到432种意图—槽位关系；现有625条覆盖52个意图、43个槽位类型和144种实际关系。432也是观察统计，不是额外制定的官方合法性表。新难例名单尚未生成，没有新增模型调用。详见[难例数据契约](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfrl-hardset-contract-zh.md)。
 
-下一学习方案以ACE的generator/reflector/curator为参照，更新有来源和作用域的知识/消费规则，经过开发评价接纳或回滚，再应用于下一轮。现有模板distiller及64示例/1规则不能证明学习收益；知识消费优先目前是历史证据支持的待验证假设，当前BF16错误归因尚未完成。详见[方法、优化对象与RSI闭环](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfrl-learning-method-zh.md)。
+主学习算法明确采用[Training-Free GRPO](https://arxiv.org/abs/2510.08191)作为基线：组内轨迹与外部奖励→模型总结相对语义优势→模型提出经验库Add/Delete/Modify/Keep→下一轮实际应用。原文已核查，官方代码分支已定位，当前BF16适配闭环尚未执行。ACE作为上下文/经验库管理对照，不能将其存在等同于已实现RL。经验更新经过固定开发评价接纳或回滚。现有模板distiller及64示例/1规则不能证明学习收益；知识消费优先目前是历史证据支持的待验证假设，当前BF16错误归因尚未完成。详见[方法、优化对象与RSI闭环](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfrl-learning-method-zh.md)。
 
 8 卡持续满载目标尚未达成。
 
