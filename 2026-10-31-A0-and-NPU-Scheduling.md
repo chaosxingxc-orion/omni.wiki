@@ -319,3 +319,9 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 真实 500 条 TP4-128 结果继续作为当前候选工程基线：8 卡、2 个 TP4 实例、`max_num_seqs=128`、约 23.05 分钟、2.766 秒/条。该结果已封存且固定数据集不需要重跑。
 
 它仍标记为 `candidate-only`，因为缺少对应的 runtime receipt/session identity 对、detached smoke checkpoint 身份和连续逐卡任务利用率证明。历史逐卡采样不能证明 8 卡持续有效满载，synthetic width binding 也不能替代真实部署 profile。公开仓已同步机器可读审计 `61062a90`；后续只补身份和运行证据，不重复 500 条推理。
+
+## 2026-11-02：R01C CPU Preparation Provenance Bridge
+
+R01C 的 625 条 CPU-only preparation 已在 181 固定环境通过 provenance bridge validator。source identity、protocol hash、receipt hash、closure hash 和内容 pin 均保持原值，并绑定到独立的 TFRL-v2 NPU-port smoke identity。
+
+该审计为 `ready=true`，但 `generation_admitted=false`。它只证明来源可以安全绑定，不会铸造 root admission、修改 cell label、替代 deployment profile 或启动 NPU 请求。owner admission、真实 profile、cell repin/flip 和 detached smoke checkpoint 仍是后续门禁。公开仓记录为 `cbda5815`。
