@@ -1,6 +1,6 @@
 # A0、真实数据工程基线与后续优化
 
-更新：2026-10-31 23:35 UTC。真实500工程基准、Fold B完整1080条首轮收益和 Fold A 完整1080条 A0 结果已锁定；首轮 construction625/625 官方评分完成。K4 vote 相对 lock 下降0.4040pp，按预定门槛停止当前家族。
+更新：2026-11-01 00:07 UTC。真实500工程基准、Fold B完整1080条首轮收益和 Fold A 完整1080条 A0 结果已锁定；首轮 construction625/625 官方评分完成。K4 vote 相对 lock 下降0.4040pp，按预定门槛停止当前家族。
 
 ## 当前结论
 
@@ -34,9 +34,11 @@
 
 从SLURP train Fold B的1080条按固定种子无放回抽取500条，500个ID和500个音频哈希均不同。17:59再次复核三个执行目录，dataset文件哈希完全相同，媒体路径均登记为真实录音；[逐配置核验记录](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-real500-dataset-identity-audit.json)保存计数和哈希，不公开原始数据。跨配置共用名单用于配对比较；配置内不重复样本制造并发。 “相同500条”指各配置共用500条不同真实录音，绝非重复同一条合成样本。抽样不读取答案、正确率或历史完成状态。
 
+TFRL construction 使用另一份真实无放回 roster：H1 为313条、H2为312条，合计625条唯一的 `slurp:train` 录音，两个半组无重叠。每条候选共享真实音频和上下文是配对归因设计；这不增加独立样本数，也不能把候选调用成本当作自然分布成本。正式精度、token 和成本只从真实请求收据汇报；合成负载只保留为容量压测记录。完整规则见[真实采样数据与成本估计口径](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-real-sampled-data-policy-zh.md)。
+
 真实音频→检索/上下文→本次P感知→本次S求解→解析/断点。允许自然公共前缀缓存，不重放历史P答案。此前合成轨迹只保留为压力诊断，撤回据此锁定48并发及外推真实成本的结论。后续真实K4采样计划也已移除合成吞吐、token及卡时预测，保留精确调用数和音频量；耗时须由对应真实流程测量。原计划保留归档，修正有独立哈希记录。
 
-500条是每组整机总数，96/128/256指每实例最大并发序列，`max_num_batched_tokens=2048`。当前抽样不代表完整test长尾；训练分布工程测量不代替最终13078条测试集评估。
+500条是每组整机总数，96/128/256指每实例最大并发序列，`max_num_batched_tokens=2048`。当前抽样来自 Fold B 子集，不保证代表完整训练集或 test 的音频时长、上下文长度及任务长尾；训练分布工程测量不代替最终13078条测试集评估。后续消耗预测须用对应真实智能体流程的调用、token 和延迟测量，不能从重复输入或两调用基准直接外推。
 
 ## 单条样本耗时拆解
 
@@ -120,18 +122,13 @@ H1完整313条由修复后310条和3条历史上下文完整记录合并并完�
 
 新增模型/tokenizer调用0，复用已有候选；这不表示部署成本为0，方法仍依赖四次候选求解。无独立系统增益或新效率结论。67项相关测试通过。[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-whole-answer-result.json)。
 
-## 下一阶段与未完成项
+## 当前状态与下一阶段
 
-1. 完整625条诊断完成：20条有正确Intent候选却被投票丢失，77条候选优于lock但投票未兑现，59条增加错误槽位。完整答案聚合筛查已完成625条，仍未过门槛；不同证据候选仍在设计。诊断使用gold的候选最优值只能描述潜力，不是在线路由。
-2. Fold A1080编码、检索派生及当前两调用A0配置已实际准备，0重复编码；原示例池语句级重叠0，9354个facet/value及向量覆盖通过。agreement已完成1080/1080条，当前两调用A0评估基线已实际派生并保持held；仍需选定服务绑定、独立供给及正式评估登记预检。Fold A有历史使用记录，不称为未接触数据。
-3. 方法冻结后完整评测13078条test；尚无TFRL系统收益或RSI完成结论。
-4. 已有逐行持久断点、脱离SSH运行与600秒观察；contact/branch级接续、主机重启自动恢复仍未完成。生成释放后异步交接已实现测试，尚未在后续真实推理部署验证。
+Fold A A0 已终态完成 1080/1080：2,160 次真实调用，生成封存 2,773.597 秒（2.568 秒/条），SLU-F1 73.3139%，Intent 85.7407%；完整成本和 checkpoint 凭证已封存。最近一次远端服务核验为 2026-11-01 00:01 UTC，两个 TP4 服务容器仍在运行；该检查未确认活跃生成或逐卡利用率，不能据此断言 8 卡空闲或持续满载。
 
-[完整七列结果、成本与下一阶段方案](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-first625-result-and-next-plan-zh.md)。工程实现详情保留在仓库历史报告，本页只原位维护结果及当前状态。
+odd40 仍处于真实运行时准入阶段。625 条真实 construction 的供给审计已完成（625/625 变化、0 回退），但尚未产生 B 候选答案、FIT、生成、评分或系统收益。下一步完成候选与裁决的运行时集成、完整预算编译及 FIT、登记和准入检查，再将 625 条真实任务放入后台队列。CPU 评分和成本审计与 NPU 推理异步执行，观察周期约 600 秒。
 
-[失败诊断与具体实验草案](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-next-method-plan-zh.md)；[Fold A真实配置准备结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-fold-a-confirmation-inputs-zh.md)。
-
-Fold A完整1080条任务已经终态封存：**1080/1080，剩余0，ETA 0**。生成阶段为 8 卡、2×TP4、每实例 `max_num_seqs=128`，2160 次调用，生成耗时 2773.60 秒（2.568 秒/条）。checkpoint 与官方评分 identity check 均通过。末次硬件采样为请求清空后的终态，故这里仅报告资源配置和已观测利用率，不把 8 卡分配解释为持续满载。
+首轮 odd40 必须相对同轨迹 A 达到官方 SLU-F1 +1pp 且 Intent 不下降；否则停止，不搜索阈值。方法冻结并完成独立 Fold A 配对确认后，才运行完整 13,078 条 test。
 
 ## 不同证据方案的CPU准备结果
 
@@ -139,6 +136,5 @@ Fold A完整1080条任务已经终态封存：**1080/1080，剩余0，ETA 0**。
 
 新方案固定为原始证据答案 A 与替代证据答案 B，答案相同时交付 A，不同时最多一次受约束 A/B 裁决；非法选择回退 A，不拼接实体。odd40 供给策略已完成 625 条 CPU 审计，0 回退，真实运行时仍需完成候选配置登记、FIT、准入和断点验证。A 兼作 lock，保留 A/A，正常预算为每条 4–5 次调用；旧 K4 与完整答案 medoid 方案保持停止。[设计与完整审计结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-next-method-plan-zh.md)。
 
-## 容量筛选完成（暂定）
 
-四实例合成筛选已完成：L24 384请求/658.925秒/2098请求每小时/1153输出tokens每秒；L28 384请求/686.479秒/2014请求每小时/1226输出tokens每秒；L32 384请求/518.182秒/2668请求每小时/1580输出tokens每秒。三档均0错误、0超时、0抢占；KV峰值分别41.5%、52.8%、58.5%，等待峰值6、8、3。L32为当前暂定候选，尚未锁定：各档内容种子不同，旧筛选存在静态线程尾部，且都是合成请求。下一步用动态队列、相同工作负载重复，并在真实缺失roster续推中核验。
+[当前任务状态、决策与下一阶段计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md)
