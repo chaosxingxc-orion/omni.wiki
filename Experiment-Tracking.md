@@ -2,7 +2,7 @@
 
 ## 2026-11-02：三队列 live runner 接入桥
 
-公开 `main` 提交 `3fdb1f0c0` 新增默认关闭的 `QueuePipelineBridge`。它把现有 `NodePipelineCoordinator` 的 prepare、model contact 和 terminal callback 映射到 durable 三队列 checkpoint，并强制同一 member 的阶段依赖只能在前一阶段 observed 后解锁；未知、重复或乱序事件沿用 fail-closed 语义。未注入 bridge 时旧 runner 路径保持不变，因此没有改变既有实验配置或请求顺序。新增 bridge 单测和纯 Python smoke 通过；尚未在 live NPU runner 启用，也没有新增模型调用。
+公开 `main` 提交 `3fdb1f0c0` 新增默认关闭的 `QueuePipelineBridge`，后续 `8aa21a55e`、`0d0992f81` 修正并验证跨轮次单调 stage 身份。它把现有 `NodePipelineCoordinator` 的 prepare、model contact 和 terminal callback 映射到 durable 三队列 checkpoint，并强制同一 member 的阶段依赖只能在前一阶段 observed 后解锁；未知、重复或乱序事件沿用 fail-closed 语义。未注入 bridge 时旧 runner 路径保持不变，因此没有改变既有实验配置或请求顺序。新增 bridge 单测和纯 Python smoke 通过；尚未在 live NPU runner 启用，也没有新增模型调用。
 
 ## 2026-11-02：CPU-only evidence-card 消费端
 
