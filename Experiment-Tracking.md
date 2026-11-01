@@ -24,6 +24,7 @@ dry-run 的 fail-closed 单测已合入 main `a31c9831`，181固定镜像综合�
 三队列解耦仍未准入：现有 node-pipeline 只有 CPU prepare worker 与模型 contact barrier。一次 ready FIFO 改造在181固定镜像原生流水线测试中约3分钟未终态，已撤销且未影响运行树；阻塞记录已发布（main `00b7c1c2`）。后续必须先设计显式状态机、取消排空、prefix/实例亲和和 checkpoint 恢复，再重新验证，不能把简单 pending 扫描替换称为三队列完成。
 隔离的三队列状态机原型已完成并公开（main `b3c774ad`）：明确 prepare/ready/generation、P→S 依赖、FIFO、实例/prefix 亲和、draining 取消语义和 checkpoint/restore；181 固定镜像纯 CPU 测试3项通过。原型尚未接入 live runner，仍需 fake callback 和小批量 smoke 验证后才能替换现有 barrier。
 三队列接入前的 fake-callback 合同测试已补齐并公开（main `adbf7263`）：覆盖 FIFO、P→S 依赖、实例/prefix 亲和、取消后的 draining、checkpoint/restore 及重复 settle 拒绝；181 固定镜像测试5项通过。该测试仍是隔离 CPU 验证，不代表 live runner 或 NPU 吞吐已经改变。
+随后修复了原型的依赖完整性（main `cd6fcdb0`）：每个 S job 现在必须绑定已提交的更早阶段 P job，P 只有进入 `observed` 后才允许 S 完成 prepare；checkpoint/restore 同时校验依赖存在与阶段顺序。固定镜像队列测试仍为5项通过，live runner 尚未替换。
 
 监控已补充逐加速卡利用率证据并公开（main `8807d8e8`）：每轮只执行一次 `nvidia-smi`/`npu-smi`，保留设备 ID、利用率、显存和功耗，再从同一轮数据派生兼容的聚合字段；设备读取失败会明确记录为空，不把“已分配”写成“满载”。固定 181 镜像相关回归 46 项通过。真实 8 卡持续有效满载仍未有运行证据，下一次受控 smoke 必须报告逐卡样本、有效占用时间和空闲尾部。
 
