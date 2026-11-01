@@ -296,4 +296,4 @@ TFRL-v2 bank 的 CPU 准入诊断已推送主仓 `0b0d0247`。当前 `bank-relea
 
 主仓 `5c30ceb6` 已推送 `main`：readiness checker 新增显式 `--data-root`，按 rails 的 canonical compact JSON 口径校验 receipt hash，并逐项重验 exemplar/rule 文件字节哈希、内容哈希、token 计量和 receipt schema。H1、H2、union 当前均为 `ready=true`；canonical receipt hash 分别为 `98959ae998cecbaf328ef07e8d1b4416bf090298fd0107ab1908bab3bed0cc57`、`d6eecb62a2e76b31fd49f8737c53cca99ce7fb99fbe16841beff03f3b011ccef`、`c62a0b442189647c98ce4addd59a4e48983f7d9a04431c76f480826de533f9c3`。该结果只证明 bank 资产完整且可验证，不代表 TFRL flight 已准入或已经产生收益。
 
-整条 flight 仍保持 held：五个 TFRL 配置的 R01C 前置准备 pin 仍有 zero sentinel，且固定 `agentic-rl-ascend-verl:20261029` 镜像导入 rails 时暴露 `SlurpOntology.actions_by_scenario` 的 Python 3.11 dataclass 默认值兼容问题。该工程阻塞修复、deployment profile、root admission 和 detached 4-row smoke 仍需完成后，才允许把 smoke 放入队列；当前 181 仍只有两个 TP4 驻留服务，没有活跃实验，不能宣称八卡任务满载。
+整条 flight 仍保持 held：五个 TFRL 配置的 R01C 前置准备 pin 仍有 zero sentinel。固定 `saea-base:20261030-naturalend-v1` 镜像中的 rails 已可正常导入并返回 `rails_declared`；`112b87d2` 修复了 Python 3.11 对空映射 dataclass 默认值的兼容问题，未改变数据或实验逻辑。deployment profile、root admission 和 detached 4-row smoke 仍需完成后，才允许把 smoke 放入队列；当前 181 仍只有两个 TP4 驻留服务，没有活跃实验，不能宣称八卡任务满载。
