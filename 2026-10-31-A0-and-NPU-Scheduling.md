@@ -325,3 +325,17 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 R01C 的 625 条 CPU-only preparation 已在 181 固定环境通过 provenance bridge validator。source identity、protocol hash、receipt hash、closure hash 和内容 pin 均保持原值，并绑定到独立的 TFRL-v2 NPU-port smoke identity。
 
 该审计为 `ready=true`，但 `generation_admitted=false`。它只证明来源可以安全绑定，不会铸造 root admission、修改 cell label、替代 deployment profile 或启动 NPU 请求。owner admission、真实 profile、cell repin/flip 和 detached smoke checkpoint 仍是后续门禁。公开仓记录为 `cbda5815`。
+
+## 2026-11-02：Dense synthesis H2 终态
+
+Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请求收到响应；8 卡、2 个 TP4 实例。generation **1634.302 秒（5.238 秒/条）**，campaign **1750.358 秒（5.610 秒/条）**，总 tokens **8,887,887**。
+
+| 分支 | Intent | SLU-F1 | 结论 |
+| --- | ---: | ---: | --- |
+| learned | 76.9231% | 66.7400% | 候选 |
+| lock | 78.5256% | 66.0671% | 固定对照 |
+| learned−lock | −1.6026pp | +0.6729pp | 未通过门槛，不晋升 |
+
+配对 bootstrap 95% 区间：SLU-F1 **[-1.3783,+2.7697]pp**，Intent **[-3.5256,+0.3205]pp**；候选接受标志为 false。该结果属于开发集比较，未用于最终 13,078 条 test。终态明确 `continuous_full_utilization_verified=false`：8 卡是分配资源证据，不能报告为持续满载。
+
+[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-full-result-zh.md) · [成本](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-cost-timing.json) · [归档核验](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-archive-verification.json)
