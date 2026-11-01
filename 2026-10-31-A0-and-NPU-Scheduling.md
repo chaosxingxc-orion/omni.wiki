@@ -224,3 +224,10 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 
 
 来源校验局部提速已测：真实308调用祖先验证35.0417秒→2.8535秒，CPU35.0382秒→2.8527秒，batch哈希310→2次，输出操作和来源证明逐字节一致，新增模型调用0。31项恢复/来源测试通过。只复用函数内不可变对象摘要，不跳过科学校验；约12.28倍是单次来源验证改善，不是整场实验加速，当前H2不热改。[完整证据](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-custody-verification-efficiency-zh.md)。
+
+
+## 尚未落地的效率改进
+
+优先推进CPU准备/FIT与生成槽位分离、兼容任务的实例资源队列、规则构建前置校验；其次复用同次来源验证与长期CPU worker、按学习阶段控制实际输出长度。encoder结果缓存和前缀亲和调度先实测。原始数据已固定共享、SHM和自然前缀缓存已有、FIT有界并发已实现；这些不重复计为待开发。局部来源验证12倍改善已实现，下一执行树部署，不代表全实验12倍。
+
+[优先级、证据、实施边界与验收](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-efficiency-backlog-zh.md)。
