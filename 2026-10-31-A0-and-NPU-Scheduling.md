@@ -221,3 +221,6 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 有界综合10条规则通过容量封存，但H1来源审计发现类型混用、事实查询条件丢失、日期合并冲突等具体问题；部分错误已在组更新阶段发生，不能全部归责最终压缩。审计只读H1，无新模型调用，不读取当前H2/test，也不修改冻结候选。当前H2继续完整评估。
 
 下一构建实验将保留同一原始提议、消费和其他组件，补齐适用范围、触发条件、动作、例外及支持来源；结构合法不冒充语义正确，未消解冲突不直接成为硬规则。[来源审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-dense-construction-audit-zh.md) · [方案与验收](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-evidence-conditioned-memory-next-protocol-zh.md)。
+
+
+来源校验局部提速已测：真实308调用祖先验证35.0417秒→2.8535秒，CPU35.0382秒→2.8527秒，batch哈希310→2次，输出操作和来源证明逐字节一致，新增模型调用0。31项恢复/来源测试通过。只复用函数内不可变对象摘要，不跳过科学校验；约12.28倍是单次来源验证改善，不是整场实验加速，当前H2不热改。[完整证据](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-custody-verification-efficiency-zh.md)。
