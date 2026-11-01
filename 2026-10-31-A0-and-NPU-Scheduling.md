@@ -289,3 +289,11 @@ TFRL-v2 bank 的 CPU 准入诊断已推送主仓 `0b0d0247`。当前 `bank-relea
 组合 CPU 回归在设置 `PYTHONPATH=scripts/npu` 后共 **60 项通过**，覆盖队列断点续推、双队列、守护、卡利用率、bank readiness、队列进度摘要、TFRL 难例选择和观测契约。bank readiness 仍按 fail-closed 规则拒绝，不能启动 TFRL-v2 smoke。
 
 181 当前只有两个 `real500-tp4` 常驻服务，没有运行中的 H2、TFGRPO 或 capacity 实验。服务驻留不计为 NPU 任务满载；下一次 NPU 实验仍需在固定真实数据和完整 bank 凭证就绪后，通过 detached queue 准入。
+
+## 2026-11-02：真实 TFRL-v2 bank 凭证完成绑定
+
+181 上发现的 root-owned current-seed bank 已通过固定镜像只读核验。只将三份 `bank-receipt.json`、六份 bank 内容文件和 `complete.json` 复制到用户可读的受控 data-root staging；raw trajectory、credit、contrast-pairs 和 source-row 文件继续留在受限目录，不进入公开仓库。
+
+主仓 `5c30ceb6` 已推送 `main`：readiness checker 新增显式 `--data-root`，按 rails 的 canonical compact JSON 口径校验 receipt hash，并逐项重验 exemplar/rule 文件字节哈希、内容哈希、token 计量和 receipt schema。H1、H2、union 当前均为 `ready=true`；canonical receipt hash 分别为 `98959ae998cecbaf328ef07e8d1b4416bf090298fd0107ab1908bab3bed0cc57`、`d6eecb62a2e76b31fd49f8737c53cca99ce7fb99fbe16841beff03f3b011ccef`、`c62a0b442189647c98ce4addd59a4e48983f7d9a04431c76f480826de533f9c3`。该结果只证明 bank 资产完整且可验证，不代表 TFRL flight 已准入或已经产生收益。
+
+整条 flight 仍保持 held：五个 TFRL 配置的 R01C 前置准备 pin 仍有 zero sentinel，且固定 `agentic-rl-ascend-verl:20261029` 镜像导入 rails 时暴露 `SlurpOntology.actions_by_scenario` 的 Python 3.11 dataclass 默认值兼容问题。该工程阻塞修复、deployment profile、root admission 和 detached 4-row smoke 仍需完成后，才允许把 smoke 放入队列；当前 181 仍只有两个 TP4 驻留服务，没有活跃实验，不能宣称八卡任务满载。
