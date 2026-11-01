@@ -277,3 +277,15 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 ## TFRL-v2 bank 准入诊断（2026-11-02）
 
 TFRL-v2 bank 的 CPU 准入诊断已推送主仓 `0b0d0247`。当前 `bank-release-v1.json` 的 H1、H2 和 union 三份 release 均为 `ready=false`，每份有 7 个阻塞项：receipt zero hash、未完成 `vllm-tokenize` 计量、exemplar/rule hash 缺失、token count 未测量及 receipt artifact 不存在。诊断工具 fail-closed，不创建伪造 bank；真实审计结果见 [bank readiness JSON](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-02-tfrl-v2-bank-readiness.json)。完成固定镜像内真实 distillation 和 tokenizer 计量前，不安排 TFRL-v2 smoke 或大规模 NPU。
+
+## 2026-11-02：工程效率与 TFRL CPU 修复
+
+公开 `main` 已新增并推送：
+
+- `66d93356`：队列 `progress_summary()` 只读解析持久化 `state.json`，汇报完成量、剩余量、吞吐、等待时长和 ETA；不触发 NPU 探测、进程探测或模型调用。3 项针对性测试通过。
+- `e61301ed`：开发集难例选择器仅消费开发集失败率，按原始数据中实际出现的 intent-slot 关系做确定性覆盖；不构造笛卡尔积、不读取 test 标签、不产生模型调用。3 项单测通过。
+- `03d343dd`：增加向后兼容的 normal/debug 观测契约 fail-closed 校验，不替换既有 stage_timing 字段。3 项标准库单测通过。
+
+组合 CPU 回归在设置 `PYTHONPATH=scripts/npu` 后共 **60 项通过**，覆盖队列断点续推、双队列、守护、卡利用率、bank readiness、队列进度摘要、TFRL 难例选择和观测契约。bank readiness 仍按 fail-closed 规则拒绝，不能启动 TFRL-v2 smoke。
+
+181 当前只有两个 `real500-tp4` 常驻服务，没有运行中的 H2、TFGRPO 或 capacity 实验。服务驻留不计为 NPU 任务满载；下一次 NPU 实验仍需在固定真实数据和完整 bank 凭证就绪后，通过 detached queue 准入。
