@@ -172,7 +172,7 @@ H1新P/S完整313/313已封存：SLU-F1 **66.5031%**、Intent **75.7188%**，严
 CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号、正文与顺序不变，经验增量5642→2177 tokens，节省3465（61.414%）。内部ID和来源保持完整。三臂后继比较长ID/短ID/lock，完整H2 312条、正常1248请求；固定顺序不作因果延迟结论。37项定向及97项模板/journal测试通过，独立执行树23项测试及stage/CPU准备/注册/准入通过，三臂生成容器已后台启动；固定312条、正常1248请求，8卡/2×TP4，目前无完整结果或可靠ETA，不声称效果。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-cost-audit-zh.md)。
 
 
-独立Astra审查已满足启动条件，但派发尚无实际报告。继续检查两条RSI路线的困难集选择、全错组信号、知识构建/消费归因、跨轮策略版本、LoRA rollout/log-prob一致性及多模态回归。没有生产权重LoRA训练或已确认的TFRL增益。
+独立Astra审查已满足启动条件，但派发尚无实际报告。2026-11-01 12:10 UTC再次显式指定 `gpt-6-astra`、`fork_turns=none`，提交源码 `07f0886c` 与46项哈希证据。子任务结束时仅返回仓库规则确认，核查报告与issues文件均不存在；因此没有完成独立审查，原因尚不能确定。不自动反复派发，不以主线程分析替代Astra结论。当前三臂实验保持后台执行。继续检查两条RSI路线的困难集选择、全错组信号、知识构建/消费归因、跨轮策略版本、LoRA rollout/log-prob一致性及多模态回归。没有生产权重LoRA训练或已确认的TFRL增益。
 
 ## 备用方案与 CPU 准备
 
