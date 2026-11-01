@@ -14,7 +14,7 @@
 
 **评估结论：8×64GB Ascend值得验证注意力LoRA，但尚未训练、没有新增精度收益。** 本地Qwen3-Omni约31.72B参数，BF16权重59.08GiB；文本注意力rank16约1337万可训练参数，仍需分片、反向激活及训练/推理权重同步。verl已有Ascend、MoE和LoRA相关支持，但本次核查未找到Ascend+Qwen3-Omni音频+LoRA+在线RL的完整已验证组合。
 
-正确轨迹SFT需要可靠监督；GRPO不要求预先全是正确轨迹，但同一输入下需要奖励可区分的当前策略采样。旧K4不同提示、共享P的候选不能直接当标准GRPO训练组；全错/全对二值奖励组没有组内任务优势。优先验证S求解阶段adapter，保留P和知识配置，然后比较SFT与GRPO；冻结模型TFRL单独保留。训练资源效率和收益需实测，不能用A0推理2.766秒/条外推。
+正确轨迹SFT需要可靠监督；GRPO不要求预先全是正确轨迹，但同一输入下需要奖励可区分的当前策略采样。当前seed-only K4实际使用相同提示/证据、仅改变种子并共享P；可作为固定P条件下的S学习资料，不能冒充独立全流程P/S组，也不能跳过策略概率及版本核验直接送入在线GRPO；全错/全对二值奖励组没有组内任务优势。优先验证S求解阶段adapter，保留P和知识配置，然后比较SFT与GRPO；冻结模型TFRL单独保留。训练资源效率和收益需实测，不能用A0推理2.766秒/条外推。
 
 详见[资源、轨迹要求、兼容性和分阶段方案](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-verl-lora-feasibility-zh.md)。本文为可行性评估，没有变更部署或启动权重训练。
 
@@ -167,6 +167,8 @@ odd40 的625条真实construction供给审计已完成（625/625变化、0回退
 原始train标注的CPU审计：11514个唯一语句、60个意图、55个槽位类型，观察到432种意图—槽位关系；现有625条覆盖52个意图、43个槽位类型和144种实际关系。432也是观察统计，不是额外制定的官方合法性表。固定来源隔离候选池现已生成：train11514语句减知识来源8729、Fold A/B2160，恰好只剩旧625条；保持知识基线与隔离时无法额外补抽。439条观察错误候选覆盖50意图、40槽位、133实际关系，已生成不可变成员表及缺失观测队列；统计确认难例仍0。固定439条A0独立观察配置现已集成、首阶段上下文439/439准备完成，复用原625条数据；正常878次生成、含回退上限1756次、FIT上限878次。配置仍held，真实推理0/439，无新吞吐或ETA，实际登记与队列交接尚未完成。没有新增模型调用。详见[难例数据契约](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfrl-hardset-contract-zh.md)。
 
 主学习算法明确采用[Training-Free GRPO](https://arxiv.org/abs/2510.08191)作为基线：组内轨迹与外部奖励→模型总结相对语义优势→模型提出经验库Add/Delete/Modify/Keep→下一轮实际应用。原文已核查，官方代码分支已定位，当前BF16适配闭环尚未执行。ACE作为上下文/经验库管理对照，不能将其存在等同于已实现RL。经验更新经过固定开发评价接纳或回滚。现有模板distiller及64示例/1规则不能证明学习收益；知识消费优先目前是历史证据支持的待验证假设，当前BF16错误归因尚未完成。详见[方法、优化对象与RSI闭环](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfrl-learning-method-zh.md)。
+
+封存seed-only K4请求与官方评分审计现已完成：625条、3750次Solver请求来源与相同输入/种子策略通过核验；s1–s4二值奖励混合组100条（H1 52、H2 48），全错363、全对162。可优先使用已有混合组进行共享P的S阶段TF-GRPO适配，按半组隔离学习/开发；尚未执行经验更新或证明收益。新增模型、tokenizer、评分调用均0。
 
 8 卡持续满载目标尚未达成。
 
