@@ -237,3 +237,9 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 公开仓 `main` 已提交并推送 `0f011608`、`6cec43c4`。双队列 coordinator 写入 `state.json` 时现在会先刷新并同步临时文件，再原子替换并同步父目录；启动 guardian 前先持久化 `launching` 意图，拿到 PID 后才发布 `started`，恢复时遇到未知启动会拒绝重放。新增回归测试确认状态可读、无临时文件残留且未知启动被拦截。完整队列/监控回归 **48/48** 通过。该修复只提高 SSH 中断、进程退出或主机重启后的恢复可信度，没有启动新的 NPU 实验，也没有改变服务配置。
 
 2026-11-02 运行态复核：181 上仍只有两个驻留 TP4 vLLM 服务，没有学习任务进程；八卡显存驻留和瞬时 AICore 约 83%–93% 不能作为实验满载证据。下一实验需先完成 CPU 准备/FIT/生成队列解耦的验收，再按固定真实数据集从新执行树准入；未知请求、历史成本和现有 checkpoint 保持不变。
+
+## 2026-11-02：完整 Test 准入审计
+
+完整名单 `SLURP-TEST-FULL-13078-V1` 已核验为 `FROZEN`：13,078 条录音、2,974 个 utterance、36,911.9388 秒音频，完整 split 按 ID 排序且当前 contacts 为 0；disjointness receipt 为 `CLEAN`。用户已明确此前 test 采样汇报没有用于调优，因此该完整 test 仍可使用。审计结果已发布到代码仓的[机器可读结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-02-fulltest-admission-audit.json)和[中文说明](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-02-fulltest-admission-audit-zh.md)，提交 `ed2bb570`。
+
+当前准入结论为 **NOT_ADMITTED，进度 0/13,078**：D、A、best-T 三套最终方法身份、runtime/session 与预算绑定、owner allowance、exposure rows 及 detached queue run identity 尚未完成。名单冻结不等于可以立即发请求；完成这些 CPU 注册和断点凭证后，才按同一名单各执行一次，异步评分并报告成本、秒/条、实例数和逐卡利用率。
