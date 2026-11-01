@@ -339,3 +339,9 @@ Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请�
 配对 bootstrap 95% 区间：SLU-F1 **[-1.3783,+2.7697]pp**，Intent **[-3.5256,+0.3205]pp**；候选接受标志为 false。该结果属于开发集比较，未用于最终 13,078 条 test。终态明确 `continuous_full_utilization_verified=false`：8 卡是分配资源证据，不能报告为持续满载。
 
 [完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-full-result-zh.md) · [成本](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-cost-timing.json) · [归档核验](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-archive-verification.json)
+
+## 2026-11-02：Dense H2 终态更正
+
+上一版 Dense H2 结果沿用了旧的生成计时，现以终态凭证为准：真实开发集 **312/312**，936/936 原生请求，8 卡、2 个 TP4 实例，生成阶段 **1891.170 秒（6.061 秒/条）**。learned SLU-F1 **66.7400%**，lock **66.0671%**，差 **+0.6729pp**；Intent 差 **−1.6026pp**，候选未晋升。`continuous_full_utilization_verified=false`，服务驻留不代表持续八卡任务满载。
+
+HTTP 首部等待均值 313.866 秒/请求，轨迹槽位等待均值 129.206 秒/样本（P95 804.397），FIT 容量等待均值 3.762 秒/请求；contact lock 总等待约 0.003 秒。后续并发 32/48/64/96 探索需使用新的 deployment profile，同时绑定 slot、queue、`max-num-seqs`、实例/卡数和预算。完整 13,078 条 test 继续冻结，不参与调优。

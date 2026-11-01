@@ -66,3 +66,9 @@ current-seed H1/H2 结果不能替代 bank 构建输入：H1 有 supply-variant 
 
 
 [有界综合策略 H2 完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-full-result-zh.md) · [终态成本](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-cost-timing.json) · [终态归档核验](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-archive-verification.json)
+
+## Dense H2 终态更正（2026-11-02）
+
+上一版 Dense H2 行沿用了生成阶段旧计时，现以终态 observer、paired-read 和 cost-timing 凭证为准：真实开发集 **312/312**，936/936 原生请求，8 卡、2 个 TP4 实例，生成阶段 **1891.170 秒，6.061 秒/条**。learned SLU-F1 **66.7400%**，lock **66.0671%**，差 **+0.6729pp**；Intent 差 **−1.6026pp**，`candidate_accepted=false`，因此不晋升。持续八卡有效满载仍未证实。
+
+效率拆解显示 HTTP 首部等待均值 313.866 秒/请求，轨迹槽位等待均值 129.206 秒/样本（P95 804.397），FIT 容量等待均值 3.762 秒/请求；contact lock 等待总计约 0.003 秒。下一轮并发探索必须新建 deployment profile，将 slot、queue、`max-num-seqs`、实例/卡数和预算绑定后再做真实数据匹配实验。完整 13,078 条 test 仍冻结，不用于调优。
