@@ -243,3 +243,9 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 完整名单 `SLURP-TEST-FULL-13078-V1` 已核验为 `FROZEN`：13,078 条录音、2,974 个 utterance、36,911.9388 秒音频，完整 split 按 ID 排序且当前 contacts 为 0；disjointness receipt 为 `CLEAN`。用户已明确此前 test 采样汇报没有用于调优，因此该完整 test 仍可使用。审计结果已发布到代码仓的[机器可读结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-02-fulltest-admission-audit.json)和[中文说明](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-02-fulltest-admission-audit-zh.md)，提交 `ed2bb570`。
 
 当前准入结论为 **NOT_ADMITTED，进度 0/13,078**：D、A、best-T 三套最终方法身份、runtime/session 与预算绑定、owner allowance、exposure rows 及 detached queue run identity 尚未完成。名单冻结不等于可以立即发请求；完成这些 CPU 注册和断点凭证后，才按同一名单各执行一次，异步评分并报告成本、秒/条、实例数和逐卡利用率。
+
+## 2026-11-02：完整 Test 三方法准入门禁实现
+
+代码仓新增 fail-closed 的 CPU-only 准入检查 `scripts/checks/final_test_admission.py`（提交 `c5a09851`，已推送 `main`）。门禁固定要求 `SLURP-TEST-FULL-13078-V1`、roster SHA、13,078 条及 `direct`/`agent`/`best_t` 三套 config/runtime/session/budget/owner allowance/exposure rows/queue 文件；每套方法还必须有 detached `run_id`、`checkpointed=true`，并明确 `test_labels_in_runtime=false` 与 `test_tuning=false`。路径越界、缺文件、哈希不匹配或字段缺失都会拒绝准入，不会启动模型请求。
+
+新增 3 项单测全部通过；公开队列、guardian、利用率监控回归 **48/48** 通过。当前仍为 **NOT_ADMITTED，0/13,078**，因为三套真实运行注册和断点身份尚未齐全；本次改动没有启动 NPU 实验或改变服务配置。
