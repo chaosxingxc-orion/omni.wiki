@@ -313,3 +313,9 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 四行 detached smoke 仍保持拒绝入队，审计结果为 `ready=false`。当前缺口是：root admission 仍为 `DRAFT-NOT-MINTED`，`PORT_DEPLOYMENT_PROFILE` 尚未绑定真实测量，8 个 rails 仍为 `rails_pending`，且尚无 smoke 的 model call/checkpoint 证据。TP4-128 的真实 500 条结果（8 卡、2 个 TP4 实例、2.766 秒/条）只作为工程配置候选，不能替代 port profile、owner admission 或断点身份。
 
 公开仓已记录机器可读审计和中文说明：commit `9c321409`。
+
+## 2026-11-02：TP4-128 Profile 证据边界
+
+真实 500 条 TP4-128 结果继续作为当前候选工程基线：8 卡、2 个 TP4 实例、`max_num_seqs=128`、约 23.05 分钟、2.766 秒/条。该结果已封存且固定数据集不需要重跑。
+
+它仍标记为 `candidate-only`，因为缺少对应的 runtime receipt/session identity 对、detached smoke checkpoint 身份和连续逐卡任务利用率证明。历史逐卡采样不能证明 8 卡持续有效满载，synthetic width binding 也不能替代真实部署 profile。公开仓已同步机器可读审计 `61062a90`；后续只补身份和运行证据，不重复 500 条推理。
