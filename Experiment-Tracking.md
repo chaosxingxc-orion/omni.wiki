@@ -42,6 +42,12 @@ normal/debug使用独立配置；normal保留关键耗时、进度和完整恢�
 
 [完整现状与计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md) · [可观测模式](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md) · [详细实验结果](2026-10-31-A0-and-NPU-Scheduling)
 
+## 2026-11-02：TFRL-v2 准入复核
+
+本次复核确认 TFRL-v2 bank readiness 仍为 `ready=false`。H1、H2 和 union 三份 release 均缺少真实 bank 文本、非零内容哈希、`vllm-tokenize` token 计量、token count 和 `bank-receipt.json`。181 的 scratch、run1、run2 只有注册计划、roster 与配置，没有可直接复用的真实 bank distillation 输入或 rollout/score 封存产物。
+
+current-seed H1/H2 结果不能替代 bank 构建输入：H1 有 supply-variant custody failure，H2 虽有完整推理结果但不是对应的 bank 构建产物。未伪造 hash、token 数或 receipt，未启动 TFRL-v2 NPU 实验。下一步必须取得真实构建轨迹和评分产物，在固定 vLLM 服务上逐项测量 token 数，原子生成 receipt 后重新运行 readiness gate。
+
 [有界综合完整结果与耗时](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-dense-synthesis-result.json)。
 
 
