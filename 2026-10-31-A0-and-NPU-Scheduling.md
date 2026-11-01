@@ -6,7 +6,7 @@
 
 **故障归因进一步收敛：** 当前`ceph.ko`反汇编中的空`req->r_session+8`访问与上游[7acae6183cf3](https://github.com/torvalds/linux/commit/7acae6183cf37c48b8da48bbbdb78820fb3913f3)修复高度匹配，当前模块缺少该检查；需同时核查后续会话竞态修复。第二次故障期间恢复任务原生生成0次，服务日志仅有models查询，CPU200在学习客户端范围。现有证据更支持并发回放/目录fsync触发旧Ceph内核缺陷，尚无特定音频触发vLLM生成bug的直接证据。详见[因果分析](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-engine-ceph-trigger-analysis-zh.md)。
 
-**最新结果：** TF-GRPO候选已正式封存：32/32组更新、63条经验、32个学习样本标记。最终单步合并新增1次调用，4,464输入/6,113输出tokens；后续封存恢复复用该响应，新增生成和FIT均为0。全历史真实学习成本200次调用、3,789,993输入/506,519输出tokens。最终合并HTTP95.774秒、请求总计95.948秒、请求准备0.0065秒、请求FIT预检0.0887秒、输出规范化0.0081秒；区间包含嵌套，不能相加。候选封存不等于接受或精度提高，见[机器可读结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-final-candidate.json)。H2首轮因供应上限声明20漏算其他知识而终止：感知312/312、完整配对0/312；312次真实调用全部有响应、未知0，输入1,199,833/输出569,754 tokens，8卡/2实例墙钟595.248秒，感知阶段1.908秒/条（含预检，非完整系统吞吐）。修复按8条感知边界+28条槽位卡+20条示例推导上界56，原检索/提示保持，执行树94项测试通过。独立V2已完成完整输入准备、登记与准入，生成容器于10:22:24 UTC启动，尚未确认新模型请求，完整配对ETA未知。原成本与终态归档已保留，624份请求/响应文件哈希验证通过。独立Astra等待完整H2验证后启动。[故障与修复结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h2-supply-bound-repair-zh.md)。
+**最新结果：** TF-GRPO候选已正式封存：32/32组更新、63条经验、32个学习样本标记。最终单步合并新增1次调用，4,464输入/6,113输出tokens；后续封存恢复复用该响应，新增生成和FIT均为0。全历史真实学习成本200次调用、3,789,993输入/506,519输出tokens。最终合并HTTP95.774秒、请求总计95.948秒、请求准备0.0065秒、请求FIT预检0.0887秒、输出规范化0.0081秒；区间包含嵌套，不能相加。候选封存不等于接受或精度提高，见[机器可读结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-final-candidate.json)。H2首轮因供应上限声明20漏算其他知识而终止：感知312/312、完整配对0/312；312次真实调用全部有响应、未知0，输入1,199,833/输出569,754 tokens，8卡/2实例墙钟595.248秒，感知阶段1.908秒/条（含预检，非完整系统吞吐）。修复按8条感知边界+28条槽位卡+20条示例推导上界56，原检索/提示保持，执行树94项测试通过。独立V2已完成完整输入准备、登记与准入，生成容器于10:22:24 UTC启动，10:30:52 UTC后台快照已发427次请求、收到175次响应，完整配对仍0/312，ETA未知。原成本与终态归档已保留，624份请求/响应文件哈希验证通过。独立Astra等待完整H2验证后启动。[故障与修复结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h2-supply-bound-repair-zh.md)。
 
 预检效率诊断：单进程已读取约215GB权重；旧磁盘身份缓存记录设备号49，而服务器重启后为48，只读挂载使缓存无法刷新，造成多次全量哈希。进程内已验证缓存修复已部署到接续树，保留首次全量校验、文件变化检测与强制重校验；真实加速仍待对比测量。监测由终态事件或600秒间隔触发，本地热状态由开发机异步归档。
 
@@ -172,3 +172,9 @@ H2 采用共享一次感知、learned/lock 各一次 Solver，正常 936 次生�
 odd40 完整答案选择方案已完成 construction625 供给审计：625/625条供给发生变化、0回退，平均重合10/20条；语句与知识池重叠为0。A/B答案相同时交付A，不同时最多一次选择；非法选择回退A，不拼接实体。H1/H2首阶段供给625/625已核验，但未开展真实精度实验，不能当作有效后继收益。[设计与审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-next-method-plan-zh.md)。
 
 输入名单持续复用，CPU准备、评分与分析同NPU推理异步。监测由终态事件或600秒周期触发；本地持久盘保存热日志/checkpoint，开发机异步归档。未知请求不自动重发，失败历史成本保留。8卡持续有效满载尚未达成，后续以完整样本吞吐和逐卡证据验收。
+
+## 固定学习/开发集隔离与覆盖
+
+原始TRAIN审计确认H1/H2及learned/H2在样本ID、原始语句ID、固定音频哈希与规范化文本上均无重叠。32个学习样本仅覆盖22/60个意图、14/55类槽位、26/432种真实意图—槽位关系；H2覆盖50/60个意图、36/55类槽位、115/432种关系。因此当前试验不能代表整个困难分布。分母采用原始TRAIN实际关系，不做笛卡尔积，不基于H2错误回填学习集。[完整覆盖审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-population-audit-zh.md)。
+
+CPU审计发现并修复加载器数字utterance_id与roster命名空间ID的比较问题，18项测试通过；真实TRAIN审计成功。推理保持原执行树，后续CPU分析使用固定哈希的身份转换补丁并单独记录来源。新增模型和评分调用均0。
