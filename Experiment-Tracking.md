@@ -25,6 +25,8 @@ dry-run 的 fail-closed 单测已合入 main `a31c9831`，181固定镜像综合�
 隔离的三队列状态机原型已完成并公开（main `b3c774ad`）：明确 prepare/ready/generation、P→S 依赖、FIFO、实例/prefix 亲和、draining 取消语义和 checkpoint/restore；181 固定镜像纯 CPU 测试3项通过。原型尚未接入 live runner，仍需 fake callback 和小批量 smoke 验证后才能替换现有 barrier。
 三队列接入前的 fake-callback 合同测试已补齐并公开（main `adbf7263`）：覆盖 FIFO、P→S 依赖、实例/prefix 亲和、取消后的 draining、checkpoint/restore 及重复 settle 拒绝；181 固定镜像测试5项通过。该测试仍是隔离 CPU 验证，不代表 live runner 或 NPU 吞吐已经改变。
 
+监控已补充逐加速卡利用率证据并公开（main `8807d8e8`）：每轮只执行一次 `nvidia-smi`/`npu-smi`，保留设备 ID、利用率、显存和功耗，再从同一轮数据派生兼容的聚合字段；设备读取失败会明确记录为空，不把“已分配”写成“满载”。固定 181 镜像相关回归 46 项通过。真实 8 卡持续有效满载仍未有运行证据，下一次受控 smoke 必须报告逐卡样本、有效占用时间和空闲尾部。
+
 当前尚未实施的效率优化按优先级收敛为：先完成真实 runner 的 prepare/ready/generation 解耦与多任务资源归属；再做同进程已验证对象和数据准备的长期 worker 复用；随后用实测生成长度决定分阶段预算；最后评估音频特征缓存与 prefix 亲和调度。全量音频预加载暂不是最高收益项：现有客户端读取/base64约0.018秒/条，必须先证明 encoder/H2D 重复搬运才值得投入。以上项目均保持候选 held，未登记 NPU 预算。
 
 ## 可观测系统
