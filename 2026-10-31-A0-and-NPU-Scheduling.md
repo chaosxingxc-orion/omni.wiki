@@ -167,7 +167,7 @@ H1完整313条由修复后310条和3条历史上下文完整记录合并并完�
 
 TF-GRPO 完整 H2 已完成312/312：learned SLU-F1 66.3514%，lock 66.8327%，差−0.4813pp；Intent差−1.9231pp。候选不晋升，保留原lock。H2生成936次、5.277秒/条；CPU评分与终态归档已完成。具体成本和区间见页首。
 
-H1新P/S完整313/313已封存：SLU-F1 **66.5031%**、Intent **75.7188%**，严格任务正确105/313，错误208/313。8卡、2×TP4、626次请求，生成1087.384秒（18.12分钟）、3.474秒/条；输入3,930,206/输出1,240,036 tokens，剩余0、ETA0。CPU全量读取复核通过，不新增评分或生成。[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h1-fresh-full-result-zh.md)。既有K4全错174/mixed52/全对87是共享P观察；fresh单轮同样不能证明长期难度。
+H1新P/S完整313/313已封存：SLU-F1 **66.5031%**、Intent **75.7188%**，严格任务正确105/313，错误208/313。8卡、2×TP4、626次请求，生成1087.384秒（18.12分钟）、3.474秒/条；输入3,930,206/输出1,240,036 tokens，剩余0、ETA0。CPU全量读取复核通过，不新增评分或生成。[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h1-fresh-full-result-zh.md)。交叉审计：历史K4全错174条中fresh仍错171、答对3；mixed52中答对23、仍错29；全对87中答对79、新错8。需覆盖持续出现的全错难例，同时保留常对回归。K4共享P且执行条件不同，不将这些记录当五次独立采样。
 
 CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号、正文与顺序不变，经验增量5642→2177 tokens，节省3465（61.414%）。内部ID和来源保持完整。三臂后继比较长ID/短ID/lock，完整H2 312条、正常1248请求；固定顺序不作因果延迟结论。37项定向及97项模板/journal测试通过，独立执行树23项测试及stage/CPU准备/注册/准入通过，三臂生成容器已后台启动；固定312条、正常1248请求，8卡/2×TP4，目前无完整结果或可靠ETA，不声称效果。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-cost-audit-zh.md)。
 
