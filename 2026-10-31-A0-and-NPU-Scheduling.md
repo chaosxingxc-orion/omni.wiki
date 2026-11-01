@@ -169,16 +169,18 @@ TF-GRPO 完整 H2 已完成312/312：learned SLU-F1 66.3514%，lock 66.8327%，�
 
 H1新P/S完整313/313已封存：SLU-F1 **66.5031%**、Intent **75.7188%**，严格任务正确105/313，错误208/313。8卡、2×TP4、626次请求，生成1087.384秒（18.12分钟）、3.474秒/条；输入3,930,206/输出1,240,036 tokens，剩余0、ETA0。CPU全量读取复核通过，不新增评分或生成。626份请求及626份响应逐份哈希核对，未知0。平均P/S HTTP267.588/286.275秒；准入→P102.956秒，P结束→S1.448秒，S结束→完成0.083秒；音频读取/编码0.031秒，FIT11.860秒（容量等待10.714秒），checkpoint0.0093秒。单样本684.758秒与整机3.474秒/条口径不同，嵌套阶段不能相加为墙钟。[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h1-fresh-full-result-zh.md)。交叉审计：历史K4全错174条中fresh仍错171、答对3；mixed52中答对23、仍错29；全对87中答对79、新错8。需覆盖持续出现的全错难例，同时保留常对回归。K4共享P且执行条件不同，不将这些记录当五次独立采样。
 
-CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号、正文与顺序不变，经验增量5642→2177 tokens，节省3465（61.414%）。内部ID和来源保持完整。三臂后继比较长ID/短ID/lock，完整H2 312条、正常1248请求；固定顺序不作因果延迟结论。37项定向及97项模板/journal测试通过，独立执行树23项测试及stage/CPU准备/注册/准入通过，三臂生成容器已后台启动；固定312条、正常1248请求，8卡/2×TP4，目前无完整结果或可靠ETA，不声称效果。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-cost-audit-zh.md)。
+CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号、正文与顺序不变，经验增量5642→2177 tokens，节省3465（61.414%）。内部ID和来源保持完整。三臂后继比较长ID/短ID/lock，完整H2 312条、正常1248请求；固定顺序不作因果延迟结论。37项定向及97项模板/journal测试通过，独立执行树23项测试及stage/CPU准备/注册/准入通过，三臂现已完成312条/1248请求，短ID与长ID均未过晋升门槛，完整结果见下方。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-cost-audit-zh.md)。
 
 
-独立Astra审查已满足启动条件，但派发尚无实际报告。2026-11-01 12:10 UTC再次显式指定 `gpt-6-astra`、`fork_turns=none`，提交源码 `07f0886c` 与46项哈希证据。子任务结束时仅返回仓库规则确认，核查报告与issues文件均不存在；因此没有完成独立审查，原因尚不能确定。不自动反复派发，不以主线程分析替代Astra结论。当前三臂实验保持后台执行。继续检查两条RSI路线的困难集选择、全错组信号、知识构建/消费归因、跨轮策略版本、LoRA rollout/log-prob一致性及多模态回归。没有生产权重LoRA训练或已确认的TFRL增益。
+独立Astra审查已满足启动条件，但派发尚无实际报告。2026-11-01 12:10 UTC再次显式指定 `gpt-6-astra`、`fork_turns=none`，提交源码 `07f0886c` 与46项哈希证据。子任务结束时仅返回仓库规则确认，核查报告与issues文件均不存在；因此没有完成独立审查，原因尚不能确定。不自动反复派发，不以主线程分析替代Astra结论。三臂现已完成；最新补派同一Astra线程仍只返回规则确认，没有实际报告，不继续连续重试。继续检查两条RSI路线的困难集选择、全错组信号、知识构建/消费归因、跨轮策略版本、LoRA rollout/log-prob一致性及多模态回归。没有生产权重LoRA训练或已确认的TFRL增益。
 
 ## 短ID完整结果与当前学习
 
-三臂H2 **312/312**、1248请求/响应，官方评分已完成。短ID/长ID/lock SLU-F1为 **66.4092%/66.4689%/65.7361%**；Intent为78.8462%/77.5641%/77.2436%。主对照短ID−lock **+0.6731pp SLU**，95%区间[−1.1964,+2.6296]pp，未过预定+1pp门槛，保留lock。生成2236.269秒（37.27分钟）、7.1675秒/条，8卡/2×TP4；输入11,788,171/输出2,736,866 tokens。固定三臂顺序，不宣称因果加速。成本逐请求核验与终态归档异步接续。[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-h2-full-result-zh.md)。
+三臂H2 **312/312**、1248请求/响应，官方评分已完成。短ID/长ID/lock SLU-F1为 **66.4092%/66.4689%/65.7361%**；Intent为78.8462%/77.5641%/77.2436%。主对照短ID−lock **+0.6731pp SLU**，95%区间[−1.1964,+2.6296]pp，未过预定+1pp门槛，保留lock。生成2236.269秒（37.27分钟）、7.1675秒/条，8卡/2×TP4；输入11,788,171/输出2,736,866 tokens。固定三臂顺序，不宣称因果加速。成本逐请求核验及终态归档已完成：2496文件哈希一致、未知0，输出及官方评分匹配manifest；归档不含共享运行态，不是自动恢复授权。[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-h2-full-result-zh.md)。
 
-后继H1部分奖励学习已通过执行树103项测试并准入。前序释放后在全局guard内排空请求、登记16384完成预算身份，无引擎重启或租约清除。后台生成已记录128个真实请求，正常307次预算、51组，尚无响应或可靠ETA；600秒观察与异步归档运行。没有新候选收益结论。
+平均单样本耗时1612.725秒；准入→P218.235秒，P/长ID/短ID/lock HTTP分别296.780/433.186/373.456/260.556秒。音频读取编码仅0.0478秒/条、FIT12.943秒/条（容量等待11.199秒）。嵌套区间不可相加，HTTP没有TTFT细分，固定顺序不作因果加速结论。[完整耗时审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-h2-cost-timing.json)。
+
+后继H1部分奖励学习已通过执行树103项测试并准入。前序释放后在全局guard内排空请求、登记16384完成预算身份，无引擎重启或租约清除。12:52 UTC定时观察：236请求/167响应，163次摘要、4次优势分析，组更新0/51；正常307次预算，尚无可靠ETA；600秒观察与异步归档运行。没有新候选收益结论。
 
 ## H1错误诊断与学习信号
 
