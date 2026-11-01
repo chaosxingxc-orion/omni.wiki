@@ -214,3 +214,10 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 [模式配置、启用与证据边界](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md)。
 
 [有界综合完整结果与耗时](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-dense-synthesis-result.json)。
+
+
+## H1构建审计与下一单组件实验
+
+有界综合10条规则通过容量封存，但H1来源审计发现类型混用、事实查询条件丢失、日期合并冲突等具体问题；部分错误已在组更新阶段发生，不能全部归责最终压缩。审计只读H1，无新模型调用，不读取当前H2/test，也不修改冻结候选。当前H2继续完整评估。
+
+下一构建实验将保留同一原始提议、消费和其他组件，补齐适用范围、触发条件、动作、例外及支持来源；结构合法不冒充语义正确，未消解冲突不直接成为硬规则。[来源审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-dense-construction-audit-zh.md) · [方案与验收](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-evidence-conditioned-memory-next-protocol-zh.md)。
