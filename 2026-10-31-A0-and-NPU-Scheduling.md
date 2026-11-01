@@ -10,6 +10,8 @@
 
 **LoRA方向已落实：** 只更新主Thinker的192个注意力模块，音频/视觉塔与投影冻结。复用verl多模态输入/FSDP机制，增加音频mask和Omni RoPE薄适配；固定verl镜像内tiny模型原生音频与冻结特征输入两次forward最大logit差0.0，10项测试通过。未加载生产权重训练，未证明多模态能力无回退。详见[主模型LoRA特征复用](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-main-model-lora-feature-plan-zh.md)。
 
+工程稳定后将按用户要求启动独立`gpt-6-astra`，对TFRL-based RSI与RL-based RSI方案进行对抗性审查，逐项输出证据、严重程度、修复与验收条件；当前尚未启动，先完成最终汇总修复和H2队列验证。见[审查门槛与范围](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-astra-adversarial-review-gate-zh.md)。
+
 基于nga离线源码与依赖已构建独立`omni-verl-lora-env:20261101-v3`，ID `3fc654a33d39…`；最终镜像内部7项CPU/meta探针通过，Thinker+Processor+文本注意力LoRA范围确认：192模块、384张量、13,369,344参数。正式环境工具/分析测试20项通过（公开仓4.98秒）。未加载真实权重、未前向/反向，尚未证明音频训练或在线RL可用。详见[环境结果与适配缺口](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-verl-omni-environment-zh.md)。H2原始标签分项分析另已通过47项正式测试，尚未改动执行H树。
 
 
