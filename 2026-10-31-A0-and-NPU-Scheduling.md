@@ -279,7 +279,7 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 181 固定 `saea-base` 容器中的 R01C create-only 预检和发布已通过：625 条唯一 TRAIN R01C roster、音频 pin、Fold A/Fold B utterance disjointness、source inventory 和协议 hash 全部通过；`new_contacts=0`、`registered=false`，没有模型、tokenizer、encoder、网络或 NPU 调用。生成/确认的 registration、protocol 和 ledger draft 已记录在[主仓结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-r01c-cpu-preparation-registration-zh.md)，提交 `a5bc669e`。
 
 181 外部受控根已存在 R01C speech-vector segments/content、provenance、agreement 和 alias 文件；这些文件仍需绑定 receipt 并进入 TFRL cell preparation pins。该步骤不是 encoder 执行，也没有翻转任何 cell。`PORT_DEPLOYMENT_PROFILE`、root admission、owner countersign、repin/flip 和 detached 4-row smoke identity 仍未完成，因此尚不启动 NPU smoke 或 Fold B 1,080 条任务。
-
+现有 sealed 的 `SAEA-SLURP-R01C-SPEECH-QUERY-CPU-ISOLATED-V1` receipt 与新 NPU-port registration 的 run identity 和 protocol hash 不同，不能直接冒充 port receipt；必须按新 registration 生成同身份的 preparation receipt。
 ## TFRL-v2 bank 准入诊断（2026-11-02，状态修正）
 
 公开仓库中的 readiness 描述曾停留在 bank 尚未生成的旧状态。2026-11-02 在 181 的受控外部 data-root 上，使用固定镜像重新运行 `tfrl_v2_bank_readiness.py --data-root /mnt/cephfs/xingchao/omni`，H1、H2 和 union 三份 release 均返回 `ready=true`。canonical receipt、文件字节 hash、内容 hash、schema 与 `vllm-tokenize` token 计量均已通过；三份 receipt hash 为 `98959ae9…cc57`、`d6eecb62…ccef`、`c62a0b44…f9c3`。raw trajectory、credit、contrast-pairs 和 source rows 仍留在受限目录，未进入公开仓库。
