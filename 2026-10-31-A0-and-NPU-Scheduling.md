@@ -6,7 +6,7 @@
 
 **故障归因进一步收敛：** 当前`ceph.ko`反汇编中的空`req->r_session+8`访问与上游[7acae6183cf3](https://github.com/torvalds/linux/commit/7acae6183cf37c48b8da48bbbdb78820fb3913f3)修复高度匹配，当前模块缺少该检查；需同时核查后续会话竞态修复。第二次故障期间恢复任务原生生成0次，服务日志仅有models查询，CPU200在学习客户端范围。现有证据更支持并发回放/目录fsync触发旧Ceph内核缺陷，尚无特定音频触发vLLM生成bug的直接证据。详见[因果分析](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-engine-ceph-trigger-analysis-zh.md)。
 
-**最新结果：** TF-GRPO候选已正式封存：32/32组更新、63条经验、32个学习样本标记。最终单步合并新增1次调用，4,464输入/6,113输出tokens；后续封存恢复复用该响应，新增生成和FIT均为0。全历史真实学习成本200次调用、3,789,993输入/506,519输出tokens。最终合并HTTP95.774秒、请求总计95.948秒、请求准备0.0065秒、请求FIT预检0.0887秒、输出规范化0.0081秒；区间包含嵌套，不能相加。候选封存不等于接受或精度提高，见[机器可读结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-final-candidate.json)。H2后台队列已接续，恢复原4096/3072预算，完成312条输入准备、登记与准入，生成容器已启动；最近已确认完成量仍为0/312，正常预算936次调用，ETA待真实吞吐；8卡/2实例驻留不等于满载。
+**最新结果：** TF-GRPO候选已正式封存：32/32组更新、63条经验、32个学习样本标记。最终单步合并新增1次调用，4,464输入/6,113输出tokens；后续封存恢复复用该响应，新增生成和FIT均为0。全历史真实学习成本200次调用、3,789,993输入/506,519输出tokens。最终合并HTTP95.774秒、请求总计95.948秒、请求准备0.0065秒、请求FIT预检0.0887秒、输出规范化0.0081秒；区间包含嵌套，不能相加。候选封存不等于接受或精度提高，见[机器可读结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-final-candidate.json)。H2恢复原4096/3072预算后已开始真实推理，但遇到供应条目上限声明20与实际39不一致，运行时拒绝进入Solver；当前尚无完整312条双臂结果。正在修复并核对原attempt及全部成本，ETA暂不可估计；8卡/2实例驻留不等于满载。独立Astra尚未启动，等待本次工程修复和完整H2验证。
 
 预检效率诊断：单进程已读取约215GB权重；旧磁盘身份缓存记录设备号49，而服务器重启后为48，只读挂载使缓存无法刷新，造成多次全量哈希。进程内已验证缓存修复已部署到接续树，保留首次全量校验、文件变化检测与强制重校验；真实加速仍待对比测量。监测由终态事件或600秒间隔触发，本地热状态由开发机异步归档。
 
