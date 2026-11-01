@@ -178,3 +178,5 @@ odd40 完整答案选择方案已完成 construction625 供给审计：625/625�
 原始TRAIN审计确认H1/H2及learned/H2在样本ID、原始语句ID、固定音频哈希与规范化文本上均无重叠。32个学习样本仅覆盖22/60个意图、14/55类槽位、26/432种真实意图—槽位关系；H2覆盖50/60个意图、36/55类槽位、115/432种关系。因此当前试验不能代表整个困难分布。分母采用原始TRAIN实际关系，不做笛卡尔积，不基于H2错误回填学习集。[完整覆盖审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-population-audit-zh.md)。
 
 CPU审计发现并修复加载器数字utterance_id与roster命名空间ID的比较问题，18项测试通过；真实TRAIN审计成功。推理保持原执行树，后续CPU分析使用固定哈希的身份转换补丁并单独记录来源。新增模型和评分调用均0。
+
+当前资源实测：10:36 UTC两实例各128个运行请求，等待0、抢占0；逐卡瞬时AICore95/36/28/100/0/100/23/24%，不能声称持续满载。主线程已恢复原位维护[任务现状、需决策内容及下一阶段计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md)，当前没有需用户补充批准的阻塞。
