@@ -23,6 +23,9 @@ dry-run 的 fail-closed 单测已合入 main `a31c9831`，181固定镜像综合�
 
 三队列解耦仍未准入：现有 node-pipeline 只有 CPU prepare worker 与模型 contact barrier。一次 ready FIFO 改造在181固定镜像原生流水线测试中约3分钟未终态，已撤销且未影响运行树；阻塞记录已发布（main `00b7c1c2`）。后续必须先设计显式状态机、取消排空、prefix/实例亲和和 checkpoint 恢复，再重新验证，不能把简单 pending 扫描替换称为三队列完成。
 隔离的三队列状态机原型已完成并公开（main `b3c774ad`）：明确 prepare/ready/generation、P→S 依赖、FIFO、实例/prefix 亲和、draining 取消语义和 checkpoint/restore；181 固定镜像纯 CPU 测试3项通过。原型尚未接入 live runner，仍需 fake callback 和小批量 smoke 验证后才能替换现有 barrier。
+三队列接入前的 fake-callback 合同测试已补齐并公开（main `adbf7263`）：覆盖 FIFO、P→S 依赖、实例/prefix 亲和、取消后的 draining、checkpoint/restore 及重复 settle 拒绝；181 固定镜像测试5项通过。该测试仍是隔离 CPU 验证，不代表 live runner 或 NPU 吞吐已经改变。
+
+当前尚未实施的效率优化按优先级收敛为：先完成真实 runner 的 prepare/ready/generation 解耦与多任务资源归属；再做同进程已验证对象和数据准备的长期 worker 复用；随后用实测生成长度决定分阶段预算；最后评估音频特征缓存与 prefix 亲和调度。全量音频预加载暂不是最高收益项：现有客户端读取/base64约0.018秒/条，必须先证明 encoder/H2D 重复搬运才值得投入。以上项目均保持候选 held，未登记 NPU 预算。
 
 ## 可观测系统
 
