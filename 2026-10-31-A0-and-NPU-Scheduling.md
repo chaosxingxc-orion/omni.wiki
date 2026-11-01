@@ -6,11 +6,11 @@
 
 **故障归因进一步收敛：** 当前`ceph.ko`反汇编中的空`req->r_session+8`访问与上游[7acae6183cf3](https://github.com/torvalds/linux/commit/7acae6183cf37c48b8da48bbbdb78820fb3913f3)修复高度匹配，当前模块缺少该检查；需同时核查后续会话竞态修复。第二次故障期间恢复任务原生生成0次，服务日志仅有models查询，CPU200在学习客户端范围。现有证据更支持并发回放/目录fsync触发旧Ceph内核缺陷，尚无特定音频触发vLLM生成bug的直接证据。详见[因果分析](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-engine-ceph-trigger-analysis-zh.md)。
 
-**实验最新终态：** 本地ext4恢复已完成新增41/41次调用并保存全部响应，40stop、1length；新增输入249452、输出96042 tokens。32/32组优势与组内更新完成，最终batch汇总4096输出token截断，attempt ABORTED，完整candidate尚未产出；原146次与更早12次成本全部保留。正式CPU审计确认64条候选操作约3012token，原思考预算后仅留1024输出token；下一步只纠正最终汇总，复用全部前序学习输入。当前没有运行中的生成任务，H2 0/312，本地队列挂载探针与5项测试通过，尚未启动；不声称8卡满载或算法收益。
+**实验与修复状态：** 原本地恢复新增41/41调用已保存，32/32组更新完成，最终汇总因4096输出上限截断而ABORTED。最终单步恢复代码已实现并推送main；独立本地执行树123项正式测试通过（11.67秒），真实来源核验通过：186个已完成阶段、128份摘要（6份来自更早尝试）、64条组操作可复用，全部历史成本199次调用、3,785,529输入/500,406输出tokens。明确披露其中1份历史摘要length截断，其原文曾进入后续优势请求，恢复不改写或重采。新任务已准备并注册，正在准入，completion16384/reasoning3072，仅计划1次新生成+1次FIT；尚未产出最终候选。H2 0/312，尚未启动；8卡/2实例驻留不等于满载，当前没有已确认运行的新生成。
 
 **LoRA方向已落实：** 只更新主Thinker的192个注意力模块，音频/视觉塔与投影冻结。复用verl多模态输入/FSDP机制，增加音频mask和Omni RoPE薄适配；固定verl镜像内tiny模型原生音频与冻结特征输入两次forward最大logit差0.0，10项测试通过。未加载生产权重训练，未证明多模态能力无回退。详见[主模型LoRA特征复用](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-main-model-lora-feature-plan-zh.md)。
 
-工程稳定后将按用户要求启动独立`gpt-6-astra`，对TFRL-based RSI与RL-based RSI方案进行对抗性审查，逐项输出证据、严重程度、修复与验收条件；当前尚未启动，先完成最终汇总修复和H2队列验证。见[审查门槛与范围](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-astra-adversarial-review-gate-zh.md)。
+工程稳定后将按用户要求启动独立`gpt-6-astra`，对TFRL-based RSI与RL-based RSI方案进行对抗性审查，逐项输出证据、严重程度、修复与验收条件；当前尚未启动。已完成[双路线具体设计与可证伪问题清单](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-rsi-dual-route-review-packet-zh.md)，覆盖奖励、困难集偏差、知识构建/消费归因、LoRA采样策略一致性和多模态回归。见[启动条件](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-astra-adversarial-review-gate-zh.md)。
 
 基于nga离线源码与依赖已构建独立`omni-verl-lora-env:20261101-v3`，ID `3fc654a33d39…`；最终镜像内部7项CPU/meta探针通过，Thinker+Processor+文本注意力LoRA范围确认：192模块、384张量、13,369,344参数。正式环境工具/分析测试20项通过（公开仓4.98秒）。未加载真实权重、未前向/反向，尚未证明音频训练或在线RL可用。详见[环境结果与适配缺口](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-verl-omni-environment-zh.md)。H2原始标签分项分析另已通过47项正式测试，尚未改动执行H树。
 
