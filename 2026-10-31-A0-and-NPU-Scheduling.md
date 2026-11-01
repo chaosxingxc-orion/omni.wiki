@@ -249,3 +249,9 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 代码仓新增 fail-closed 的 CPU-only 准入检查 `scripts/checks/final_test_admission.py`（提交 `c5a09851`，已推送 `main`）。门禁固定要求 `SLURP-TEST-FULL-13078-V1`、roster SHA、13,078 条及 `direct`/`agent`/`best_t` 三套 config/runtime/session/budget/owner allowance/exposure rows/queue 文件；每套方法还必须有 detached `run_id`、`checkpointed=true`，并明确 `test_labels_in_runtime=false` 与 `test_tuning=false`。路径越界、缺文件、哈希不匹配或字段缺失都会拒绝准入，不会启动模型请求。
 
 新增 3 项单测全部通过；公开队列、guardian、利用率监控回归 **48/48** 通过。当前仍为 **NOT_ADMITTED，0/13,078**，因为三套真实运行注册和断点身份尚未齐全；本次改动没有启动 NPU 实验或改变服务配置。
+
+## 2026-11-02：ready queue 断点持久化与下一轮 TFRL 协议
+
+提交 `31935f49` 已推送 `main`。ready queue 状态机新增 `checkpoint_to`/`restore_file`：临时文件写入后执行文件 `fsync`、原子替换和父目录 `fsync`，SSH 中断或进程崩溃时恢复只能读到旧的完整状态或新的完整状态；新增测试覆盖恢复、重写和序列化失败保留旧 checkpoint。环境未安装 pytest，因此使用独立 checkpoint smoke、Python 编译检查、完整准入 gate 3/3 和公开队列/guardian/利用率回归 **48/48** 验证。
+
+同时登记下一轮 CPU-only TFRL 单组件协议：只改槽位证据条件化的知识消费，保持 P、知识构建、奖励、模型和解码固定；开发集从固定 TRAIN 困难样本按原始关系分布冻结，不使用 test 调优；官方评分确认轨迹，晋升门槛为 SLU-F1 至少 +1pp 且 Intent 不降。协议尚未准入 NPU，当前仍没有新的实验请求。
