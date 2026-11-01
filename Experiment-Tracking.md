@@ -11,16 +11,18 @@
 | TF-GRPO 63经验 H2 | 312/312 | learned−lock SLU −0.4813pp，未晋升 | 936请求，8卡/2实例，5.277秒/条 |
 | 短ID三臂 H2 | 312/312 | 短ID−lock +0.6731pp，95%区间跨0，未晋升 | 1248请求，8卡/2实例，7.1675秒/条 |
 | 全错组部分奖励学习 | 51/51组中间阶段完成 | 最终合并及首次修正均超库容量，未封存 | 累计308调用，6,026,841输入/757,815输出tokens |
-| 有界综合策略 | 已准入，1请求/0响应 | 等待返回与封存，无精度结论 | 计划仅新增1次合并，复用306阶段及全部历史成本 |
-| 部分奖励候选 H2 | 0/312 | 等待正式封存候选 | 正常936请求，尚无ETA |
+| 有界综合策略 | FINALIZED，10条/3442字符 | 容量修复成功，无精度结论 | 新1调用，累计309调用，历史成本保留 |
+| 部分奖励候选 H2 | 固定312条，生成已启动 | 等待完整开发结果 | 8卡/2实例，正常936请求，尚无可靠ETA |
 | 最终三系统 test | 0/13078 | 方法冻结后完整评估 | 未运行 |
 
 完成实验剩余0、ETA0。失败学习的后继没有可靠ETA。8卡分配不等于持续有效满载；单次最终合并是依赖瓶颈，不声称两实例满负载。CPU验证/分析与NPU任务异步；600秒或终态事件监测。
 
 ## 可观测系统
 
-normal/debug使用独立配置；normal保留关键耗时、进度和完整恢复证据，debug记录音频读取/编码、JSON、HTTP分段、首次完整权重校验和缓存命中/失效原因，服务端增加直方图bucket。119项集成测试通过。新增调度/汇总联合45项通过：普通及prefix路径拆分锁/容量/worker调度等待与执行，RSI汇总校验配置哈希并保留进程启动成本；node-pipeline/batch内部和local工具池仍未完整细分。新debug执行树154项通过，准备/注册/准入完成；新合并已发1请求、响应0，尚无候选结果。首次真实哈希26文件/63.45GB耗时84.552秒，同进程后续缓存校验0.011–0.013秒。后继完整H2后台等待来源及成功封存，尚无H2调用。
+normal/debug使用独立配置；normal保留关键耗时、进度和完整恢复证据，debug记录音频读取/编码、JSON、HTTP分段、首次完整权重校验和缓存命中/失效原因，服务端增加直方图bucket。119项集成测试通过。新增调度/汇总联合45项通过：普通及prefix路径拆分锁/容量/worker调度等待与执行，RSI汇总校验配置哈希并保留进程启动成本；node-pipeline/batch内部和local工具池仍未完整细分。新debug执行树154项通过，准备/注册/准入完成；新合并已FINALIZED：10条/3442字符，新1请求/1响应；累计309调用、6,032,239输入/761,689输出tokens。首次真实哈希26文件/63.45GB耗时84.552秒，同进程后续缓存校验0.011–0.013秒。后继完整H2通过145项隔离测试，来源核验、预算恢复、注册准入均完成，生成已启动；312条/936正常请求，尚无完整精度结果。
 
 已有单请求服务端窗口：queue 0.0000345秒、prefill 0.7069秒、decode 142.0853秒、TTFT 0.7347秒。它只验证采集通路，不代表高并发瓶颈；客户端HTTP响应头等待不是TTFT，模式生产开销与逐请求server trace尚未完成验收。
 
 [完整现状与计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md) · [可观测模式](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md) · [详细实验结果](2026-10-31-A0-and-NPU-Scheduling)
+
+[有界综合完整结果与耗时](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-dense-synthesis-result.json)。
