@@ -180,7 +180,7 @@ CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号
 
 对同一313条Solver原始输出做完整官方CPU对照，交付规范化使SLU-F1 **56.9463%→66.5031%**、严格正确 **59→105**，修复47条、破坏1条；新增模型调用0。来源绑定评分receipt和归档已核验，应保留规范化。P候选已含正确意图不等于槽位证据充分，不能从最终错误直接归因于感知或Solver。
 
-固定部分奖励 `(IntentExact+ExactSlotF1)/2` 在历史174个全错组中发现51组有对比差异、123组仍同分。独立TF-GRPO奖励模式与恢复绑定已实现，75项测试通过；真实学习尚未执行。下一步51组/204条历史轨迹、正常307次学习调用，历史成本保留；不是已验证算法收益。[详细结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h1-error-diagnosis-and-dense-credit-zh.md)。
+固定部分奖励 `(IntentExact+ExactSlotF1)/2` 在历史174个全错组中发现51组有对比差异、123组仍同分。独立TF-GRPO奖励模式与恢复绑定已实现，75项测试通过；真实学习尚未执行。51组/204条真实历史轨迹已导出并核验307次预算派生，覆盖24意图/22槽位/54真实关系；归档哈希已核验。每条反馈包含原始输出和实际被评分的规范化答案。下一步在前序释放后准备独立16384完成预算身份，当前4096预算准备件不可准入，历史成本保留；不是已验证算法收益。[详细结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h1-error-diagnosis-and-dense-credit-zh.md)。
 
 ## 备用方案与 CPU 准备
 
