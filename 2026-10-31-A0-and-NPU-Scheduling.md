@@ -305,3 +305,11 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 主仓 `5c30ceb6` 已推送 `main`：readiness checker 新增显式 `--data-root`，按 rails 的 canonical compact JSON 口径校验 receipt hash，并逐项重验 exemplar/rule 文件字节哈希、内容哈希、token 计量和 receipt schema。H1、H2、union 当前均为 `ready=true`；canonical receipt hash 分别为 `98959ae998cecbaf328ef07e8d1b4416bf090298fd0107ab1908bab3bed0cc57`、`d6eecb62a2e76b31fd49f8737c53cca99ce7fb99fbe16841beff03f3b011ccef`、`c62a0b442189647c98ce4addd59a4e48983f7d9a04431c76f480826de533f9c3`。该结果只证明 bank 资产完整且可验证，不代表 TFRL flight 已准入或已经产生收益。
 
 整条 flight 仍保持 held：五个 TFRL 配置的 R01C 前置准备 pin 仍有 zero sentinel。固定 `saea-base:20261030-naturalend-v1` 镜像中的 rails 已可正常导入并返回 `rails_declared`；`112b87d2` 修复了 Python 3.11 对空映射 dataclass 默认值的兼容问题，未改变数据或实验逻辑。deployment profile、root admission 和 detached 4-row smoke 仍需完成后，才允许把 smoke 放入队列；当前 181 仍只有两个 TP4 驻留服务，没有活跃实验，不能宣称八卡任务满载。
+
+## 2026-11-02：TFRL-v2 Smoke 准入审计
+
+固定 `/mnt/cephfs/xingchao/omni` data-root 使用 `/usr/bin/python3` 校验，TFRL-v2 bank readiness 为 `ready=true`，H1/H2/union 三份 receipt hash 均通过。固定 `saea-base` 镜像中的 derive 预检也已通过，五个 TFRL cell 的 module self-check 均为 `ok`（construction 为 c7，Fold-B 为 c10）。
+
+四行 detached smoke 仍保持拒绝入队，审计结果为 `ready=false`。当前缺口是：root admission 仍为 `DRAFT-NOT-MINTED`，`PORT_DEPLOYMENT_PROFILE` 尚未绑定真实测量，8 个 rails 仍为 `rails_pending`，且尚无 smoke 的 model call/checkpoint 证据。TP4-128 的真实 500 条结果（8 卡、2 个 TP4 实例、2.766 秒/条）只作为工程配置候选，不能替代 port profile、owner admission 或断点身份。
+
+公开仓已记录机器可读审计和中文说明：commit `9c321409`。
