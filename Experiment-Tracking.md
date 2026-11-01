@@ -20,6 +20,7 @@
 来源条件化候选已完成CPU-only构建并公开（main `aea3e5ba`，初始产物`aa013135`）：固定H1的51组/102个原操作，生成10条含scope、trigger、action、exceptions、来源SHA和冲突状态的规则；结构化校验及TF-GRPO回归44项通过，新增模型调用和评分均为0，未读取H2/test，也未做意图×槽位笛卡尔积。生成器自动拒绝H1审计标记的F1/F2/F3/F4/F5/F8高风险来源，并强制意图、槽位、组件及意图—槽位关系均来自固定H1 roster。候选仍标记为`eligible=false`，需完成固定消费端反例审查和准入演练后才能登记NPU预算。
 
 三队列解耦仍未准入：现有 node-pipeline 只有 CPU prepare worker 与模型 contact barrier。一次 ready FIFO 改造在181固定镜像原生流水线测试中约3分钟未终态，已撤销且未影响运行树；阻塞记录已发布（main `00b7c1c2`）。后续必须先设计显式状态机、取消排空、prefix/实例亲和和 checkpoint 恢复，再重新验证，不能把简单 pending 扫描替换称为三队列完成。
+隔离的三队列状态机原型已完成并公开（main `b3c774ad`）：明确 prepare/ready/generation、P→S 依赖、FIFO、实例/prefix 亲和、draining 取消语义和 checkpoint/restore；181 固定镜像纯 CPU 测试3项通过。原型尚未接入 live runner，仍需 fake callback 和小批量 smoke 验证后才能替换现有 barrier。
 
 ## 可观测系统
 
