@@ -180,7 +180,7 @@ CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号
 
 平均单样本耗时1612.725秒；准入→P218.235秒，P/长ID/短ID/lock HTTP分别296.780/433.186/373.456/260.556秒。音频读取编码仅0.0478秒/条、FIT12.943秒/条（容量等待11.199秒）。嵌套区间不可相加，HTTP没有TTFT细分，固定顺序不作因果加速结论。[完整耗时审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-h2-cost-timing.json)。
 
-部分奖励学习51组的307次请求全部响应：204摘要、51优势分析、51组更新、1次合并。输入6,020,672/输出750,133 tokens。最终99条新增经验16511字符超过16000上限，候选未封存，不能进入精度评估。已验证306个阶段可复用，独立最终修正只增加一次带明确容量限制的合并；109项执行树测试通过，最终修正新增1次调用后仍返回16511字符，候选未封存，停止重复相同修正。后继完整H2 312条/936调用等待修正候选正式封存；原失败和全部成本保留。
+部分奖励学习51组的307次请求全部响应：204摘要、51优势分析、51组更新、1次合并。输入6,020,672/输出750,133 tokens。最终99条新增经验16511字符超过16000上限，候选未封存，不能进入精度评估。已验证306个阶段可复用，独立最终修正只增加一次带明确容量限制的合并；109项执行树测试通过，最终修正新增1次调用后仍返回16511字符，候选未封存，停止重复相同修正。已发现上游system提示要求输出操作数等于输入数，阻碍压缩；新有界综合策略允许合并冗余规则，保留条件例外，目标48条/10000字符，硬上限不变。递归来源核验保留308次成本，两个失败均完成终态归档。后继完整H2 312条/936调用等待新策略候选正式封存；尚无新精度结果。
 
 ## H1错误诊断与学习信号
 
@@ -207,4 +207,8 @@ CPU读取的原始utterance身份和官方评分器选择均已修复，20项定
 
 ## 可观测系统：normal 与 debug
 
-按最新要求将观测配置独立：normal保留进度/成本/关键耗时/恢复证据，debug增加细粒度客户端事件及服务端直方图bucket。当前vLLM已有queue/prefill/decode/TTFT等指标，旧观察脚本未保存；新增采集器实测每实例183个series，支持起止窗口差分、计数回退和缺失检测，默认600秒/终态事件。实例汇总不能冒充逐请求trace；观测开销和逐请求服务端关联仍需验收。[实现与边界](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md)。
+normal/debug配置已分离，固定有效配置及SHA。normal保留进度、成本、关键耗时和恢复证据；debug增加客户端音频/编码/JSON/HTTP分段、首次权重校验、真实哈希字节及缓存命中/失效原因，服务端保存queue/prefill/decode/TTFT直方图bucket。默认均600秒或终态事件，细粒度来自执行事件。119项集成测试通过。
+
+已测单请求窗口queue 0.0000345秒、prefill 0.7069秒、decode 142.0853秒、TTFT 0.7347秒；第二实例完成0，延迟为未知。该窗口不能推断高并发分布；逐请求服务端trace、音频encoder细分和normal/debug生产开销尚未完成验收。
+
+[模式配置、启用与证据边界](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md)。

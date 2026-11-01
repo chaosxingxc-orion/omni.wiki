@@ -1,26 +1,26 @@
 # 实验总账
 
-更新时间：2026-10-31（受控停止后、successor 启动前）
+更新时间：2026-11-01。当前状态原位维护；历史失败、成本与变更保留在结果文档和Git历史。
 
-研究顺序：先完成 Direct/A0 收益、稳定性、成本及错误分析，再开展 training-free RL，保留固定 A0 控制组。方法冻结后，Direct、A0、最佳 TFRL 均在完整 13,078 条 SLURP test 上报告指标；此前 test 子样本报告未用于调优，不视为污染。
+| 实验 | 完成量 | 结果 | 资源与效率 |
+| --- | --- | --- | --- |
+| Direct lock / aa / ab | 各1080/1080 | SLU-F1 45.1178% / 45.6633% / 45.2940% | 官方完整评分 |
+| A0 Fold B | 1080/1080 | SLU-F1 73.2225%，首轮收益锁定 | 多attempt合并，保留全部成本 |
+| A0 Fold A | 1080/1080 | SLU-F1 73.3139% | 8卡/2实例，2.568秒/条 |
+| REAL500 TP4-128 | 500/500 | SLU-F1 72.6877%，工程基线保留 | 8卡/2实例，2.766秒/条 |
+| TF-GRPO 63经验 H2 | 312/312 | learned−lock SLU −0.4813pp，未晋升 | 936请求，8卡/2实例，5.277秒/条 |
+| 短ID三臂 H2 | 312/312 | 短ID−lock +0.6731pp，95%区间跨0，未晋升 | 1248请求，8卡/2实例，7.1675秒/条 |
+| 全错组部分奖励学习 | 51/51组中间阶段完成 | 最终合并及首次修正均超库容量，未封存 | 累计308调用，6,026,841输入/757,815输出tokens |
+| 有界综合策略 | 实现与集成验证完成 | 新策略真实候选待验证，无精度结论 | 计划仅新增1次合并，复用306阶段及全部历史成本 |
+| 部分奖励候选 H2 | 0/312 | 等待正式封存候选 | 正常936请求，尚无ETA |
+| 最终三系统 test | 0/13078 | 方法冻结后完整评估 | 未运行 |
 
-| 实验 | 数据范围 | 当前状态 | SLU-F1 | 证据边界 |
-| --- | --- | --- | --- | --- |
-| Direct lock | TRAIN Fold B 1,080 行 | FINALIZED/PASS | 45.1178% | 完整官方评分 |
-| Direct aa | 同上 | FINALIZED/PASS | 45.6633% | 重复噪声估计 |
-| Direct ab | 同上 | FINALIZED/PASS | 45.2940% | 重复噪声估计 |
-| 初始 Agent A0 | 同上 | ABORTED；427/1,080 完整 checkpoint 行，653 行待 successor 续推；共享读取器已验证 427 行可保留 | 待完成 | 局部 checkpoint 非全量官方评分 |
-| Fold A 编码、检索准备 | TRAIN Fold A 1,080 行 | 编码 1,080/1,080 已 SEALED/FINALIZED；检索接续待核对 | 不适用 | 编码约 1.72 秒/条，2 workers、32 CPU 核、0 NPU；外层退出 127 记录保留 |
-| 当前 A0 方法的 Fold A 评估 | TRAIN Fold A 1,080 行 | 独立准入、完整推理及六列诊断已入队，待上游 | 待运行 | 真实预检与推理尚未执行 |
-| TFRL | 首轮 625 条 construction rows | 等待 D0/A0 lock | 待运行 | 313/312 split，K=4，最多三轮 |
-| 最终三系统比较 | 全部 13,078 条 test | 方法冻结后执行 | 待运行 | 10,068 子集仅作补充 |
+完成实验剩余0、ETA0。失败学习的后继没有可靠ETA。8卡分配不等于持续有效满载；单次最终合并是依赖瓶颈，不声称两实例满负载。CPU验证/分析与NPU任务异步；600秒或终态事件监测。
 
-旧 Agent 部分运行已封存，不与当前 A0 混合。中间准备失败保留为工程诊断，不纳入效果表。TFRL 相对固定 A0 至少提升 1 个百分点且通过完整评估后才接受。
+## 可观测系统
 
-[详细运行与工程记录](https://github.com/chaosxingxc-orion/omni/wiki/2026-10-31-A0-and-NPU-Scheduling)
+normal/debug使用独立配置；normal保留关键耗时、进度和完整恢复证据，debug记录音频读取/编码、JSON、HTTP分段、首次完整权重校验和缓存命中/失效原因，服务端增加直方图bucket。119项集成测试通过。
 
-## 当前执行面板
+已有单请求服务端窗口：queue 0.0000345秒、prefill 0.7069秒、decode 142.0853秒、TTFT 0.7347秒。它只验证采集通路，不代表高并发瓶颈；客户端HTTP响应头等待不是TTFT，模式生产开销与逐请求server trace尚未完成验收。
 
-初始 A0 已受控停止，原 attempt 不复活、不覆盖、不重放。工程修复与断点恢复门禁在 CPU 队列异步验证；NPU successor 只有在新 identity、4 行功能诊断和足够宽的持续负载窗口通过后，才接续剩余 653 行。报告同时记录已处理/总量、秒/条、条/小时、卡数、实例数、TP、ETA；模型调用数只作审计字段。
-
-[详细运行与工程记录](https://github.com/chaosxingxc-orion/omni/wiki/2026-10-31-A0-and-NPU-Scheduling)
+[完整现状与计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md) · [可观测模式](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md) · [详细实验结果](2026-10-31-A0-and-NPU-Scheduling)
