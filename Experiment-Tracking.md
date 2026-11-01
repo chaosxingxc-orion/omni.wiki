@@ -1,5 +1,9 @@
 # 实验总账
 
+## 2026-11-02：CPU-only evidence-card 消费端
+
+公开 `main` 提交 `f3d9042f5` 新增隔离的 TFRL evidence-card consumer。它只接受与原始数据实际 intent-slot relation 完全匹配、带来源和证据的卡片，并按 source/intent/slot/relation 稳定排序；无匹配、证据缺失、答案缺失或同键冲突时 fail-closed 回退 lock。组件不构造意图×槽位笛卡尔积、不读取 test 标签、不调用模型，也未接入 live runner 或登记 NPU 预算。纯 Python smoke 与语法检查通过，开发机未安装 pytest，未宣称完整 pytest 回归。
+
 更新时间：2026-11-01。当前状态原位维护；历史失败、成本与变更保留在结果文档和Git历史。
 
 | 实验 | 完成量 | 结果 | 资源与效率 |
