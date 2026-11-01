@@ -274,9 +274,11 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 
 队列监控修复已推送主仓 `016388cf`：进程存活、日志终态和 checkpoint 仍按原轮询频率检查；等待 gated job 时昂贵的 `npu-smi`/Docker 卡探测默认缓存 600 秒，每个任务首次进入门禁强制探测。这样降低监控开销，同时保留断点恢复、未知启动拒绝和防止盲启动的卡安全门禁。CPU 回归 50 项通过；完整 study 测试仍需固定镜像复核。
 
-## TFRL-v2 bank 准入诊断（2026-11-02）
+## TFRL-v2 bank 准入诊断（2026-11-02，状态修正）
 
-TFRL-v2 bank 的 CPU 准入诊断已推送主仓 `0b0d0247`。当前 `bank-release-v1.json` 的 H1、H2 和 union 三份 release 均为 `ready=false`，每份有 7 个阻塞项：receipt zero hash、未完成 `vllm-tokenize` 计量、exemplar/rule hash 缺失、token count 未测量及 receipt artifact 不存在。诊断工具 fail-closed，不创建伪造 bank；真实审计结果见 [bank readiness JSON](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-02-tfrl-v2-bank-readiness.json)。完成固定镜像内真实 distillation 和 tokenizer 计量前，不安排 TFRL-v2 smoke 或大规模 NPU。
+公开仓库中的 readiness 描述曾停留在 bank 尚未生成的旧状态。2026-11-02 在 181 的受控外部 data-root 上，使用固定镜像重新运行 `tfrl_v2_bank_readiness.py --data-root /mnt/cephfs/xingchao/omni`，H1、H2 和 union 三份 release 均返回 `ready=true`。canonical receipt、文件字节 hash、内容 hash、schema 与 `vllm-tokenize` token 计量均已通过；三份 receipt hash 为 `98959ae9…cc57`、`d6eecb62…ccef`、`c62a0b44…f9c3`。raw trajectory、credit、contrast-pairs 和 source rows 仍留在受限目录，未进入公开仓库。
+
+该结果只证明 bank 资产可验证，不代表 TFRL flight 已准入。五个 TFRL 配置仍含 R01C 前置 pin 的 zero sentinel，`PORT_DEPLOYMENT_PROFILE`、root admission、owner countersign、cell repin/flip 和 detached 4-row smoke identity 尚未完成；因此仍不启动 smoke 或 Fold B 大规模 NPU。公开仓库的 readiness 工具继续 fail-closed，运行时必须显式提供 181 的 `--data-root`。
 
 ## 2026-11-02：工程效率与 TFRL CPU 修复
 
