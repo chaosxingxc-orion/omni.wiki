@@ -18,6 +18,7 @@
 当前已完成的H2实验剩余0、ETA0；下一轮实验须等待工程修复审查。结构化经验规则校验已合入公开main（fa0a14dd），固定镜像回归79项通过；VerifiedImport 同进程内容复用已合入公开main（36ae9f33，基础实现3c00f3e8），181固定镜像相关回归59项通过，并在每次缓存命中重新校验SHA，文件替换/删除仍fail-closed。该修复尚未启动新的NPU实验，8卡持续有效满载仍未被证明。8卡分配不等于持续有效满载；单次最终合并是依赖瓶颈，不声称两实例满负载。CPU验证/分析与NPU任务异步；600秒或终态事件监测。
 
 来源条件化候选已完成CPU-only构建并公开（main `9994e218`）：固定H1的51组/102个原操作，保留5条与来源语义直接一致、含scope、trigger、action、exceptions、来源SHA和冲突状态的规则；结构化校验、TF-GRPO与队列原型回归47项通过，新增模型调用和评分均为0，未读取H2/test，也未做意图×槽位笛卡尔积。生成器自动拒绝H1审计标记的F1/F2/F3/F4/F5/F8高风险来源，并强制意图、槽位、组件及意图—槽位关系均来自固定H1 roster。候选仍标记为`eligible=false`，需完成固定消费端反例审查和准入演练后才能登记NPU预算。
+固定消费端 dry-run 已通过并公开（main `36e3c0a1`）：5条规则、2047字符投影、5个来源payload全部按SHA复核；运行配置和Solver prompt均未改变，新增模型/评分调用为0，H2/test未读取。该结果只证明解析和来源绑定兼容，不代表精度收益，候选仍未准入NPU。
 
 三队列解耦仍未准入：现有 node-pipeline 只有 CPU prepare worker 与模型 contact barrier。一次 ready FIFO 改造在181固定镜像原生流水线测试中约3分钟未终态，已撤销且未影响运行树；阻塞记录已发布（main `00b7c1c2`）。后续必须先设计显式状态机、取消排空、prefix/实例亲和和 checkpoint 恢复，再重新验证，不能把简单 pending 扫描替换称为三队列完成。
 隔离的三队列状态机原型已完成并公开（main `b3c774ad`）：明确 prepare/ready/generation、P→S 依赖、FIFO、实例/prefix 亲和、draining 取消语义和 checkpoint/restore；181 固定镜像纯 CPU 测试3项通过。原型尚未接入 live runner，仍需 fake callback 和小批量 smoke 验证后才能替换现有 barrier。
