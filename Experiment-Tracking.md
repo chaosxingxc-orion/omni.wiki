@@ -28,6 +28,10 @@ dry-run 的 fail-closed 单测已合入 main `a31c9831`，181固定镜像综合�
 
 监控已补充逐加速卡利用率证据并公开（main `8807d8e8`）：每轮只执行一次 `nvidia-smi`/`npu-smi`，保留设备 ID、利用率、显存和功耗，再从同一轮数据派生兼容的聚合字段；设备读取失败会明确记录为空，不把“已分配”写成“满载”。固定 181 镜像相关回归 46 项通过。真实 8 卡持续有效满载仍未有运行证据，下一次受控 smoke 必须报告逐卡样本、有效占用时间和空闲尾部。
 
+运行态核验（2026-11-01 17:23 UTC）：181 上两个 TP4 vLLM 服务仍驻留，最近逐卡 AICore 利用率约 82.9%–93.1%，HBM 约 61.4/65.5 GiB；15 秒窗口内两个实例的请求计数和生成 token 均未增长，因此这段时间只能记为服务驻留，不能记为推理满载。历史指标累计约 2,177/2,231 个成功请求，不能据此推断当前有新实验。
+
+`tfgrpo-corrected-learning-v1` 的权威失败状态已核验：146/146 个已写入 contact 均有 response，observer 记录 146/187 contacts、3/32 groups，最终 `candidate_present=false`，失败原因为 `LearningError: one nonempty semantic advantage block required`，并明确 `automatic_retry=false`、保留 receipts/pending intents/FIT/generation costs。当前没有学习进程；在拿到原始优势 response 并完成 CPU-only 解析复现前，不恢复或重发该任务。
+
 当前尚未实施的效率优化按优先级收敛为：先完成真实 runner 的 prepare/ready/generation 解耦与多任务资源归属；再做同进程已验证对象和数据准备的长期 worker 复用；随后用实测生成长度决定分阶段预算；最后评估音频特征缓存与 prefix 亲和调度。全量音频预加载暂不是最高收益项：现有客户端读取/base64约0.018秒/条，必须先证明 encoder/H2D 重复搬运才值得投入。以上项目均保持候选 held，未登记 NPU 预算。
 
 ## 可观测系统
