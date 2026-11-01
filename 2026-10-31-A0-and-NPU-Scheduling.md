@@ -174,6 +174,14 @@ CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号
 
 独立Astra审查已满足启动条件，但派发尚无实际报告。2026-11-01 12:10 UTC再次显式指定 `gpt-6-astra`、`fork_turns=none`，提交源码 `07f0886c` 与46项哈希证据。子任务结束时仅返回仓库规则确认，核查报告与issues文件均不存在；因此没有完成独立审查，原因尚不能确定。不自动反复派发，不以主线程分析替代Astra结论。当前三臂实验保持后台执行。继续检查两条RSI路线的困难集选择、全错组信号、知识构建/消费归因、跨轮策略版本、LoRA rollout/log-prob一致性及多模态回归。没有生产权重LoRA训练或已确认的TFRL增益。
 
+## H1错误诊断与学习信号
+
+完整H1 313条中错误208：意图单错32、槽位单错132、两者都错44；历史全错且fresh仍错171条中，槽位单错105。P/S未发生length截断，不支持仅增加输出预算。
+
+对同一313条Solver原始输出做完整官方CPU对照，交付规范化使SLU-F1 **56.9463%→66.5031%**、严格正确 **59→105**，修复47条、破坏1条；新增模型调用0。来源绑定评分receipt和归档已核验，应保留规范化。P候选已含正确意图不等于槽位证据充分，不能从最终错误直接归因于感知或Solver。
+
+固定部分奖励 `(IntentExact+ExactSlotF1)/2` 在历史174个全错组中发现51组有对比差异、123组仍同分。独立TF-GRPO奖励模式与恢复绑定已实现，75项测试通过；真实学习尚未执行。下一步51组/204条历史轨迹、正常307次学习调用，历史成本保留；不是已验证算法收益。[详细结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-h1-error-diagnosis-and-dense-credit-zh.md)。
+
 ## 备用方案与 CPU 准备
 
 odd40 完整答案选择方案已完成 construction625 供给审计：625/625条供给发生变化、0回退，平均重合10/20条；语句与知识池重叠为0。A/B答案相同时交付A，不同时最多一次选择；非法选择回退A，不拼接实体。H1/H2首阶段供给625/625已核验，但未开展真实精度实验，不能当作有效后继收益。[设计与审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-10-31-tfrl-next-method-plan-zh.md)。
