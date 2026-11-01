@@ -180,7 +180,7 @@ CPU真实tokenizer审计：63条经验只将展示用长SHA编号换成短编号
 
 平均单样本耗时1612.725秒；准入→P218.235秒，P/长ID/短ID/lock HTTP分别296.780/433.186/373.456/260.556秒。音频读取编码仅0.0478秒/条、FIT12.943秒/条（容量等待11.199秒）。嵌套区间不可相加，HTTP没有TTFT细分，固定顺序不作因果加速结论。[完整耗时审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-tfgrpo-render-h2-cost-timing.json)。
 
-后继H1部分奖励学习已通过执行树103项测试并准入。前序释放后在全局guard内排空请求、登记16384完成预算身份，无引擎重启或租约清除。12:52 UTC定时观察：236请求/167响应，163次摘要、4次优势分析，组更新0/51；正常307次预算，尚无可靠ETA；600秒观察与异步归档运行。没有新候选收益结论。
+部分奖励学习51组的307次请求全部响应：204摘要、51优势分析、51组更新、1次合并。输入6,020,672/输出750,133 tokens。最终99条新增经验16511字符超过16000上限，候选未封存，不能进入精度评估。已验证306个阶段可复用，独立最终修正只增加一次带明确容量限制的合并；109项执行树测试通过，最终修正新增1次调用后仍返回16511字符，候选未封存，停止重复相同修正。后继完整H2 312条/936调用等待修正候选正式封存；原失败和全部成本保留。
 
 ## H1错误诊断与学习信号
 
@@ -203,3 +203,8 @@ odd40 完整答案选择方案已完成 construction625 供给审计：625/625�
 CPU读取的原始utterance身份和官方评分器选择均已修复，20项定向测试通过，完整H2分析成功；冻结推理树未修改，修正代码及评分来源单独记录。修复接续新增模型调用0。
 
 历史运行快照：10:36 UTC两实例各128个运行请求，等待0、抢占0；逐卡瞬时AICore95/36/28/100/0/100/23/24%，不能声称持续满载。主线程已恢复原位维护[任务现状、需决策内容及下一阶段计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md)，当前没有需用户补充批准的阻塞。
+
+
+## 可观测系统：normal 与 debug
+
+按最新要求将观测配置独立：normal保留进度/成本/关键耗时/恢复证据，debug增加细粒度客户端事件及服务端直方图bucket。当前vLLM已有queue/prefill/decode/TTFT等指标，旧观察脚本未保存；新增采集器实测每实例183个series，支持起止窗口差分、计数回退和缺失检测，默认600秒/终态事件。实例汇总不能冒充逐请求trace；观测开销和逐请求服务端关联仍需验收。[实现与边界](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md)。
