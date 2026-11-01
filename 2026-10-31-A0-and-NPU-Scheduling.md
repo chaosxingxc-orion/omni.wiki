@@ -255,3 +255,11 @@ normal/debug配置已分离，固定有效配置及SHA。normal保留进度、�
 提交 `31935f49` 已推送 `main`。ready queue 状态机新增 `checkpoint_to`/`restore_file`：临时文件写入后执行文件 `fsync`、原子替换和父目录 `fsync`，SSH 中断或进程崩溃时恢复只能读到旧的完整状态或新的完整状态；新增测试覆盖恢复、重写和序列化失败保留旧 checkpoint。环境未安装 pytest，因此使用独立 checkpoint smoke、Python 编译检查、完整准入 gate 3/3 和公开队列/guardian/利用率回归 **48/48** 验证。
 
 同时登记下一轮 CPU-only TFRL 单组件协议：只改槽位证据条件化的知识消费，保持 P、知识构建、奖励、模型和解码固定；开发集从固定 TRAIN 困难样本按原始关系分布冻结，不使用 test 调优；官方评分确认轨迹，晋升门槛为 SLU-F1 至少 +1pp 且 Intent 不降。协议尚未准入 NPU，当前仍没有新的实验请求。
+
+## 2026-11-02：运行态与 TFRL 结果核验
+
+181 当前只有两个驻留 TP4 服务（合计 8 卡），没有活跃学习进程。REAL500 的 TP4-S96、TP4-S128、TP8-S256 均已完成 500/500；current-seed H1/H2 也已完成 313/313 与 312/312，checkpoint 和 run manifest 完整，未知请求没有重放。驻留服务占卡不等于持续任务满载。
+
+固定 625 条开发集合的官方合并结果为 `vote - lock = -0.4040pp SLU-F1`，H1 为 `-1.2455pp`、H2 为 `+0.4074pp`，低于预登记 `+1pp` 门槛且方向不一致，current-seed 家族已进入 `stopped-family`，不能在同一 H1/H2 上继续调参。该开发结果不读取完整 test 标签，也不使冻结的 13,078 条 test 失效。
+
+已登记的 TFRL-v2 证据条件化消费仍处于 pending：bank receipt、exemplar bank、rule bank 均为零 hash，flight-start rail 会拒绝 pending/估算 token/来源重叠，因此尚未准入 smoke 或大规模 NPU。最新代码仓结果说明见 [`2026-11-02-runtime-and-tfrl-status-zh.md`](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-runtime-and-tfrl-status-zh.md)。
