@@ -344,8 +344,8 @@ Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请�
 
 真实 H2 候选未通过晋升门槛；连续八卡任务满载仍未验证。HTTP 首部等待均值 313.866 秒/请求，轨迹槽位等待均值 129.206 秒/样本（P95 804.397），FIT 容量等待均值 3.762 秒/请求；这些是不同测量范围，不能直接相加。
 
-固定 real100 的准入检查已修复并发布到 main（`89543933`）：除 manifest 外，现在核对真正执行的 dataset view、顺序、内容哈希、split identity 及 run/attempt，防止误绑定旧 500 行 runner。固定 saea 镜像中的 8 项针对性测试通过。该结果是代码校验结果，不是吞吐提升。
+固定 real100 的准入检查已修复并发布到 main（`89543933`）：除 manifest 外，现在核对真正执行的 dataset view、顺序、内容哈希、split identity 及 run/attempt，防止误绑定旧 500 行 runner。固定 saea 镜像中的 9 项针对性测试通过。该结果是代码校验结果，不是吞吐提升。
 
-C32 held 队列已在核验两个 live TP4 容器的镜像、设备映射、命令参数及 profile 后改绑正确 s128 receipt；历史 queue 已保留。队列仍为 **HELD_NOT_ADMITTED**，新增模型调用 **0**，尚无完成样本或 ETA。并发扫描仍需独立 candidate、shared FlightRuntime preparation 和完整准入；不会用 manifest 校验代替执行准入。
+C32 held 队列已在核验两个 live TP4 容器的镜像、设备映射、命令参数及 profile 后改绑正确 s128 receipt；历史 queue 已保留。队列仍为 **HELD_NOT_ADMITTED**，新增模型调用 **0**，尚无完成样本或 ETA。固定真实 100 条已从原始 500 条执行视图直接派生并通过 CPU-only execution-view 验证（`a0df4fa5`），没有重采样或模型调用。并发扫描仍需独立 candidate、shared FlightRuntime preparation 和完整准入；不会用 manifest 校验代替执行准入。
 
 下一步在固定真实名单上验证准备/生成分离、兼容任务调度和候选规则预检查；按完成样本/总数、秒/条、资源、等待、成本与准确率报告。完整 13,078 条 test 在方法冻结后评估。
