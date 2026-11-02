@@ -328,7 +328,7 @@ R01C 的 625 条 CPU-only preparation 已在 181 固定环境通过 provenance b
 
 ## 2026-11-02：Dense synthesis H2 终态
 
-Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请求收到响应；8 卡、2 个 TP4 实例。generation **1634.302 秒（5.238 秒/条）**，campaign **1750.358 秒（5.610 秒/条）**，总 tokens **8,887,887**。
+Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请求收到响应；8 卡、2 个 TP4 实例。按终态凭证，生成阶段 **1891.170 秒（6.061 秒/条）**。
 
 | 分支 | Intent | SLU-F1 | 结论 |
 | --- | ---: | ---: | --- |
@@ -340,8 +340,12 @@ Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请�
 
 [完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-full-result-zh.md) · [成本](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-cost-timing.json) · [归档核验](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-terminal-archive-verification.json)
 
-## 2026-11-02：Dense H2 终态更正
+## 当前工程修复与下一实验
 
-上一版 Dense H2 结果沿用了旧的生成计时，现以终态凭证为准：真实开发集 **312/312**，936/936 原生请求，8 卡、2 个 TP4 实例，生成阶段 **1891.170 秒（6.061 秒/条）**。learned SLU-F1 **66.7400%**，lock **66.0671%**，差 **+0.6729pp**；Intent 差 **−1.6026pp**，候选未晋升。`continuous_full_utilization_verified=false`，服务驻留不代表持续八卡任务满载。
+真实 H2 候选未通过晋升门槛；连续八卡任务满载仍未验证。HTTP 首部等待均值 313.866 秒/请求，轨迹槽位等待均值 129.206 秒/样本（P95 804.397），FIT 容量等待均值 3.762 秒/请求；这些是不同测量范围，不能直接相加。
 
-HTTP 首部等待均值 313.866 秒/请求，轨迹槽位等待均值 129.206 秒/样本（P95 804.397），FIT 容量等待均值 3.762 秒/请求；contact lock 总等待约 0.003 秒。后续并发 32/48/64/96 探索需使用新的 deployment profile，同时绑定 slot、queue、`max-num-seqs`、实例/卡数和预算。完整 13,078 条 test 继续冻结，不参与调优。
+固定 real100 的准入检查已修复并发布到 main（`89543933`）：除 manifest 外，现在核对真正执行的 dataset view、顺序、内容哈希、split identity 及 run/attempt，防止误绑定旧 500 行 runner。固定 saea 镜像中的 8 项针对性测试通过。该结果是代码校验结果，不是吞吐提升。
+
+C32 held 队列已在核验两个 live TP4 容器的镜像、设备映射、命令参数及 profile 后改绑正确 s128 receipt；历史 queue 已保留。队列仍为 **HELD_NOT_ADMITTED**，新增模型调用 **0**，尚无完成样本或 ETA。并发扫描仍需独立 candidate、shared FlightRuntime preparation 和完整准入；不会用 manifest 校验代替执行准入。
+
+下一步在固定真实名单上验证准备/生成分离、兼容任务调度和候选规则预检查；按完成样本/总数、秒/条、资源、等待、成本与准确率报告。完整 13,078 条 test 在方法冻结后评估。
