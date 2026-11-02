@@ -1,6 +1,6 @@
 # A0、工程效率与TFRL结果追踪
 
-更新：2026-11-02 14:42（北京时间）。本页原位维护当前结果；历史过程见Git历史和各项证据，不把旧运行快照作为当前状态。
+更新：2026-11-02 15:18（北京时间）。本页原位维护当前结果；历史过程见Git历史和各项证据，不把旧运行快照作为当前状态。
 
 **首轮A0收益已锁定；TFRL尚无通过门槛的稳定收益；完整test尚未执行。** 最新终态06:37 UTC：C96完成500/500，8卡/2实例，3.131秒/条、SLU-F1 71.6907%，剩余0。后继学习正式接线待完成，持续队列目标尚未达到。服务驻留和分配8卡均不证明持续满载。
 
@@ -69,7 +69,7 @@ Dense两臂SLU为66.7400%/66.0671%，Intent为76.9231%/78.5256%；SLU差值95%�
 
 固定H1/H2为313/312，合计625条；名单稳定但不是已统计确认的难例集。625覆盖52/60意图、43/55槽位、144/432种TRAIN实际关系。当前来源隔离下没有额外TRAIN可补抽；先复用历史证据、有限补测后固定难例子集，扩大覆盖须明确知识来源划分影响。H2已多次用于开发，不能称未接触的确认集。最终完整13,078条test不用于调优，历史采样汇报不使其自动失效。
 
-LoRA独立镜像与meta/导入验证完成，主Thinker限定192个注意力模块、约1337万可训练参数，塔与投影冻结；tiny音频/冻结特征forward等价。生产权重训练、反向、checkpoint恢复、adapter回灌及多模态回归尚未完成。独立Astra仍无有效对抗性审查报告。
+LoRA独立镜像与meta/导入验证完成，主Thinker限定192个注意力模块、约1337万可训练参数，塔与投影冻结；tiny音频/冻结特征forward等价。生产权重训练、反向、checkpoint恢复、adapter回灌及多模态回归尚未完成。独立Astra静态对抗性审查已交付：执行前要求共享入口、完整wire FIT和原生恢复，候选发布前要求跨批融合与语义支持核验。
 
 ## 下一阶段与决策
 
@@ -86,3 +86,9 @@ LoRA独立镜像与meta/导入验证完成，主Thinker限定192个注意力模�
 - [Dense H2完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/2026-11-01-dense-h2-full-result-zh.md)
 
 用户最新方向：先保证有效NPU后继队列和已识别工程修复，再聚焦TFRL设计与优化；不无限扩展工程扫参。讨论重点是难例学习信号、知识构建/消费、规则支持与反例、固定数据配对验证和跨轮RSI。
+
+## 分批学习接线与验证
+
+共享FlightRuntime已接入显式grounded注册、来源预检、metered caller、原生FIT接口、artifact封存和NativeContactReplay。103项运行时回归及后续47项任务/真实FIT路径/封存测试通过（组合重叠，不相加）；网络端点仍为测试替身。真实任务已CPU准备成功：51组/102操作、3次生成和3次FIT预算，完整309次历史成本绑定，新增生成0。注册/准入及真实NPU执行尚待完成；分片不会被发布成最终候选。
+
+[接入与验证边界](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-grounded-runtime-integration-zh.md) · [独立对抗性审查](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-grounded-adversarial-review-zh.md)
