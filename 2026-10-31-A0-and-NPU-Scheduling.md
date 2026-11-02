@@ -346,6 +346,12 @@ Dense synthesis H2 已完成 **312/312** 条真实开发样本，936/936 次请�
 
 固定 real100 的准入检查已修复并发布到 main（`89543933`）：除 manifest 外，现在核对真正执行的 dataset view、顺序、内容哈希、split identity 及 run/attempt，防止误绑定旧 500 行 runner。固定 saea 镜像中的 9 项针对性测试通过。该结果是代码校验结果，不是吞吐提升。
 
-C32 held 队列已在核验两个 live TP4 容器的镜像、设备映射、命令参数及 profile 后改绑正确 s128 receipt；历史 queue 已保留。队列仍为 **HELD_NOT_ADMITTED**，新增模型调用 **0**，尚无完成样本或 ETA。固定真实 100 条已从原始 500 条执行视图直接派生并通过 CPU-only execution-view 验证（`a0df4fa5`），没有重采样或模型调用。并发扫描仍需独立 candidate、shared FlightRuntime preparation 和完整准入；不会用 manifest 校验代替执行准入。
+C32 的固定 100 条真实执行视图、共享 FlightRuntime 首 P 准备和注册均已成功，正式准入返回 `admission_minted=true`。代码已同步 main（`0c269e8b`），固定镜像 10 项针对性测试通过。
+
+身份审计纠正：旧 real500 s128 receipt 不能代表当前 48k 服务。新 candidate 使用当前会话绑定的 `060ddcccb5b480e0a4e5c976a328170688370b21ffd7a1e46edc8b63a70f013c`；服务引擎 profile 保持不变，独立客户端 profile 仅设置每实例并发32。旧队列和错误绑定的历史记录保留。
+
+C32 共享 runner 已 detached 启动，8 卡、2 个 TP4 实例、每实例并发32、引擎 s128/ctx49152、completion4096/reasoning3072。01:27 UTC 首次观察为 **0/100**，处于启动/预检阶段，暂无有效秒/条或 ETA，尚未确认生成请求。状态、checkpoint、contact journal 写本地持久盘；CPU 观察按600秒/终态触发，开发机异步归档。运行中归档不作为自动恢复依据。
+
+100条名单不能充分验证每实例64/96的持续饱和收益，后续完整500条用于确认工程配置；不把小名单尾部吞吐或服务驻留称为持续满载。
 
 下一步在固定真实名单上验证准备/生成分离、兼容任务调度和候选规则预检查；按完成样本/总数、秒/条、资源、等待、成本与准确率报告。完整 13,078 条 test 在方法冻结后评估。
