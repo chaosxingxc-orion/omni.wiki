@@ -54,7 +54,7 @@ normal/debug使用独立配置；normal保留关键耗时、进度和完整恢�
 
 已有单请求服务端窗口：queue 0.0000345秒、prefill 0.7069秒、decode 142.0853秒、TTFT 0.7347秒。它只验证采集通路，不代表高并发瓶颈；客户端HTTP响应头等待不是TTFT，模式生产开销与逐请求server trace尚未完成验收。
 
-[完整现状与计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-01-task-status-decisions-next-plan-zh.md) · [可观测模式](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md) · [详细实验结果](2026-10-31-A0-and-NPU-Scheduling)
+[完整现状与计划](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/Research-Status-and-Plan.md) · [可观测模式](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-01-observability-modes-zh.md) · [详细实验结果](Research-Status)
 
 ## 2026-11-02：TFRL-v2 准入复核
 
