@@ -1,16 +1,6 @@
 # 实验总账
 
-## 2026-11-02：TFRL-v2 admission audit
-
-181 固定 `saea-base:20261030-naturalend-v1` 镜像已执行公开的 CPU-only admission audit（main `3899eda32`）。真实 readiness 为 `ready=false`，`model_calls=0`、`test_labels_read=false`。阻断项包括：root admission 仍为 `DRAFT-NOT-MINTED`、`PORT_DEPLOYMENT_PROFILE` 缺失、bank release 仍含 pending/zero sentinel，以及 9 个 construction/Fold-B smoke/iteration FIT 与 generation plan 仍为 `DRAFT-HELD-REGISTERED_BEFORE_CONTACT`。该结果不启动模型请求；TFRL smoke 继续 held。
-
-## 2026-11-02：三队列 live runner 接入桥
-
-公开 `main` 提交 `3fdb1f0c0` 新增默认关闭的 `QueuePipelineBridge`，后续 `8aa21a55e`、`0d0992f81` 修正并验证跨轮次单调 stage 身份。它把现有 `NodePipelineCoordinator` 的 prepare、model contact 和 terminal callback 映射到 durable 三队列 checkpoint，并强制同一 member 的阶段依赖只能在前一阶段 observed 后解锁；未知、重复或乱序事件沿用 fail-closed 语义。未注入 bridge 时旧 runner 路径保持不变，因此没有改变既有实验配置或请求顺序。新增 bridge 单测和纯 Python smoke 通过；尚未在 live NPU runner 启用，也没有新增模型调用。
-
-## 2026-11-02：CPU-only evidence-card 消费端
-
-公开 `main` 提交 `f3d9042f5` 新增隔离的 TFRL evidence-card consumer。它只接受与原始数据实际 intent-slot relation 完全匹配、带来源和证据的卡片，并按 source/intent/slot/relation 稳定排序；无匹配、证据缺失、答案缺失或同键冲突时 fail-closed 回退 lock。组件不构造意图×槽位笛卡尔积、不读取 test 标签、不调用模型，也未接入 live runner 或登记 NPU 预算。纯 Python smoke 与语法检查通过，开发机未安装 pytest，未宣称完整 pytest 回归。
+当前完整运行状态见[研究状态](Research-Status)。截至2026-11-02 14:38 UTC，Direct完整测试已完成3,362/13,078；ACE v2等待生成释放，Reflexion已准入待实际前驱绑定。历史TFRL-v2 bank路线的准入失败保留于下方历史记录，不能代表当前全部TFRL路线状态。
 
 更新时间：2026-11-01。当前状态原位维护；历史失败、成本与变更保留在结果文档和Git历史。
 
