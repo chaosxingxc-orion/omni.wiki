@@ -33,7 +33,7 @@
 
 C64固定500条确认已完成 **500/500**：SLU-F1 **72.8317%**、Intent **87.0%**；入口至评分1676.829秒，**3.354秒/条**，观察计时1718.753秒另列。1000次调用、输入6,202,088/输出1,610,231 tokens；全500断点、1000请求/响应/FIT来源核验，未知0。剩余0、ETA0；终态归档完整，逐请求FIT保留，独立FIT attempt缺失如实记录。
 
-C96已于06:37 UTC完成 **500/500**，8卡/2实例，未知请求0。入口至评分1565.286秒、**3.131秒/条**，比C64同口径缩短6.65%；至生成释放1454.200秒，比C64的1566.862秒缩短7.19%。官方SLU-F1 **71.6907%**、Intent **85.2%**，1000调用、输入6,179,793/输出1,648,956 tokens。全500断点、1000请求/响应/FIT核验通过；终态归档394,045,440字节已校验。剩余0、ETA0。单轮随机输出、输出长度和缓存等存在混杂，不能把精度变化归因于并发，也不能宣称全局最优。学习后继共享接线和真实准备/注册已完成；最近核验时尚无新生成，持续队列目标尚未达到。
+C96已于06:37 UTC完成 **500/500**，8卡/2实例，未知请求0。入口至评分1565.286秒、**3.131秒/条**，比C64同口径缩短6.65%；至生成释放1454.200秒，比C64的1566.862秒缩短7.19%。官方SLU-F1 **71.6907%**、Intent **85.2%**，1000调用、输入6,179,793/输出1,648,956 tokens。全500断点、1000请求/响应/FIT核验通过；终态归档394,045,440字节已校验。剩余0、ETA0。单轮随机输出、输出长度和缓存等存在混杂，不能把精度变化归因于并发，也不能宣称全局最优。学习后继已完成3片，见下节；当前队列空闲，持续负载目标尚未达到。
 
 [完整C64 REAL500结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-concurrency-real500-c64-result.json)
 
@@ -87,11 +87,13 @@ LoRA独立镜像与meta/导入验证完成，主Thinker限定192个注意力模�
 
 用户最新方向：先保证有效NPU后继队列和已识别工程修复，再聚焦TFRL设计与优化；不无限扩展工程扫参。讨论重点是难例学习信号、知识构建/消费、规则支持与反例、固定数据配对验证和跨轮RSI。
 
-## 分批学习接线与验证
+## 分批学习结果
 
-共享FlightRuntime已接入显式grounded注册、来源预检、metered caller、原生FIT接口、artifact封存和NativeContactReplay。103项运行时回归及后续47项任务/真实FIT路径/封存测试通过（组合重叠，不相加）；网络端点仍为测试替身。真实任务已CPU准备成功：51组/102操作、3次生成和3次FIT预算，完整309次历史成本绑定，新增生成0。注册、预算身份切换和准入已完成；首次启动被生产vLLM身份兼容检查拦在请求前，0新增模型/tokenizer调用，修复与回归进行中；分片不会被发布成最终候选。
+真实分片任务已完成并终态核验：**3/3片，51组/102操作，3份原生FIT全部通过，未知请求0**。新增3调用、输入95,974/输出12,548 tokens；连同历史共312调用、输入6,128,213/输出774,237 tokens。生成192.475秒，64.158秒/片，容器墙钟284.193秒另列；8卡/2实例，剩余0、ETA0。分片不是独立评测样本，不能与REAL500秒/条比较。归档、FINALIZED状态及原生响应已核验，独立FIT attempt不存在如实记录。只有3个学习请求，未实现持续8卡满载，任务完成后队列空闲。
 
-[接入与验证边界](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-grounded-runtime-integration-zh.md) · [独立对抗性审查](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-grounded-adversarial-review-zh.md)
+这些仍是中间产物，最终融合尚未实现，没有新的候选或精度结论。下一步优先补齐融合、语义支持和候选评估功能；首次启动暴露的生产入口兼容问题已在实际执行树修复，公开依赖闭环及恢复屏障另做回归验收。
+
+[完整结果](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/2026-11-02-grounded-shards-result.json)
 
 ## 开发顺序与两阶段研究路线
 
@@ -100,3 +102,5 @@ LoRA独立镜像与meta/导入验证完成，主Thinker限定192个注意力模�
 第一阶段：系统构建、TFRL轨迹优化与稳定采集。第二阶段：依赖第一阶段稳定系统和轨迹的LoRA系统级强化学习；目前仍暂缓生产训练。已有TFRL轨迹可用于诊断和适用的监督初始化，不能直接冒充新策略的在线RL rollout。
 
 [可复用功能/非功能工程规范](https://github.com/chaosxingxc-orion/omni/blob/main/docs/engineering/development-and-quality-contract-zh.md) · [两阶段路线与验收](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/decisions/2026-11-02-two-stage-rsi-roadmap-zh.md)
+
+公开功能入口依赖与全局未知恢复屏障已补齐，固定镜像153项回归通过（22.44秒）；替身测试与真实3片结果分开记录，尚未生产崩溃演练。
