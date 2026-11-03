@@ -93,3 +93,7 @@ P-off 已完成并独立核验 **313/313、FINALIZED**：官方 **SLU-F1 67.2797
 P-off 313条逐样本关联已完成：准入到P的138.68秒拆为trajectory slot等待119.60秒（约86.24%）与其他经过时间19.09秒。等待中位数接近0、P95 415.78秒，分布很不均匀；其他时间不等于纯CPU。音频读取1878次，平均0.005秒。现有证据优先指向槽位调度，不能把准入到P的138.68秒全归因于数据搬运。下一步先关联现有逐样本事件，必要时补槽位持有/释放观测；调度改动另立对照，不混入当前thinking三档。详见[等待拆解](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/h1-off-phase-wait-analysis.md)。
 
 GEPA候选模板发布接口已实现并通过81项固定镜像回归（2.43秒），支持来源校验、原子发布、精确重入和原生模板pin。真实动态搜索、封存P导入仍未完成，不计算法收益。
+
+## GEPA执行接线结果
+
+共享P、gepa/lock双Solver的官方评分入口已实现，完整名单与sealed delivering score一致性检查8项测试通过。严格GEPA三调用布局的原生响应捕获支持已修复，51项固定镜像回归通过（20.37秒）；未放宽跨候选响应重放。真实tokenizer材料构建和配置化登记仍在联调，尚未启动GEPA探测、尚无搜索收益。后继将先用固定233/80分区的前16条feedback验证机制，正常48调用、fallback上限96、FIT48。
