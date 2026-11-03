@@ -25,3 +25,7 @@
 [Perception thinking与Agent锁定方案](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/operations/Perception-Thinking-and-Agent-Lock.md)：H1复用313条，比较P关闭/512/3072预算，S保持3072；冻结后H2完整312条筛查。旧Q4_K_M复测P关闭节省43.1%请求延迟合计但SLU−1.49pp，不能直接当当前BF16/NPU收益。当前模板支持开关，真实服务机制检查仍待执行。
 
 03:30完成187条的平均时延拆解：准入→P140.87秒、P全请求241.53秒、P→S4.43秒、S全请求199.72秒、收尾2.57秒，总589.11秒。单样本并行延迟不是7.1167秒/条的墙钟吞吐；无缺失计时，服务端同期解码占主导，客户端包装与准备也需优化。
+
+## 小规模Agent对照执行
+
+全量A0保持暂缓；原972次响应及FIT已核验，旧租约封存释放。共享H1工具已接入P thinking off/512/3072配置，S保持3072，固定313条数据，26项固定镜像回归通过。P-off真实stage、313条CPU供给准备、登记均已完成，准入与环境预检已完成；P-off生成容器03:59:43 UTC启动；首个模型响应尚未核实，无三档精度结果；short/baseline仍待stage，不能称连续队列已就绪。
