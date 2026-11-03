@@ -90,6 +90,6 @@ P-off 已完成并独立核验 **313/313、FINALIZED**：官方 **SLU-F1 67.2797
 
 ## 等待成本与消费接口进展
 
-P-off 313条已完成debug日志中，trajectory slot等待平均119.60秒（P95 415.78秒）；音频读取1878次，平均0.005秒。现有证据优先指向槽位调度，不能把准入到P的138.68秒全归因于数据搬运。下一步先关联现有逐样本事件，必要时补槽位持有/释放观测；调度改动另立对照，不混入当前thinking三档。详见[等待拆解](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/h1-off-phase-wait-analysis.md)。
+P-off 313条逐样本关联已完成：准入到P的138.68秒拆为trajectory slot等待119.60秒（约86.24%）与其他经过时间19.09秒。等待中位数接近0、P95 415.78秒，分布很不均匀；其他时间不等于纯CPU。音频读取1878次，平均0.005秒。现有证据优先指向槽位调度，不能把准入到P的138.68秒全归因于数据搬运。下一步先关联现有逐样本事件，必要时补槽位持有/释放观测；调度改动另立对照，不混入当前thinking三档。详见[等待拆解](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/h1-off-phase-wait-analysis.md)。
 
 GEPA候选模板发布接口已实现并通过81项固定镜像回归（2.43秒），支持来源校验、原子发布、精确重入和原生模板pin。真实动态搜索、封存P导入仍未完成，不计算法收益。
