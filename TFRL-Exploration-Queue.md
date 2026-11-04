@@ -16,7 +16,7 @@
 
 ## 实际启动与验证边界
 
-07:10:59 UTC，B探索已核验有效checkpoint **18/80**，剩62条，2卡1TP2、客户端32；从容器启动计约53.72秒/完整配对样本，线性ETA约55.5分钟。每条共享P后分别运行parent/child/lock Solver；单样本准入到结束平均571.28秒，与并发吞吐口径不同。完整行成本下界72次调用、输入507,863 tokens、输出121,939 tokens；FIT、未完成行与在途费用另计。启动及尾部效应会改变ETA，尚无本轮官方精度结论。
+07:26:14 UTC，B探索已核验有效checkpoint **68/80**，剩12条，2卡1TP2、客户端32；从容器启动计约27.68秒/完整配对样本，线性ETA约5.5分钟。每条共享P后分别运行parent/child/lock Solver；单样本准入到结束平均1045.01秒，与并发吞吐口径不同。完整行成本下界272次调用、输入1,889,725 tokens、输出561,120 tokens；FIT、未完成行与在途费用另计。尾部效应会改变ETA，尚无本轮官方精度结论。
 
 A0最新观察器快照07:02:10 UTC为 **10,075/13,078**，4卡1实例，剩3,003条；恢复混合历史重建与新推理，鲜活推理秒/条与ETA尚不能可靠估算。07:07:46 UTC瞬时AICore：卡0–3为66/1/67/71%，卡4–5为0/0%，卡6–7为61/79%。确认B实际有推理响应，但不能声称8卡持续满载。
 
@@ -58,3 +58,11 @@ A0保持4卡1实例；两个探索lane各2卡1实例。外部API/CPU产出候选
 固定镜像离线审计确认：51/51组均存在连续奖励差异，尽管204条strict均为0，因此TF-GRPO可直接研究现有相对反馈，不必先等待成功轨迹。组内146个唯一scored输出；58次重复应保留计数，无权去重会改变37/51组均值。15组reference意图未出现在P候选列表，但这不能证明Solver没有相关信息，更不能据此程序化锁定错误根因。
 
 [学习信号报告](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/TFRL-Learning-Signal-Audit.md)记录方法、统计、旧报告修正和下一轮算法调整。外部旧结果仍是研究报告，尚非可执行候选；独立算法模板与入口未交付，不冒充已接通闭环。
+
+## 外部候选接入的具体缺口
+
+当前`gepa_pair_material.derive()`仅调用`verify_mutation_bundle()`，要求FINALIZED本地原生bundle、唯一native响应和本地来源配置。`ExternalTeacher.reconcile()`已有外部wire哈希、请求、provider身份及usage校验，但没有接入配对编译器。外部长输入调用成功不等于GEPA候选已能部署；旧成功响应本身是Markdown研究设计，也不是可执行mutation。
+
+最小接续是新增显式外部来源分支：绑定外部请求与完整响应、候选索引、父候选及contract；从实际响应提取`saea-solver-prompt-mutation-v1`，再复用现有derive_candidate和compile_template_pair。保留本地历史分支，不伪造外部native FIT；本地actor的真实请求FIT、配对与官方评分继续复用。此适配是功能缺口，优先级高于新增非功能门禁。
+
+对应子任务已带精确接口退回原负责人。因负责人持续未交实现，主线程接手会违反用户此前明确分工要求，已通过问题卡申请仅本次最小实现例外；尚无回复，不将超时当同意。现有NPU生成、评分队列与归档继续运行。
