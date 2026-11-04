@@ -18,7 +18,7 @@
 
 同一lane资源互斥不等于算法依赖。三构建候选只共享来源；每条消费配对只依赖自己的mutation，分支互不等待对方评分。失败候选保留全部成本，其依赖评估被阻塞；清算成功后独立任务继续。活跃队列已绑定摘要，不原位修改，通过后继队列调整优先级。
 
-后台每600秒或终态事件监测；模型只处理需要判断的变化，避免频繁对话轮询。两线各维护多个有效任务和完整报告，不用无科学价值的重复推理凑负载。
+队列按终态事件或600秒接续；独立进度observer每600秒原位更新，暂不声称即时终态推送。模型只处理需要判断的变化，避免频繁对话轮询。两线各维护多个有效任务和完整报告，不用无科学价值的重复推理凑负载。
 
 ## 本次解除的工程阻塞
 
@@ -33,3 +33,11 @@
 异步DAG已通过115项固定镜像测试，旧8节点仅通过只读plan，从未dispatch；其容量不合格，不能复用启动。上下文迁移40项、同步artifact/GEPA清算最终102项、native wrapper容量231项、pair预算67项分别通过；测试范围不同，不相加冒充唯一总数。新release通过131项回归及真实51组封存零调用验证；源文件未改变，未补写历史release。
 
 下一次汇报包含各任务planned/blocked/ready/queued/running、完成样本/总量、秒/条或秒/组、卡数/实例、ETA及全部成本。详情与精度基线见[研究现状](Research-Status)。
+
+## 已部署的统一观测与交接
+
+配置化observer与queue handoff已审查合入main，正式镜像201项测试通过。实际后台observer覆盖全量和ACE三臂，按真实名单/hash-chain断点及持久学习updates计算进度；同时核验native journal，已知与未知请求分列。全量核验13842已知生成响应、0未知，FIT另有13842条custody，不能当作零FIT成本。GEPA适配尚未完成，不将缺席当零进度。
+
+旧A队列的安全交接已实际核验：三生成终态、原始响应完整、清算完成、无活动lease/unknown，且引擎请求队列静默。后继仍需自己的准入与资源租约。失败队列CLI已修复为非零退出；不再用旧watcher EXIT0推断成功。
+
+[配置与运行入口](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/configs/launcher/progress-and-handoff.md)。固定镜像、版本脚本与外挂配置复用；不为每个实验重写观察器。
