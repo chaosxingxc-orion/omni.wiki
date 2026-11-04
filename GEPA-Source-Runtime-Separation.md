@@ -30,6 +30,6 @@
 
 ## 当前准入结论
 
-来源分离后的 A 后继已完成 prepare、register。准入先发现历史 model fragment 的 `geometry_basis` 文本造成 fragment SHA 不同；恢复驻留服务登记的原始 fragment 后通过。随后发现部署 receipt 声明的 instance `saea-explore-tp2-a-ctx64k` 在当前 serving-view 没有对应 `session-receipt.json`，当前会话目录为 `serving-explore-a-ctx64k-v1`。该拒绝发生在模型调用前，不能用旧 archive 或改名绕过，必须由服务注册生成匹配实例集合的完整 session receipt。
+来源分离后的 A 后继已完成 prepare、register。准入先发现历史 model fragment 的 `geometry_basis` 文本造成 fragment SHA 不同；恢复驻留服务登记的原始 fragment 后通过。随后发现部署 receipt 声明的 instance `saea-explore-tp2-a-ctx64k` 在当前 serving-view 没有对应 `session-receipt.json`，当前会话目录为 `serving-explore-a-ctx64k-v1`。该拒绝发生在模型调用前。后续核对发现权威A实例receipt和历史B mutation receipt均已存在；两次挂载分别遗漏当前A或历史B材料，尚不能归为来源缺失或要求重生成receipt。下一步应组合只读挂载并保留原始哈希，再验证准入；目前未验证通过。
 
 零调用源码核验确认 parent seed 编译模板与 lock 原始 Solver 模板字节完全相同（SHA `18bff5c5...`）。selection80 parent 高于 lock 只能解释为同模板重复推理和运行轨迹差异，不能称为 parent 学习收益或 mutation 收益。在线 A0、A/B resident 服务没有停止。
