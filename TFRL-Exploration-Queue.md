@@ -10,7 +10,7 @@
 
 - 全量A0：历史完成6921/13078、剩6157条。恢复进程仍活跃；02:42 UTC后台快照重建3172条历史结果，新增模型请求0。这些行不能叠加到历史进度。4卡/1个TP4实例，历史2.989秒/条；当前新推理效率及ETA未建立。
 - 构建旧队列：full-query、full-query-task、diagnostic分别在1/51、3/51、3/51组后失败，已清算，已知响应4/7/7个。最新compact快照6/51组，12已返回、1未返回请求，仍运行；约137.934秒/完成组仅为本次早期读数，不外推可靠ETA。
-- 消费：三个GEPA候选各16/16条已完成，均未晋升；见GEPA结果页。新node-grounded反馈GEPA生成容器已于02:56 UTC启动，真实响应和候选仍待核验；不能声称8卡满载。
+- 消费：三个GEPA候选各16/16条已完成，均未晋升；见GEPA结果页。新node-grounded四条反馈任务已在FIT容量检查失败，0生成响应；两批各2条完整反馈后继已准入入队等待清算交接，不能声称8卡满载。
 
 ## 自动接续与证据
 
@@ -57,3 +57,5 @@
 两条配置继承多个历史run挂载，下一步按实际manifest与验证依赖分析最小集合，使用新配置；不直接删除来源证明，也不修改原运行树。工具已通过固定镜像3项测试，真实盘点0模型调用；上述为Ceph故障期间历史盘点；Ceph已恢复，不能把该盘点当作当前阻塞。详见[脱敏盘点汇总](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/input-inventory-summary.json)。
 
 [信息供给后继的配置和验收范围](TFRL-Information-Supply-Experiments)。
+
+[GEPA容量结果与前置检查](GEPA-Feedback-Capacity)。
