@@ -24,12 +24,10 @@
 
 完整原生mutation材料重建容器退出0，合同、parent、child、compiled baseline、declaration五份文件SHA均与历史材料相同。此前发生source config hash拒绝的A实例配置，现可通过固定原生来源重建。
 
-第一次stage发现运行配置receipt文件名缺少`.json`，校验正确拒绝；仅在独立后继树修正配置后，第二次stage退出0，固定80条名单、A实例TP2/C16绑定及科学配置校验通过，`generation_authorized=false`、`new_model_calls=0`。没有prepare、register、admit或NPU生成，不把stage通过称完整部署。
+stage后已完成prepare和register。配置说明字段geometry_basis变更造成驻留fragment哈希不一致，恢复原登记文件后通过身份检查；随后组合历史B receipt只读视图与权威A实例/coordinator挂载，保持历史凭据字节不变。
 
-下一步将该来源分离入口用于有明确收益假设的新候选；已知负收益child不为填负载而重复生成。A0在线任务及原服务未重启。
+最新准入已越过来源和服务身份校验，但在repin因注册包仍绑定旧配置哈希退出1。准入凭据已先写入，保留原件，不重复mint；该后继没有新模型调用。公共准入入口新增发送前配置/协议哈希核验，避免同类错误产生半完成凭据，固定镜像4项测试通过（1.30秒）。这不表示其余准入过程已具有事务性。
 
-## 当前准入结论
+零模型调用核验确认编译parent seed与lock Solver模板字节相同，SHA256均为 `18bff5c557cac7ac14be6b08aa0a1a6ad54c1b9820199c3b6749b2271d756fbd`。selection80 parent相对lock的+2.4572pp不能解释成parent学习收益；同模板重复推理和执行轨迹差异仍需归因。child相对parent为负1.5301pp，不晋升、不为填卡重复。
 
-来源分离后的 A 后继已完成 prepare、register。准入先发现历史 model fragment 的 `geometry_basis` 文本造成 fragment SHA 不同；恢复驻留服务登记的原始 fragment 后通过。随后发现部署 receipt 声明的 instance `saea-explore-tp2-a-ctx64k` 在当前 serving-view 没有对应 `session-receipt.json`，当前会话目录为 `serving-explore-a-ctx64k-v1`。该拒绝发生在模型调用前。后续核对发现权威A实例receipt和历史B mutation receipt均已存在；两次挂载分别遗漏当前A或历史B材料，尚不能归为来源缺失或要求重生成receipt。下一步应组合只读挂载并保留原始哈希，再验证准入；目前未验证通过。
-
-零调用源码核验确认 parent seed 编译模板与 lock 原始 Solver 模板字节完全相同（SHA `18bff5c5...`）。selection80 parent 高于 lock 只能解释为同模板重复推理和运行轨迹差异，不能称为 parent 学习收益或 mutation 收益。在线 A0、A/B resident 服务没有停止。
+优先调度已具备有效候选的新系统探索；当前80条A后继保留为工程验证，A0与驻留服务不重启。
