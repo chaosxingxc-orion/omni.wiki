@@ -101,3 +101,9 @@ child-parent SLU +0.5726pp，strict修复3、破坏4，proxy仅+0.0002083；不�
 已完成[根因研究验收](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/GEPA-Root-Cause-Review.md)。采纳提示两因素拆分和知识条件检查；不采纳未听音频却断言词语实际出现、解析成功即排除所有程序bug、把大规模重复校准设为统一前置。完整80条核验发现child-parent有4条意图标签变化（修复1、破坏2、两侧都错1），纠正外部报告“唯一意图翻转”的净值误读。
 
 下一步应生成彼此独立的提示/知识候选并保留小规模重复对照；候选接口尚未交付，两个探索通道无就绪后继。
+
+## 委派重启后的实际交付
+
+用户授权重启并在失败后改为API式分工。三个任务重启仍仅返回规则确认，单次正文/函数请求也未交产物；停止重复委派。主线程已完成四算法独立模板/profile与配置化prepare/run/collect入口，固定镜像无网络21项测试通过（3.10秒）。新增代码不计为算法收益，没有新API/NPU调用。
+
+外部候选到NPU配对编译器适配仍待完成，两个探索通道尚无新任务。此前等待主线程接手的分工约束已按用户新授权解除。[完整交付报告](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/Subagent-Restart-Delivery.md)。
