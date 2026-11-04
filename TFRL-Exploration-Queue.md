@@ -92,6 +92,6 @@ child-parent SLU +0.5726pp，strict修复3、破坏4，proxy仅+0.0002083；不�
 
 ## 重复对照发现与正在进行的研究
 
-完整80条核验发现parent与lock的消息、供给、音频身份和解码参数一致，但23条scored输出不同，strict彼此repair3/break3。child的微小SLU增益不能直接归因提示；只有1条strict修复与3条破坏同时区别两个对照。已启动外部GEPA B80根因研究，输入7条完整实际请求和供给、三路输出及对照统计，无损压缩约704822字符，输出预算131072；07:45:47 UTC进程存活且已接收流式数据，尚未收到完整报告。
+完整80条核验发现parent与lock的消息、供给、音频身份和解码参数一致，但23条scored输出不同，strict彼此repair3/break3。原始响应另核验80条服务指纹与输入token数一致，35条原始答案文本不同；格式归一化不能解释全部波动。child的微小SLU增益不能直接归因提示；只有1条strict修复与3条破坏同时区别两个对照。已启动外部GEPA B80根因研究，输入7条完整实际请求和供给、三路输出及对照统计，无损压缩约704822字符，输出预算131072；07:45:47 UTC进程存活且已接收流式数据，尚未收到完整报告。
 
 [重复对照与槽位分析](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/GEPA-Repeated-Control-Audit.md)记录事实与竞争解释；不将同条件差异直接判为引擎bug，不将本次结果研究冒充外部候选生产入口。两个NPU探索通道仍无就绪后继。
