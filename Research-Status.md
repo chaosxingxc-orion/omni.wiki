@@ -24,7 +24,7 @@ ACE失败来自提示允许最多4条、compact协议只允许2条的不一致�
 
 ## 工程准入与研究接续
 
-- 构建A：三条51组任务各在首个反思响应后失败，均0/51有效组，合计3调用、输入94156、输出9919 tokens；无完成ETA。真实响应把槽位名`date`写入知识条目`item_id`，当时知识库为空，严格校验拒绝未知关联。原响应零新调用重放已定位；修复需明确两类ID含义，空库不产生既有条目信号。可配置隔离无效关联须保留原响应、失败成本和隔离证据，不能静默改写历史成功。
+- 构建A：三条51组任务各在首个反思响应后失败，均0/51有效组，合计3调用、输入94156、输出9919 tokens；无完成ETA。真实响应把槽位名`date`写入知识条目`item_id`，当时知识库为空，严格校验拒绝未知关联。原响应零新调用重放已定位。显式隔离无效关联变体已通过178项测试并合入main，保留原响应、失败成本和隔离证据，历史默认仍严格拒绝；新四臂统一此政策，尚未启动。H2显式Poff/S3072节点预算49项测试通过，避免继承学习态16384输出上限。不能静默改写历史成功。
 - 消费B：四个独立mutation均已实际运行，evidence-use-part-a及两个intent-slot-reasoning分支生成完成并释放；evidence-use-part-b失败后已清算。首分支生成窗口207.11秒；四条共4次生成调用、输入155057/输出24838 tokens；失败支重复枚举知识ID并耗尽16384输出，占本轮约66%输出tokens。新配置显式列出允许的反馈query ID，固定镜像43项回归通过；真实新分支效果待验证。候选未晋升，固定16条parent/child/lock评分未完成，不能报告学习收益。
 - 两条探索服务原生65,536上下文迁移已完成，TP2/C48；候选生成采用输出16,384、thinking3072。全51组采用实际native包装与原tokenizer检查；动态知识增长仍每次FIT。完整compact control须在共同协议缺陷处理后独立接续。
 - artifact交接已通过131项固定镜像测试及真实Reflexion51组零调用验证；同步候选封存与任务评分分开。消费队列成功分支自动释放、失败分支清算后继续，已观察到真实自动接续。
@@ -65,3 +65,5 @@ Reflexion生成的47条最终规则中，37条（78.72%）含reference条件；�
 目前没有新增必须由用户决策的问题。算法精度、稳定提升、两lane持续自动接续与持续利用率仍需证据；目标未完成。
 
 研发交互tokens优化单独跟踪于[ChatGPT协作Token报告](Token-Consumption-and-Optimization)，不压缩必要业务实验。详细执行规则见[探索队列](TFRL-Exploration-Queue)，知识消费节点见[程序化知识上下文](Knowledge-Context-Preparation)。
+
+关联策略和评测预算的机制、测试与限制见[构建修复报告](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/Construction-Association-Repair.md)。
