@@ -92,6 +92,12 @@ child-parent SLU +0.5726pp，strict修复3、破坏4，proxy仅+0.0002083；不�
 
 ## 重复对照发现与正在进行的研究
 
-完整80条核验发现parent与lock的消息、供给、音频身份和解码参数一致，但23条scored输出不同，strict彼此repair3/break3。原始响应另核验80条服务指纹与输入token数一致，35条原始答案文本不同；格式归一化不能解释全部波动。child的微小SLU增益不能直接归因提示；只有1条strict修复与3条破坏同时区别两个对照。已启动外部GEPA B80根因研究，输入7条完整实际请求和供给、三路输出及对照统计，无损压缩约704822字符，输出预算131072；07:45:47 UTC进程存活且已接收流式数据，尚未收到完整报告。
+完整80条核验发现parent与lock的消息、供给、音频身份和解码参数一致，但23条scored输出不同，strict彼此repair3/break3。原始响应另核验80条服务指纹与输入token数一致，35条原始答案文本不同；格式归一化不能解释全部波动。child的微小SLU增益不能直接归因提示；只有1条strict修复与3条破坏同时区别两个对照。已启动外部GEPA B80根因研究，输入7条完整实际请求和供给、三路输出及对照统计，无损压缩约704822字符，输出预算131072；根因报告已完整返回并验收，634.36秒，输入231321、输出35988 tokens；部分过强结论已纠正。
 
 [重复对照与槽位分析](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/GEPA-Repeated-Control-Audit.md)记录事实与竞争解释；不将同条件差异直接判为引擎bug，不将本次结果研究冒充外部候选生产入口。两个NPU探索通道仍无就绪后继。
+
+## 外部根因报告已验收
+
+已完成[根因研究验收](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/GEPA-Root-Cause-Review.md)。采纳提示两因素拆分和知识条件检查；不采纳未听音频却断言词语实际出现、解析成功即排除所有程序bug、把大规模重复校准设为统一前置。完整80条核验发现child-parent有4条意图标签变化（修复1、破坏2、两侧都错1），纠正外部报告“唯一意图翻转”的净值误读。
+
+下一步应生成彼此独立的提示/知识候选并保留小规模重复对照；候选接口尚未交付，两个探索通道无就绪后继。
