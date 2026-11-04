@@ -41,3 +41,9 @@
 旧A队列的安全交接已实际核验：三生成终态、原始响应完整、清算完成、无活动lease/unknown，且引擎请求队列静默。后继仍需自己的准入与资源租约。失败队列CLI已修复为非零退出；不再用旧watcher EXIT0推断成功。
 
 [配置与运行入口](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/configs/launcher/progress-and-handoff.md)。固定镜像、版本脚本与外挂配置复用；不为每个实验重写观察器。
+
+## 恢复输入盘点
+
+固定工具直接读取既有启动配置：构建98个挂载根中72可读、26个EACCES；消费paired stage的122个中86可读、36个EACCES。各自required_inputs文件pin检查通过，但不能代替所有依赖可用。目录扫描不是递归资产清单，不证明音频/知识子文件完整。
+
+两条配置继承多个历史run挂载，下一步按实际manifest与验证依赖分析最小集合，使用新配置；不直接删除来源证明，也不修改原运行树。工具已通过固定镜像3项测试，真实盘点0模型调用；客户端blocklist仍需存储侧确认与恢复。详见[脱敏盘点汇总](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/input-inventory-summary.json)。
