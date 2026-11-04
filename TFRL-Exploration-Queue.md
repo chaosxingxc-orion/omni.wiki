@@ -107,3 +107,9 @@ child-parent SLU +0.5726pp，strict修复3、破坏4，proxy仅+0.0002083；不�
 用户授权重启并在失败后改为API式分工。三个任务重启仍仅返回规则确认，单次正文/函数请求也未交产物；停止重复委派。主线程已完成四算法独立模板/profile与配置化prepare/run/collect入口，固定镜像无网络21项测试通过（3.10秒）。新增代码不计为算法收益，没有新API/NPU调用。
 
 外部候选到NPU配对编译器适配仍待完成，两个探索通道尚无新任务。此前等待主线程接手的分工约束已按用户新授权解除。[完整交付报告](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/Subagent-Restart-Delivery.md)。
+
+## 文件交付验收与外部候选接续
+
+三个当前子任务按文件重新核查：注册工作树和会话工具记录尚未发现本轮实现；新文件交付目录无子任务回执或报告。历史报告及遗留改动存在并保留，不能将通信缺正文等同全部工作缺失。协作改为TASK、receipt、REPORT、result文件，消息只通知路径。
+
+外部GEPA来源适配已通过固定镜像35项测试；16个固定TRAIN组/64轨迹的真实候选请求已启动，尚未验收或部署。两条探索lane仍无新增NPU任务。全量基线容器仍运行；09:05 UTC观察器报unexpected contact journal file，当前完成数/ETA未知，不能用旧快照冒充实时进度。观察器异常不是实验终止证据，不重启实验。
