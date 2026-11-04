@@ -27,3 +27,9 @@
 第一次stage发现运行配置receipt文件名缺少`.json`，校验正确拒绝；仅在独立后继树修正配置后，第二次stage退出0，固定80条名单、A实例TP2/C16绑定及科学配置校验通过，`generation_authorized=false`、`new_model_calls=0`。没有prepare、register、admit或NPU生成，不把stage通过称完整部署。
 
 下一步将该来源分离入口用于有明确收益假设的新候选；已知负收益child不为填负载而重复生成。A0在线任务及原服务未重启。
+
+## 当前准入结论
+
+来源分离后的 A 后继已完成 prepare、register。准入先发现历史 model fragment 的 `geometry_basis` 文本造成 fragment SHA 不同；恢复驻留服务登记的原始 fragment 后通过。随后发现部署 receipt 声明的 instance `saea-explore-tp2-a-ctx64k` 在当前 serving-view 没有对应 `session-receipt.json`，当前会话目录为 `serving-explore-a-ctx64k-v1`。该拒绝发生在模型调用前，不能用旧 archive 或改名绕过，必须由服务注册生成匹配实例集合的完整 session receipt。
+
+零调用源码核验确认 parent seed 编译模板与 lock 原始 Solver 模板字节完全相同（SHA `18bff5c5...`）。selection80 parent 高于 lock 只能解释为同模板重复推理和运行轨迹差异，不能称为 parent 学习收益或 mutation 收益。在线 A0、A/B resident 服务没有停止。
