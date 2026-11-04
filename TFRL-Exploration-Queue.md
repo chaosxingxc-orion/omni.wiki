@@ -66,3 +66,9 @@ A0保持4卡1实例；两个探索lane各2卡1实例。外部API/CPU产出候选
 最小接续是新增显式外部来源分支：绑定外部请求与完整响应、候选索引、父候选及contract；从实际响应提取`saea-solver-prompt-mutation-v1`，再复用现有derive_candidate和compile_template_pair。保留本地历史分支，不伪造外部native FIT；本地actor的真实请求FIT、配对与官方评分继续复用。此适配是功能缺口，优先级高于新增非功能门禁。
 
 对应子任务已带精确接口退回原负责人。因负责人持续未交实现，主线程接手会违反用户此前明确分工要求，已通过问题卡申请仅本次最小实现例外；尚无回复，不将超时当同意。现有NPU生成、评分队列与归档继续运行。
+
+## 已完成样本耗时拆解
+
+68条完整配对样本平均：执行槽位等待396.706秒，四次HTTP请求合计641.472秒，上下文构建0.535秒，音频读取0.022秒，checkpoint0.015秒。吞吐为27.68秒/条，与包含排队的样本延迟不同。阶段存在嵌套，不能相加；HTTP尚不能拆分服务端排队/prefill/decode。
+
+当前优先补候选使用空闲通道，不以全量数据缓存阻塞探索，也不因排队长而直接扩大并发。[完整耗时报告](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/TFRL-Exploration-Timing.md)含固定镜像核验、口径和优化顺序。
