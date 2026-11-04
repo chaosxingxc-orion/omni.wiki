@@ -52,3 +52,9 @@ A0保持4卡1实例；两个探索lane各2卡1实例。外部API/CPU产出候选
 旧精简输入未呈现这些字段，因此“精简感知摘要没有某槽位词→Solver未收到该信息”不能作为已证根因。下一批外部请求按完整组提供证据，保留当时实际任务和供给；按机制覆盖选择组，不无差别重复塞满上下文。详见 [完整证据审计](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/TFRL-Full-Evidence-Audit.json)。
 
 目前空闲的直接原因是可执行候选供给缺口，不是等待新增非功能优化。模板、prepare/run/collect入口与A lane接续负责人仅返回状态，均未验收并已退回补交；不以计划数替代队列数。主线程保留验收、证据核验、运行调度和同步职责。本轮无需用户新增决策。
+
+## 学习信号的新增实测结论
+
+固定镜像离线审计确认：51/51组均存在连续奖励差异，尽管204条strict均为0，因此TF-GRPO可直接研究现有相对反馈，不必先等待成功轨迹。组内146个唯一scored输出；58次重复应保留计数，无权去重会改变37/51组均值。15组reference意图未出现在P候选列表，但这不能证明Solver没有相关信息，更不能据此程序化锁定错误根因。
+
+[学习信号报告](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/TFRL-Learning-Signal-Audit.md)记录方法、统计、旧报告修正和下一轮算法调整。外部旧结果仍是研究报告，尚非可执行候选；独立算法模板与入口未交付，不冒充已接通闭环。
