@@ -1,19 +1,21 @@
 # 非功能改进实施台账
 
-本页持续原位更新。依据[工程规范](Development-and-Quality-Contract)，先锁定功能行为，再以真实故障和测量结果选择改进。当前已交付环境预检/后继绑定、配置化异步归档与零调用终态租约核验，并已用于真实Direct任务。连续多任务可靠性和吞吐收益仍须实测，不能由单项通过推断。
+本页持续原位更新。依据[工程规范](development-and-quality-contract-zh.md)，先锁定功能行为，再以真实故障和测量结果选择改进。当前已交付环境预检/后继绑定、配置化异步归档与零调用终态租约核验，并已用于真实Direct任务。连续多任务可靠性和吞吐收益仍须实测，不能由单项通过推断。
 
 ## 当前验收与可复用要求
 
-2026-11-05更新：两个四卡TP4实例正在原Fold A1080上比较Slot thinking开关，均P off、Decision on。完整新指标尚未产出；旧TEST13078属于旧基座。最新实验口径见[节点策略](Node-Thinking-Policy)。
+2026-11-05更新：两个四卡TP4实例正在原Fold A1080上比较Slot thinking开关，均P off、Decision on。完整新指标尚未产出；旧TEST13078属于旧基座。最新实验口径见[节点策略](../decisions/Node-Thinking-Policy.md)。
 
 |工程要求|已核验证据|当前缺口与处理|
 |---|---|---|
-|功能基线先行|三节点真实轨迹、节点配置与协议回归|完整同折精度和稳定收益待验；逐节点gold归因异步进行|
-|固定镜像、配置运行|旧固定镜像及通用启动器；新统一镜像已构建|候选发布层尚需两配置业务预检、源码导入与外部资产闭包验收|
-|断链不断任务|独立远端生成容器、持久队列、异步归档|仅首完整链审计脚本失败，生成未停止；已退原owner修复终态分类|
+|功能基线先行|三节点真实轨迹、节点配置与协议回归|完整同折精度和稳定收益待验；既有轨迹逐节点gold归因已交付|
+|固定镜像、配置运行|旧固定镜像及通用启动器；新统一镜像已构建|最终候选两类零模型预检通过；prepare/register、正式权限和效率版本仍待验|
+|断链不断任务|独立远端生成容器、持久队列、异步归档|首完整链终态分类与临时文件观察竞态已修；现有生成继续，发布迁移仍待验|
 |CPU与NPU异步|两路生成与镜像、效率、语义三个CPU任务并行|科学后继依赖完成评分与冻结，文档计划不算已入队|
-|效率与有效利用|真实计时和离线回放可区分render纯计算与session成本|缓存首版未获收益，不部署；继续session/maps、预算锁与并发测量|
+|效率与有效利用|真实计时和离线回放可区分render纯计算与session成本|缓存首版未获收益；正实现输入预备、独立并发/校验池和响应计量锁隔离|
 |恢复与证据|终态清算、持久checkpoint及归档hash|未知请求不重发；长期连续运行仍需验证|
+
+当前工程效率优先，现有两臂继续，新增大规模实验暂缓；新版完成验收后排空在途请求并断点切换。详细证据见[请求效率](Node-Request-Efficiency.md)。
 
 ## 本轮可复用经验
 
@@ -99,7 +101,7 @@ python3 scripts/environment/configured_preflight_binding.py launch --successor s
 
 ## 已交付：异步归档与零调用失败交接
 
-`configured_remote_archive.py once/watch --config ...`在开发机执行；配置限定项目自有目录、明确的共享attempt及容器身份。每600秒或终态归档，流式SHA256、fsync，保留失败残件和变化中快照；tar不是事务快照，不自动恢复。固定镜像16项与12子用例通过，真实Direct终态归档798,720字节、176成员通过清单校验，generation attempt收录、独立FIT attempt缺失显式记录。模板及操作见[归档配置说明](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/configs/launcher/remote-archive-example.md)。
+`configured_remote_archive.py once/watch --config ...`在开发机执行；配置限定项目自有目录、明确的共享attempt及容器身份。每600秒或终态归档，流式SHA256、fsync，保留失败残件和变化中快照；tar不是事务快照，不自动恢复。固定镜像16项与12子用例通过，真实Direct终态归档798,720字节、176成员通过清单校验，generation attempt收录、独立FIT attempt缺失显式记录。模板及操作见[归档配置说明](../../studies/speech-aware-evidence-acquisition/configs/launcher/remote-archive-example.md)。
 
 `reconcile_zero_contact.py --config ...`仅处理精确终态、ABORTED且实际调用/音频均为0的失败；核验原生来源、native/FIT无记录、目标未创建和双实例静默，持有原guard后保全旧租约。不适用于已消费或未知请求，不自动发起恢复。租约在原locks目录原子改名，避免不同容器挂载之间的EXDEV；原始字节另纳入私有归档。最终版固定镜像16项与6子用例通过，包含真实NativeContactReplay及final-report allowance。
 
