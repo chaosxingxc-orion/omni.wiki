@@ -2,6 +2,19 @@
 
 ## 当前结论
 
+2026-11-06 已完成一项固定基座改造：原生 P→Slot→Decision 的调度效率开关
+现在可以由外部、SHA 绑定的 `saea-native-efficiency-v1` 配置提供，不再需要
+修改科学 baseline。主仓提交为 `d286cdc9`，补充集成覆盖提交为 `4997a43b`。
+overlay 可配置 recall 预取、role-input offload、ready-request、准备/校验
+线程池以及 `admitted_trajectories`/`model_inflight` 上限；它只改变调度，不
+改变模型可见请求、知识、名单或算法参数。配置冲突、vLLM 前提和窗口上下限
+在工厂与实际 FlightRuntime 入口共用同一校验器。
+
+本机新 overlay 测试 16 项、缓存/直连/背压回归 49 项通过；固定 release 镜像
+内受影响回归为 `111 passed, 5 warnings`。warnings 来自 openJiuwen/Pydantic
+弃用提示，没有测试失败。该代码尚未重建并部署到在线双 TP4 服务，故不能把
+测试通过当作线上吞吐收益。
+
 2026-11-05/06 UTC 已完成固定效率基座的配置化切换：release 镜像 `sha256:3aa751e2864ca1206bee89e1a517c2c533a3d7ee50b42e1b78b42bc63bc1f17f`（源码 `cf273e52`）启动两个四卡实例 `saea-efficiency-a/b-cf273e52`，分别绑定 0–3/4–7 卡、端口 8200/8202，重启次数 0；两路 `/health` 和 `/v1/models` 均通过。切换期间未发送科学请求，因此这只是基座部署证据，不是吞吐提升结论。
 
 只读 runtime receipt 已通过 `gate_runtime_vllm`，记录于主仓 `docs/receipts/runtime-vllm-efficiency-dual-tp4-ctx64k-v1.json`（SHA256 `96c2a11f…8144ac66`，协议 SHA256 `4da7dc0d…362ac98a`）。它绑定 26 个模型文件、运行时包/源码身份、两个实际 PID、端口、卡映射和 HCCL 环境；采集过程零模型请求。
@@ -38,7 +51,7 @@
 
 - **输入复用**：同一 flight 复用 adapter、split roster、raw packet binding；媒体校验缓存按身份失效。知识投影采用私有不可变上下文，避免逐条重复校验整份知识。
 - **并行流水线**：native 请求准备和 FIT 先于模型发送许可；准备、模型在途、响应校验分别限流。响应计数独立锁，慢 session 检查移出预算临界区。
-- **配置驱动**：固定镜像或版本固定的只读挂载代码，外部配置声明并发、线程数和 normal/debug；不为每个实验生成新业务实现。
+- **配置驱动**：固定镜像或版本固定的只读挂载代码，外部配置声明并发、线程数和 normal/debug；direct 使用 `saea-runtime-efficiency-v1`，原生节点使用 `saea-native-efficiency-v1`；不为每个实验生成新业务实现。
 - **音频缓存**：`SAEA_AUDIO_CACHE_ENABLED=1` 显式启用，默认关闭；条目数和编码字节双限，绑定路径/device/inode/size/mtime/ctime，读取变化拒绝，并发 miss 不重复计费。仅用于冻结输入，不替代内容身份门禁。
 - **可观测性**：debug 区分 capacity_wait、executor_wait、execute；normal 保留关键统计。常规观测每 600 秒或终态事件触发。
 - **有界校验背压**：prepared pipeline 对已返回但尚未校验的响应设置与
@@ -47,6 +60,9 @@
   `model_queue_wait_seconds`、`validation_backpressure_events`、
   `validation_backpressure_seconds` 和 `max_validation_pending`，用于区分
   NPU 槽位不足与 CPU 校验不足。
+- **原生节点调度外置**：P→Slot→Decision 的调度优化通过运行时 overlay
+  注入；overlay 不能与 scientific `dispatch`、direct pipeline、node
+  batch/pipeline 或 prefix-slot 调度混用，且会进入有效配置哈希和 receipt。
 
 单请求 direct 使用 `configs/runtime/request-pipeline.example.json`；native 多节点使用独立 `dispatch` 配置的 `prepare_workers`、`validation_workers`、`admitted_trajectories`、`model_inflight`、`ready_request`。两者不可混用。`model_inflight` 是 contact 许可，包含最终检查和响应处理，并非纯 HTTP 在途。
 
@@ -58,14 +74,16 @@
 |native 请求、持久 FIT 恢复及 fallback|既有固定镜像 91 项通过，另有 2 项取消边界测试|
 |runtime/factory/debug 组合|既有固定镜像 219 项通过；发生于最新音频缓存硬化之前|
 |音频缓存硬化|本轮固定 saea-base:20261027，27 项通过，源码来自独立候选快照；不是最终发布镜像自身验收|
-|prepared pipeline 背压|受影响单元测试 1 项通过；完整 `test_flight_runtime.py` 为 171 通过、1 个既有 `openjiuwen` 环境依赖失败|
+|prepared pipeline 背压与 native overlay|本机新 overlay 16 项、缓存/直连/背压回归 49 项通过；固定 release 镜像受影响回归 `111 passed, 5 warnings`|
 |跨版本恢复与外置准入|既有隔离三节点恢复正例、挂载和故障恢复测试通过；真实终态结算与正式接续仍待|
 
 已构建的发布镜像源码为 `6ea491c9`，后续 roster、调度观测和缓存改进尚不能自动视为已装入该镜像。交付须固定最终版本并使用通用发布入口，不覆盖旧执行树。测试通过不代表线上收益，也不代表全仓测试通过。
 
 ## 剩余工作与验收顺序
 
-1. 固定包含最新改进的发布源码与配置；复用已有通过证据，只补受新增改动影响的镜像集成验证。确认输入在正式推理前加载，动态 Slot/Decision 内容在上游结果产生后预取。新的效率 overlay 和本轮背压改动仍需重新生成源码清单和发布镜像，当前未部署。
+1. 从 `4997a43b` 重新生成发布源码清单和 release 镜像；在镜像内完成零模型
+   预检，并核对 overlay 的实际配置哈希。确认输入在正式推理前加载，动态
+   Slot/Decision 内容在上游结果产生后预取。新镜像当前尚未部署。
 2. 从 A 真实终态采集 checkpoint、生成/FIT 账本和共享 guard 证据；用原生 reader 确认可保留集合，再生成后继配置。919 条终态不自动等于 919 条可保留；未知请求禁止盲重发。
 3. 首实例用未完成的原 Fold A 数据做 600 秒真实效率窗口，同时记录完成数、有效完整轨迹、秒/条、各阶段等待、实际引擎在途、CPU 队列和 NPU 利用率。验证合格后再扩大实验。
 4. 根据实际瓶颈调整 32/64/96/128 并发及准备/校验池，直至增加并发不再增加有效吞吐或出现资源压力。不同数据窗口不能声称严格倍数收益；不把逐档重复整份实验设为必需。
