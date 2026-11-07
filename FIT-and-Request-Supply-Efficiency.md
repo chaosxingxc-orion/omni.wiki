@@ -17,7 +17,7 @@
 
 ## 根因与动作
 
-FIT原生factory默认8并发，runtime尚未传入配置；C64指工作流许可，不保证64个HTTP请求正在服务。调用链在准备、FIT和发送前重复render，源码支持约三次重建，1395次render也包括在途和未发送准备；每次均含身份检查。音频阶段较小，不优先重做数据集/音频缓存。
+FIT原生factory默认8并发，历史执行runtime未传入配置；C64指工作流许可，不保证64个HTTP请求正在服务。调用链在准备、FIT和发送前重复render，源码支持约三次重建，1395次render也包括在途和未发送准备；每次均含身份检查。音频阶段较小，不优先重做数据集/音频缓存。
 
 先以独立最小改动把FIT并发接入现有运行配置，保持默认8，验证非法值、真实factory容量和runtime传递。后继才进行8/16/32对照，活跃任务不热改。正文复用是下一项独立优化，须保留发送前session/media/projection验证，不关闭来源检查。
 
@@ -26,3 +26,7 @@ FIT原生factory默认8并发，runtime尚未传入配置；C64指工作流许�
 native FIT包含容量等待；request_total包含transport，transport包含render/HTTP；audio属于render子段。阶段分母不同且并行，不能相加为样本墙钟。GET models、tokenize、hash、CPU等待没有细分时延，不编造占比或加速倍数。锁等待和checkpoint不是当前首要瓶颈，保留guard和fsync。
 
 当前没有证据证明SDK启用了全样本节点屏障。生成HTTP包含服务排队、prefill/decode与网络等待，非纯NPU时间。利用率采用已有600秒窗口，瞬时点不冒充持续80%。完整私有分析由独立Codex CLI交付report/result/analysis，未改变生产配置。
+
+## 当前实施状态
+
+2026-11-07：main840fa84b已接入native_fit.max_concurrency（8/16/32、默认8），39项定向测试通过；固定镜像与真实吞吐验证未完成，活跃K002没有热改。A C96快照94个服务请求，B9个，第三实例0个；分别处理不同瓶颈，不统一盲目加大服务batch。第三实例上下文准备约131秒/次，为模型前阻塞，仍需确定底层原因。
