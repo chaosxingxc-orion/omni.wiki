@@ -1,10 +1,14 @@
 {
   "schema": "saea-research-dependency-spec-v1",
-  "status": "PLANNING_SPEC_NOT_EXECUTABLE_QUEUE",
+  "status": "ACTIVE_3_INSTANCE_QUEUE",
   "instruction": "当前先做到真实有效回答、FoldA对齐与效率提升；TFRL工程基座和轨迹采集并行准备，CPU不阻塞NPU。",
   "resources": {
-    "inference_instances": 2,
+    "inference_instances": 3,
     "cards_per_instance": 4,
+    "authorized_hosts": [
+      "181:A/B",
+      "175:0,1,6,7"
+    ],
     "max_codex_cli": 3,
     "monitor_interval_seconds": 600
   },
@@ -70,17 +74,17 @@
     },
     {
       "id": "construction-k2",
-      "resource": "NPU-A-or-B",
+      "resource": "NPU-B",
       "depends_on": [
         "baseline-selection"
       ],
-      "status": "held_registration_release_closure_pending",
+      "status": "k001_generation_running_k002_pending",
       "rows_per_member": 625,
       "members": 2,
       "dependency_note": "与Fold B并行；同策略K2，不能混OFF/ON。",
       "prior_status": "main_integrated_final_cpu_chain_complete_held",
       "completed_rows": 0,
-      "generation_authorized": false
+      "generation_authorized": true
     },
     {
       "id": "construction-score",
@@ -748,7 +752,7 @@
       "resource_predecessor": "compact-p-a-evaluate",
       "scientific_parent": "complete-coverage-on-evaluate",
       "cpu_score_dependency": false,
-      "status": "running",
+      "status": "generation_released_scored_complete",
       "completed_rows": 817,
       "observed_at_utc": "2026-11-07T03:41:34Z"
     },
@@ -768,7 +772,7 @@
       "resource_predecessor": "compact-slot-a-evaluate",
       "scientific_parent": "complete-coverage-on-evaluate",
       "cpu_score_dependency": false,
-      "status": "binder_armed_waiting_source_container"
+      "status": "generation_running_312_of_1080"
     },
     {
       "id": "complete-off-contract-audit",
@@ -835,7 +839,7 @@
       "depends_on": [
         "perception-thinking-on-prepare"
       ],
-      "status": "not_admitted_waits_fresh_release",
+      "status": "admitted_waiting_C96_predecessor",
       "priority": "next-safe-handoff-after-current-generation",
       "scientific_parent": "complete-coverage-on-evaluate",
       "cpu_score_dependency": false,
@@ -908,5 +912,6 @@
       "cards": 4
     },
     "all_eight_cards_busy": false
-  }
+  },
+  "updated_at_utc": "2026-11-07T05:31:00Z"
 }
