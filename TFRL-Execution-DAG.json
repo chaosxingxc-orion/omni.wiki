@@ -1,7 +1,7 @@
 {
   "schema": "saea-research-dependency-spec-v1",
   "status": "PLANNING_SPEC_NOT_EXECUTABLE_QUEUE",
-  "updated_at_utc": "2026-11-08T07:25:20.795308+00:00",
+  "updated_at_utc": "2026-11-08T07:36:00.563231+00:00",
   "current_stage": "P",
   "instruction": "P独立多轮→冻结P优化S→冻结P/S优化D→系统优化；同阶段候选多实例并行。",
   "resources": {
@@ -1609,10 +1609,11 @@
       "depends_on": [
         "P-gepa-behavior-B-prepare"
       ],
-      "status": "running_concrete_container_confirmed",
+      "status": "complete_main_checkpoint_verified_991_vs992_repairs5_regressions6",
       "rows": 1080,
       "parent": "original complete coverage supply, same window",
-      "changed_component": "opening_instruction_only"
+      "changed_component": "opening_instruction_only",
+      "completed_rows": 1080
     },
     {
       "id": "P-gepa-behavior-C-prepare",
@@ -1629,10 +1630,11 @@
       "depends_on": [
         "P-gepa-behavior-C-prepare"
       ],
-      "status": "running_actual_response_confirmed_64_of1080_snapshot",
+      "status": "complete_main_checkpoint_verified_945_vs946_repairs4_regressions5",
       "rows": 1080,
       "parent": "original complete coverage supply, same window",
-      "changed_component": "opening_instruction_only"
+      "changed_component": "opening_instruction_only",
+      "completed_rows": 1080
     },
     {
       "id": "P-supply-concurrency-optimization",
@@ -1646,16 +1648,59 @@
       "id": "P-consumption-ace-tfgroup-templates",
       "resource": "CPU",
       "depends_on": [],
-      "status": "review_passed_two_teacher_requests_dispatched_streams_live",
-      "scope": "Independent ACE and training-free group-relative templates/configuration; existing teacher executor; no API; fixed coverage 3to1 opening only"
+      "status": "two_teachers_terminal_semantic_review_complete_two_tfgroup_candidates_selected",
+      "scope": "Two exact original templates main4580ee70b for A3to1; no repeated API"
     },
     {
       "id": "P-configured-candidate-preparation",
       "resource": "CPU",
       "depends_on": [],
-      "status": "implementation_assigned_existing_A_cli",
+      "status": "code_delivered_preflight_passed_original_owner_executing_real_chain",
       "purpose": "Replace per-candidate script copies with configuration-driven original prepare/register/admit/launcher chain; fail early for missing template and inconsistent source identity",
       "no_model_calls_for_validation": true
+    },
+    {
+      "id": "P-tfgroup-exclusion-A-prepare",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "assigned_configuration_preparation",
+      "template_commit": "4580ee70b",
+      "parent": "coverage881 A3to1 FoldA1080"
+    },
+    {
+      "id": "P-tfgroup-exclusion-A-evaluate",
+      "resource": "NPU_A_TP4",
+      "depends_on": [
+        "P-tfgroup-exclusion-A-prepare"
+      ],
+      "status": "not_ready_not_launched",
+      "rows": 1080,
+      "order_priority": 1
+    },
+    {
+      "id": "P-tfgroup-position-A-prepare",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "assigned_configuration_preparation",
+      "template_commit": "4580ee70b",
+      "parent": "coverage881 A3to1 FoldA1080"
+    },
+    {
+      "id": "P-tfgroup-position-A-evaluate",
+      "resource": "NPU_A_TP4",
+      "depends_on": [
+        "P-tfgroup-position-A-prepare"
+      ],
+      "status": "not_ready_not_launched",
+      "rows": 1080,
+      "order_priority": 2
+    },
+    {
+      "id": "P-train-geometry-strategy-evidence",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "active_Sol_CLI",
+      "deliverable": "Full TRAIN coverage audit, cached geometry analysis, strategy-level teacher evidence; no per-example teacher loop"
     }
   ],
   "round_policy": {
@@ -1684,13 +1729,13 @@
   },
   "teacher": "local external API with algorithm-specific fixed template and dynamically selected legal TRAIN trajectories",
   "current_dispatch": {
-    "scope": "research planning graph, not authoritative runtime queue",
-    "A": "control7513 actual generation container running; boundary ready",
-    "B": "rotate complete963/1080 verified; selcontrol actual generation container running; boundary/hub queued",
-    "C": "control953 complete verified; boundary running; GEPA CPU task returned to restarted owner",
-    "CPU": "GEPA teacher complete; one exact behavior-first template accepted for preparation, two held; bidirectional/LCO independent",
-    "polling": "600 seconds or terminal signals",
-    "utilization": "single 181 AI Core snapshot 7,11,10,10,26,22,31,19 percent; not sustained utilization measurement; efficiency decomposition assigned"
+    "scope": "planning graph; actual queue receipts remain authoritative",
+    "A": "idle; two accepted candidates in CPU configuration preparation; not ready",
+    "B": "worker16 generation running; previous GEPA complete991/1080",
+    "C": "GEPA complete945/1080; no ready successor",
+    "CPU": "full TRAIN strategy evidence and A config entry in parallel; existing CPU vector encoders continue independently",
+    "polling": "600 seconds or terminal events",
+    "utilization": "not all lanes occupied; sustained AI Core utilization unproven"
   },
   "objective": "valid_gold_intent_in_output_K_le_3_over_full_roster",
   "milestones": [
