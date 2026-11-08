@@ -1,7 +1,7 @@
 {
   "schema": "saea-research-dependency-spec-v1",
   "status": "PLANNING_SPEC_NOT_EXECUTABLE_QUEUE",
-  "updated_at_utc": "2026-11-08T08:06:19.014446+00:00",
+  "updated_at_utc": "2026-11-08T08:28:12.552396+00:00",
   "current_stage": "P",
   "instruction": "P独立多轮→冻结P优化S→冻结P/S优化D→系统优化；同阶段候选多实例并行。",
   "resources": {
@@ -1694,7 +1694,7 @@
       "depends_on": [
         "P-tfgroup-position-A-prepare"
       ],
-      "status": "running_container_confirmed_after_handoff_path_repair",
+      "status": "complete_main_verified_890_repair13_regression4_replication_needed",
       "rows": 1080,
       "order_priority": 2
     },
@@ -1702,14 +1702,14 @@
       "id": "P-train-geometry-strategy-evidence",
       "resource": "CPU",
       "depends_on": [],
-      "status": "complete_full11514_legal8554_aggregate_verified_teachers_live",
+      "status": "complete_teachers_terminal_semantic_errors_under_correction",
       "deliverable": "Full TRAIN coverage audit, cached geometry analysis, strategy-level teacher evidence; no per-example teacher loop"
     },
     {
       "id": "P-worker16-capacity16-B-prepare",
       "resource": "CPU",
       "depends_on": [],
-      "status": "real_admission_running",
+      "status": "complete",
       "single_change": "native_fit.max_concurrency 8 to16; parent worker16"
     },
     {
@@ -1718,15 +1718,43 @@
       "depends_on": [
         "P-worker16-capacity16-B-prepare"
       ],
-      "status": "not_yet_confirmed_generated",
+      "status": "complete_main_verified_no_overall_speedup",
       "rows": 1080
     },
     {
       "id": "P-source-distinct-support-control",
       "resource": "CPU",
       "depends_on": [],
-      "status": "implementation_in_progress",
+      "status": "complete_main_verified_R3_unchanged",
       "scope": "cached original1080 audio query matrix, strict positive cosines, separate count denominator controls"
+    },
+    {
+      "id": "P-task-geometry-mask-cpu",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "complete_11_candidates_rejected_R3_908_to963_below976"
+    },
+    {
+      "id": "P-teacher-contract-correction",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "implementation_and_dryrun_in_progress_no_API"
+    },
+    {
+      "id": "P-position-paired-replication-prepare",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "preparing_actual_configs_and_admissions"
+    },
+    {
+      "id": "P-position-paired-replication-A",
+      "resource": "NPU_A_TP4",
+      "depends_on": [
+        "P-position-paired-replication-prepare"
+      ],
+      "status": "not_yet_confirmed_started",
+      "rows": 2160,
+      "design": "parent1080 then position1080, identical supply/runtime; one paired replication"
     }
   ],
   "round_policy": {
