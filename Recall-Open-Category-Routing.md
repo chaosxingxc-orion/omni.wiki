@@ -667,3 +667,9 @@ S知识消费已按实际代码澄清：P Top3→意图槽位绑定→知识卡�
 新增两组固定545对照准备：每调用一个真实P候选意图及关联槽位知识；分别不加示例和加入最多两条合法TRAIN完整句示例。原三个候选均执行，每臂最多1635分支请求；比较意图条件化与示例的额外收益。保持原S协议/预算/audio-first，不叠加P输入顺序或被否决的nonempty方案。现有D只选择完整S假说，尚不修改实体。当前CPU准备中，无新S推理结果。
 
 [完整设计及归因边界](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/S-Single-Intent-Fewshot.md)。few-shot可能提高边界判定，也可能诱发误提，必须以完整545修复/回退验证，不预设必然收益。
+
+## S槽位知识分层与工具路由
+
+新增设计：封闭词表、开放实体、可解析表达三类配置提取策略，共享意图绑定、标注契约和对比示例。封闭必须来自业务定义，不能将TRAIN已见值当全集；time/date当前要求原始口语filler，工具normalized值单独保留。推荐程序按配置调用解析器，模型裁决业务角色与歧义；after_model_call不能凭槽位存在就填入所有数字/日期命中。只有音频时必须显式生成转写，一份转写可由三个意图分支共享；当前D不能改实体，工具冲突恢复尚需实现。
+
+已核官方Duckling、Recognizers-Text和dateparser说明，尚未完成本项目适配或测得收益。保持当前S对照不变，先CPU评估工具跨度/语义适配，再做实际转写对照；参考文本只能作离线上界诊断。详见[知识分层、工具分工及验证方案](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/S-Slot-Knowledge-and-Tool-Routing.md)。
