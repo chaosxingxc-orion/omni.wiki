@@ -1,6 +1,6 @@
 {
   "schema": "s-rolling-12h-runtime-receipt-v5",
-  "at": 1794256190.8710341,
+  "at": 1794257215.4621277,
   "window": {
     "start_epoch": 1794255052.5882633,
     "end_epoch": 1794298252.5882633,
@@ -31,26 +31,26 @@
   },
   "lanes": {
     "A": {
-      "at": 1794255964.024163,
+      "at": 1794257170.0028946,
       "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110901",
       "attempt_id": "v1",
-      "completed_branches": 1321,
+      "completed_branches": 1604,
       "total_branches": 1635,
-      "completed_samples": 431,
+      "completed_samples": 530,
       "total_samples": 545,
-      "invalid": 25,
+      "invalid": 26,
       "usage": {
-        "completion_tokens": 2746351,
-        "prompt_tokens": 5689142,
-        "total_tokens": 8435493
+        "completion_tokens": 3369898,
+        "prompt_tokens": 7105156,
+        "total_tokens": 10475054
       },
       "finish_reasons": {
-        "stop": 1310,
+        "stop": 1592,
         "length": 12
       },
       "invalid_reasons": {
         "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 12,
-        "entity type and filler must be nonempty text": 13
+        "entity type and filler must be nonempty text": 14
       },
       "error_examples": [
         {
@@ -222,51 +222,51 @@
           "response_sha256": "e2929cd0185c59577fe51ffeb37435b06632e33d99a263b0a5ebe1d9988cf8eb"
         }
       ],
-      "elapsed_seconds": 5583.283961772919,
-      "seconds_per_branch": 4.226558638738016,
-      "remaining_seconds_estimate": 1327.139412563737,
-      "card_hours": 6.203648846414354,
+      "elapsed_seconds": 6789.262694120407,
+      "seconds_per_branch": 4.232707415287037,
+      "remaining_seconds_estimate": 131.21392987389817,
+      "card_hours": 7.5436252156893415,
       "terminal": null,
-      "inflight_or_unknown": 64,
+      "inflight_or_unknown": 31,
       "scheduler": {
-        "running": 64.0,
+        "running": 31.0,
         "waiting": 0.0
       },
       "interval": {
-        "seconds": 387.1437895298004,
-        "completed_branches": 102,
-        "valid_branches": 101,
-        "branches_per_second": 0.263468000155401,
-        "valid_branches_per_second": 0.2608849805460344,
-        "seconds_per_completed_branch": 3.7955273483313765,
-        "prompt_tokens_per_second": 1272.268891613166,
-        "completion_tokens_per_second": 482.6372140101636,
-        "start_epoch": 1794255576.8803735,
-        "end_epoch": 1794255964.024163,
+        "seconds": 602.7708883285522,
+        "completed_branches": 134,
+        "valid_branches": 134,
+        "branches_per_second": 0.22230668831995853,
+        "valid_branches_per_second": 0.22230668831995853,
+        "seconds_per_completed_branch": 4.498290211407106,
+        "prompt_tokens_per_second": 1142.7194201597822,
+        "completion_tokens_per_second": 534.8333939848125,
+        "start_epoch": 1794256567.2320063,
+        "end_epoch": 1794257170.0028946,
         "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
       }
     },
     "B": {
-      "at": 1794255963.6877108,
+      "at": 1794257169.1081219,
       "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110906",
       "attempt_id": "v1",
-      "completed_branches": 630,
+      "completed_branches": 902,
       "total_branches": 1635,
-      "completed_samples": 201,
+      "completed_samples": 292,
       "total_samples": 545,
-      "invalid": 9,
+      "invalid": 10,
       "usage": {
-        "completion_tokens": 1125328,
-        "prompt_tokens": 2558762,
-        "total_tokens": 3684090
+        "completion_tokens": 1740858,
+        "prompt_tokens": 3855580,
+        "total_tokens": 5596438
       },
       "finish_reasons": {
-        "stop": 627,
+        "stop": 899,
         "length": 3
       },
       "invalid_reasons": {
         "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 3,
-        "entity type and filler must be nonempty text": 6
+        "entity type and filler must be nonempty text": 7
       },
       "error_examples": [
         {
@@ -312,75 +312,127 @@
           "response_sha256": "49a7017372d65880b29f74b44a7e34ec3b6745f485bd28fa0cd93c5a3f78194c"
         }
       ],
-      "elapsed_seconds": 2379.1445286273956,
-      "seconds_per_branch": 3.7764198867101517,
-      "remaining_seconds_estimate": 3795.3019861437024,
-      "card_hours": 2.6434939206971064,
+      "elapsed_seconds": 3584.564943552017,
+      "seconds_per_branch": 3.9740187844257395,
+      "remaining_seconds_estimate": 2912.955768984067,
+      "card_hours": 3.9828499372800192,
       "terminal": null,
-      "inflight_or_unknown": 63,
+      "inflight_or_unknown": 64,
       "scheduler": {
-        "running": 63.0,
+        "running": 64.0,
         "waiting": 0.0
       },
       "interval": {
-        "seconds": 387.0507757663727,
-        "completed_branches": 118,
-        "valid_branches": 117,
-        "branches_per_second": 0.3048695607607459,
-        "valid_branches_per_second": 0.3022859204153159,
-        "seconds_per_completed_branch": 3.2800913200540056,
-        "prompt_tokens_per_second": 1228.8852775406945,
-        "completion_tokens_per_second": 562.0296189027805,
-        "start_epoch": 1794255576.636935,
-        "end_epoch": 1794255963.6877108,
+        "seconds": 602.3859176635742,
+        "completed_branches": 132,
+        "valid_branches": 132,
+        "branches_per_second": 0.21912862855754958,
+        "valid_branches_per_second": 0.21912862855754958,
+        "seconds_per_completed_branch": 4.563529679269502,
+        "prompt_tokens_per_second": 1091.7552696962193,
+        "completion_tokens_per_second": 552.939552922987,
+        "start_epoch": 1794256566.7222042,
+        "end_epoch": 1794257169.1081219,
         "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
       }
     },
     "C": {
-      "at": 1794255866.5741186,
+      "at": 1794257069.1857212,
       "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110907",
       "attempt_id": "v1",
-      "completed_branches": 0,
+      "completed_branches": 295,
       "total_branches": 1635,
-      "completed_samples": 0,
+      "completed_samples": 93,
       "total_samples": 545,
-      "invalid": 0,
-      "usage": {},
-      "finish_reasons": {},
-      "invalid_reasons": {},
-      "error_examples": [],
-      "elapsed_seconds": 3.932490348815918,
-      "seconds_per_branch": null,
-      "remaining_seconds_estimate": null,
-      "card_hours": 0.004369433720906576,
+      "invalid": 4,
+      "usage": {
+        "completion_tokens": 487602,
+        "prompt_tokens": 1160231,
+        "total_tokens": 1647833
+      },
+      "finish_reasons": {
+        "stop": 293,
+        "length": 2
+      },
+      "invalid_reasons": {
+        "entity type and filler must be nonempty text": 2,
+        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 2
+      },
+      "error_examples": [
+        {
+          "request_id": "S-5dc038f7589e46bc22dff891ba34084d39738087e72c778d03705bec0dfb8173",
+          "finish": "length",
+          "usage": {
+            "prompt_tokens": 1179,
+            "total_tokens": 5275,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 280
+            }
+          },
+          "response_sha256": "a3dac90b55a934a6e31f754595bb7a976a785f4ada3407ffcfb4f238ef884b48"
+        },
+        {
+          "request_id": "S-3c9bd88341b74dbcbc133955ad8d5f37436eebeae719fe4edfdf4e3f7bf883d6",
+          "finish": "length",
+          "usage": {
+            "prompt_tokens": 1169,
+            "total_tokens": 5265,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 221
+            }
+          },
+          "response_sha256": "f2a5270eadda406a491328e4fc028a4034c537877684d5d1e4e5d6f2f9da20b1"
+        }
+      ],
+      "elapsed_seconds": 1206.5440623760223,
+      "seconds_per_branch": 4.089979872461092,
+      "remaining_seconds_estimate": 5480.573029097864,
+      "card_hours": 1.340604513751136,
       "terminal": null,
-      "inflight_or_unknown": 0,
+      "inflight_or_unknown": 64,
       "scheduler": {
-        "running": 0.0,
+        "running": 64.0,
         "waiting": 0.0
+      },
+      "interval": {
+        "seconds": 601.0594348907471,
+        "completed_branches": 166,
+        "valid_branches": 163,
+        "branches_per_second": 0.2761790105335812,
+        "valid_branches_per_second": 0.27118782359622734,
+        "seconds_per_completed_branch": 3.6208399692213677,
+        "prompt_tokens_per_second": 1124.0585552455502,
+        "completion_tokens_per_second": 497.98403057162926,
+        "start_epoch": 1794256468.1262863,
+        "end_epoch": 1794257069.1857212,
+        "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
       }
     },
     "D": {
-      "at": 1794255847.05207,
+      "at": 1794257051.5098426,
       "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110904",
       "attempt_id": "v1",
-      "completed_branches": 751,
+      "completed_branches": 1032,
       "total_branches": 1635,
-      "completed_samples": 245,
+      "completed_samples": 334,
       "total_samples": 545,
-      "invalid": 9,
+      "invalid": 14,
       "usage": {
-        "completion_tokens": 1519398,
-        "prompt_tokens": 3102433,
-        "total_tokens": 4621831
+        "completion_tokens": 2112730,
+        "prompt_tokens": 4370892,
+        "total_tokens": 6483622
       },
       "finish_reasons": {
-        "stop": 748,
-        "length": 3
+        "stop": 1027,
+        "length": 5
       },
       "invalid_reasons": {
-        "entity type and filler must be nonempty text": 6,
-        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 3
+        "entity type and filler must be nonempty text": 9,
+        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 5
       },
       "error_examples": [
         {
@@ -412,6 +464,34 @@
           "response_sha256": "3e31b6f5c8aa75f0b238f6328ce71bba6826179be918e100703beec1ea4e4c51"
         },
         {
+          "request_id": "S-e11caecfdaf6a7569f288b15fc61512ce51f13e6fe83be6ef164b6078ea16443",
+          "finish": "length",
+          "usage": {
+            "prompt_tokens": 1203,
+            "total_tokens": 5299,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 212
+            }
+          },
+          "response_sha256": "b34694c0f559adf813c802c281e4a6b623dd5a1991ea78a11bf63c597f20352e"
+        },
+        {
+          "request_id": "S-195567842bdd45277a1dbf6e20cada9996a30709d6b9a02c4ec6d83cec81d71b",
+          "finish": "length",
+          "usage": {
+            "prompt_tokens": 1168,
+            "total_tokens": 5264,
+            "completion_tokens": 4096,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 234
+            }
+          },
+          "response_sha256": "f424624f2cedd388015dfa5098cb915caf22ee7b1f0d6f63c00f7525d8f0bb0e"
+        },
+        {
           "request_id": "S-d8b2e13dffe7115b86b856b058e47362962ed6779bfe4248c2c224ef3970b4f1",
           "finish": "length",
           "usage": {
@@ -426,10 +506,10 @@
           "response_sha256": "3b300d004c125ff893c0876887b9f2100c2755832e6775d2f4c0942195de49c9"
         }
       ],
-      "elapsed_seconds": 3246.5904490947723,
-      "seconds_per_branch": 4.323023234480389,
-      "remaining_seconds_estimate": 3821.552539280664,
-      "card_hours": 3.6073227212164136,
+      "elapsed_seconds": 4451.048232555389,
+      "seconds_per_branch": 4.313031233096307,
+      "remaining_seconds_estimate": 2600.7578335570734,
+      "card_hours": 4.945609147283766,
       "terminal": null,
       "inflight_or_unknown": 64,
       "scheduler": {
@@ -437,16 +517,16 @@
         "waiting": 0.0
       },
       "interval": {
-        "seconds": 385.8628580570221,
-        "completed_branches": 90,
-        "valid_branches": 89,
-        "branches_per_second": 0.2332434908433192,
-        "valid_branches_per_second": 0.23065189650061563,
-        "seconds_per_completed_branch": 4.287365089522468,
-        "prompt_tokens_per_second": 1026.3050504370594,
-        "completion_tokens_per_second": 493.61838286040177,
-        "start_epoch": 1794255461.1892118,
-        "end_epoch": 1794255847.05207,
+        "seconds": 602.6213128566742,
+        "completed_branches": 170,
+        "valid_branches": 166,
+        "branches_per_second": 0.2821008755799388,
+        "valid_branches_per_second": 0.27546320791923434,
+        "seconds_per_completed_branch": 3.5448312520980836,
+        "prompt_tokens_per_second": 1152.3903738286258,
+        "completion_tokens_per_second": 530.3230954196421,
+        "start_epoch": 1794256448.8885298,
+        "end_epoch": 1794257051.5098426,
         "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
       }
     }
@@ -468,12 +548,14 @@
     "Window extended from current runtime for a fresh 12-hour rolling guarantee; current evidence is an estimate until the window completes.",
     "Four lanes remain detached; CPU preparation and scoring remain asynchronous.",
     "C pre-model launch conflict had model_calls=0; preserved and followed by independent retry2.",
-    "D unknown terminal remains no-resend."
+    "D unknown terminal remains no-resend.",
+    "CPU window synchronized to active NPU window.",
+    "READY includes two role-evidence single-mechanism probes after fixed-image CPU verification; S_valid remains evaluation-only."
   ],
   "scheduler": {
     "pid": 2356449,
     "heartbeat": {
-      "at": 1794255927.5173097,
+      "at": 1794257145.9702184,
       "pid": 2356449,
       "workers": {
         "lane-A": true,
@@ -481,7 +563,7 @@
         "lane-C": true,
         "lane-D": true
       },
-      "ready": 15
+      "ready": 17
     },
     "monitor_seconds": 600
   },
@@ -489,7 +571,7 @@
     "reserve": {
       "conditional_cpu_verified": 0,
       "conditional_cpu_verified_branches": 0,
-      "at": 1794255927.0254645,
+      "at": 1794257145.8385699,
       "window": {
         "start_epoch": 1794255052.5882633,
         "end_epoch": 1794298252.5882633,
@@ -503,82 +585,82 @@
           "reason": "continuous 12-hour rolling coverage from current runtime"
         }
       },
-      "remaining_window_hours": 11.757101927200953,
-      "ready_tasks": 15,
-      "running_tasks": 3,
+      "remaining_window_hours": 11.41854278975063,
+      "ready_tasks": 17,
+      "running_tasks": 4,
       "adopted_running_tasks": 0,
-      "total_running": 3,
+      "total_running": 4,
       "cpu_preparing": 0,
-      "estimated_ready_lane_hours": 41.78727927278727,
-      "estimated_running_residual_lane_hours": 2.87721754271166,
-      "estimated_queue_wall_hours": 11.166124203874734,
+      "estimated_ready_lane_hours": 46.29069547391915,
+      "estimated_running_residual_lane_hours": 3.5315579310675558,
+      "estimated_queue_wall_hours": 12.455563351246676,
       "estimated_CPU_pending_lane_hours": 0.0,
       "unmaterialized_plan_only": [],
-      "ready_branches": 38664,
+      "ready_branches": 41934,
       "seconds_per_branch_range": [
-        3.8908081259578466,
-        4.327878364095529
+        3.9740187844257395,
+        4.693679295769034
       ],
       "estimated_ready_lane_hours_range": [
-        41.78727927278727,
-        46.48141363038598
+        46.29069547391915,
+        54.67354099688296
       ],
       "estimate_basis": "ready expected_rows * measured fastest/slowest lane seconds_per_branch; cross-policy estimate not guarantee; running residual measured",
       "lanes": {
         "A": {
           "ready_reserved": 4,
-          "ready_eligible": 15,
+          "ready_eligible": 17,
           "cpu_preparing": 0,
           "running": true,
-          "completed_branches": 1219,
+          "completed_branches": 1604,
           "total_branches": 1635,
-          "seconds_per_branch": 4.262625244428527,
-          "remaining_seconds_estimate": 1773.2521016822673,
-          "reserved_lane_hours_fast": 11.319009306432369,
-          "reserved_lane_hours_slow": 12.590519474214576,
+          "seconds_per_branch": 4.232707415287037,
+          "remaining_seconds_estimate": 131.21392987389817,
+          "reserved_lane_hours_fast": 11.561082980358547,
+          "reserved_lane_hours_slow": 13.654695351274748,
           "next_staged": true
         },
         "B": {
           "ready_reserved": 4,
-          "ready_eligible": 15,
+          "ready_eligible": 17,
           "cpu_preparing": 0,
           "running": true,
-          "completed_branches": 512,
+          "completed_branches": 902,
           "total_branches": 1635,
-          "seconds_per_branch": 3.8908081259578466,
-          "remaining_seconds_estimate": 4369.377525450662,
-          "reserved_lane_hours_fast": 10.852112331317427,
-          "reserved_lane_hours_slow": 12.071174070523112,
+          "seconds_per_branch": 3.9740187844257395,
+          "remaining_seconds_estimate": 2912.955768984067,
+          "reserved_lane_hours_fast": 11.084200726227458,
+          "reserved_lane_hours_slow": 13.091453835782463,
           "next_staged": true
         },
         "C": {
           "ready_reserved": 4,
-          "ready_eligible": 15,
+          "ready_eligible": 17,
           "cpu_preparing": 0,
-          "running": false,
-          "completed_branches": 1635,
+          "running": true,
+          "completed_branches": 129,
           "total_branches": 1635,
-          "seconds_per_branch": 4.307699346250715,
-          "remaining_seconds_estimate": 0.0,
-          "reserved_lane_hours_fast": 10.060981345705999,
-          "reserved_lane_hours_slow": 11.191172136490355,
+          "seconds_per_branch": 4.693679295769034,
+          "remaining_seconds_estimate": 7068.681019428164,
+          "reserved_lane_hours_fast": 10.276150240060892,
+          "reserved_lane_hours_slow": 12.137072378976093,
           "next_staged": true
         },
         "D": {
-          "ready_reserved": 3,
-          "ready_eligible": 15,
+          "ready_reserved": 5,
+          "ready_eligible": 17,
           "cpu_preparing": 0,
           "running": true,
-          "completed_branches": 661,
+          "completed_branches": 1032,
           "total_branches": 1635,
-          "seconds_per_branch": 4.327878364095529,
-          "remaining_seconds_estimate": 4215.3535266290455,
-          "reserved_lane_hours_fast": 9.555176289331479,
-          "reserved_lane_hours_slow": 10.628547949157936,
+          "seconds_per_branch": 4.313031233096307,
+          "remaining_seconds_estimate": 2600.7578335570734,
+          "reserved_lane_hours_fast": 13.36926152727226,
+          "reserved_lane_hours_slow": 15.790319430849658,
           "next_staged": true
         }
       },
-      "minimum_simultaneous_ready_reserve": 3,
+      "minimum_simultaneous_ready_reserve": 4,
       "minimum_cpu_reserve": 0,
       "required_ready": 4,
       "required_cpu": 4,
