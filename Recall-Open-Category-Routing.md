@@ -564,4 +564,8 @@ S采用“冻结数据和卡片→条件基线→逐例根因→单机制优化�
 
 实际准备状态：2489份输入与54张卡已验收；真实SDK离线fixture通过，28项CPU测试通过。545条正式固定镜像预算全部通过（29.130秒墙钟、29.108 CPU秒），继承相同音频的原预算并加入保守文本增量，最大总上界65437，小于65536；这不是实际请求token消耗。首次CPU执行因tokenizer缺少独立chat_template失败，原职责修复为加载模型自身模板后通过，失败记录保留。准备阶段0模型调用、0音频重编码。S已尝试真实启动，首条已记录无答案失败；预算字段映射已更正，46项本机单测通过；更正预算在固定镜像通过545/545（8.484秒），SDK正常fixture与历史截断回放均通过。更正版首条已有效返回，HTTP72.320秒、输出3322/总10101 tokens，随后并发执行其余样本；1/545检查点不能推算整批吞吐。音频、卡片、提示和预算数值保持。另一路P策略池已测完，无收益，不宣称八卡满载。CPU独立子进程准备评分和知识卡约束分析。
 
-[完整实验设计](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/S-Node-Experiment-Design.md)
+CPU后继分为三项并行：S评分与错例证据准备、P已付费策略收尾、TRAIN7094当前P轨迹采集准备。后者为B实例准备真实工作，不等待S分析或教师。54张槽位卡中24张的长度描述存在合法TRAIN反例（程序筛查，尚未证实造成精度损失）；时区卡有5条与开发集不同源的反例。保持运行中卡片不变，待真实S输出关联后再验证修正。
+
+P三策略同622配对分析显示，教师round002恢复round001的9条回退，却丢其5条修复，并新增14条原本正确样本的回退。两项只是普通提示策略搜索，不能称作ACE或TF-GRPO失败。后续采用有来源的卡片增量或过程经验，要求真实奖励、反例和保留/回退规则；无同策略多轨迹时不虚构GRPO组内优势。
+
+[完整实验设计](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/S-Node-Experiment-Design.md) · [S节点TFRL协议](https://github.com/chaosxingxc-orion/omni/blob/main/docs/results/S-Node-TFRL-Protocol.md)
