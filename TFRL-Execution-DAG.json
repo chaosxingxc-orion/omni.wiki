@@ -1,8 +1,8 @@
 {
   "schema": "saea-research-dependency-spec-v1",
   "status": "PLANNING_SPEC_NOT_EXECUTABLE_QUEUE",
-  "updated_at_utc": "2026-11-09T00:48:56.045197+00:00",
-  "current_stage": "retrieval_minimum_then_development_growth",
+  "updated_at_utc": "2026-11-09T02:43:56.378016+00:00",
+  "current_stage": "P145_full_supply_transfer_OFF_and_ON_CPU_preparation",
   "instruction": "4451可继续删除；先紧凑最小起点，再按已有DEV错例从TRAIN增量回补；目标固定TopK标签覆盖与稳定性，不是压缩效率",
   "resources": {
     "inference_instances": 2,
@@ -198,6 +198,56 @@
       ],
       "status": "complete_1000_of1080",
       "blocks_NPU_successors": false
+    },
+    {
+      "id": "P145-transfer-prepare",
+      "resource": "CPU",
+      "depends_on": [],
+      "status": "CPU_admission_complete_main_verified",
+      "input_count": 1075
+    },
+    {
+      "id": "P145-transfer",
+      "resource": "NPU_A",
+      "depends_on": [
+        "P145-transfer-prepare"
+      ],
+      "resource_wait": "A_predecessor_terminal_and_guard_release",
+      "status": "detached_continuation_live_waiting_A_release",
+      "input_count": 1075
+    },
+    {
+      "id": "P145-ON-prepare",
+      "resource": "CPU",
+      "depends_on": [],
+      "input_source": "frozen145_OFF1075_requests",
+      "status": "assigned_same_B_CLI_no_new_inference",
+      "input_count": 1075
+    },
+    {
+      "id": "P145-ON-transfer",
+      "resource": "NPU_B",
+      "depends_on": [
+        "P145-ON-prepare"
+      ],
+      "resource_wait": "B_predecessor_terminal_and_guard_release",
+      "status": "not_ready_not_started",
+      "input_count": 1075
+    },
+    {
+      "id": "P145-paired-analysis",
+      "resource": "CPU",
+      "depends_on": [
+        "P145-transfer",
+        "P145-ON-transfer"
+      ],
+      "status": "pending_real_outputs",
+      "strata": [
+        "new_supply8",
+        "old_supply_set_changed572",
+        "old_supply_order_only68",
+        "old_supply_identical427"
+      ]
     }
   ],
   "latest_recall_revision": {
@@ -1392,21 +1442,34 @@
   ],
   "active_tracks": [
     {
-      "id": "recall76-risk-diagnostic",
+      "id": "P145-OFF",
+      "resource": "CPU_then_NPU_A",
+      "status": "detached_continuation_live_waiting_A_release",
+      "rows": 1075
+    },
+    {
+      "id": "P145-ON-prepare",
       "resource": "CPU",
-      "status": "safe16_main_verified_next_feedback_preparing"
+      "status": "assigned_to_existing_B_owner",
+      "rows": 1075,
+      "depends_on": [
+        "frozen145_inputs"
+      ],
+      "does_not_depend_on": [
+        "A_terminal",
+        "B_terminal",
+        "P145_OFF_results"
+      ]
     },
     {
-      "id": "P-exclusion-check-v2",
-      "resource": "CPU_THEN_NPU_B",
-      "status": "v2_teacher_dispatched_CPU_admission",
-      "NPU_started": false
+      "id": "A-fewshot-thinking",
+      "resource": "NPU_A",
+      "status": "running"
     },
     {
-      "id": "P-fewshot-thinking",
-      "resource": "LOCAL_TEACHER_AND_CPU_THEN_NPU_A",
-      "status": "CPU_admitted_teacher_running",
-      "NPU_started": false
+      "id": "B-exclusion-check",
+      "resource": "NPU_B",
+      "status": "running"
     }
   ],
   "round6_teacher_feedback": {
@@ -1618,5 +1681,37 @@
     "status": "teacher_dispatched_CPU_admission_running",
     "template_only_main_verified_rows": 1080,
     "NPU_started": false
+  },
+  "p145_successor_policy": {
+    "OFF": {
+      "KB": 145,
+      "Q": 15,
+      "D": 5,
+      "fewshot_per_label": 1,
+      "thinking": false,
+      "answer_tokens": 128,
+      "cap": 64
+    },
+    "ON": {
+      "KB": 145,
+      "Q": 15,
+      "D": 5,
+      "fewshot_per_label": 1,
+      "thinking_budget": 3072,
+      "answer_tokens": 128,
+      "cap": 64
+    },
+    "new_teacher_calls": 0,
+    "cross_instance_effects_reported": true,
+    "no_new_bank_search": true
+  },
+  "p145_OFF_continuation": {
+    "status": "systemd_process_verified_live",
+    "local_archive_and_first_response_watchers": "verified_live",
+    "inference_started": false,
+    "unique_launch": true,
+    "waits_for": "exact_predecessor_terminal_and_shared_guard",
+    "SSH_loss_does_not_stop_remote": true,
+    "read_only_archive_reconnect_seconds": 600
   }
 }
