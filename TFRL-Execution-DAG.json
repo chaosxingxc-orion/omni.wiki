@@ -1,7 +1,7 @@
 {
   "schema": "saea-research-dependency-spec-v1",
   "status": "PLANNING_SPEC_NOT_EXECUTABLE_QUEUE",
-  "updated_at_utc": "2026-11-09T00:20:11.203339+00:00",
+  "updated_at_utc": "2026-11-09T00:25:42.054944+00:00",
   "current_stage": "retrieval_minimum_then_development_growth",
   "instruction": "4451可继续删除；先紧凑最小起点，再按已有DEV错例从TRAIN增量回补；目标固定TopK标签覆盖与稳定性，不是压缩效率",
   "resources": {
@@ -401,43 +401,6 @@
       "automatic_retry": false
     }
   },
-  "active_tracks": [
-    {
-      "id": "recall-joint-duty-evaluation",
-      "resource": "CPU",
-      "status": "complete_primary74_selected_next_feedback_preparing",
-      "depends_on": [],
-      "CPU_quota": 4,
-      "NPU": 0,
-      "starting_bank_size": 74,
-      "blocks_NPU": false
-    },
-    {
-      "id": "P-X",
-      "resource": "NPU_B",
-      "status": "running_old_snapshot",
-      "completed_snapshot": 704,
-      "total": 1080,
-      "snapshot_at_unix": 1794181400.8178043,
-      "cards": 4,
-      "instances": 1,
-      "depends_on": [],
-      "remaining": 376,
-      "seconds_per_row_recent": 4.782316510639493,
-      "eta_at_snapshot_seconds": 1798.1510080004496
-    },
-    {
-      "id": "P-fs1-root-cause-successor",
-      "resource": "NPU_A_AND_CPU",
-      "status": "generation_started_first_response_pending",
-      "NPU_started": true,
-      "depends_on": [],
-      "blocks_NPU": false,
-      "cards": 4,
-      "instances": 1,
-      "total": 1080
-    }
-  ],
   "historical_nodes_note": "Historical node/followup entries retain their original experiment context. Current execution is authoritative in current_snapshot and active_tracks.",
   "current_followups": {
     "P_operation_prompt": {
@@ -594,7 +557,7 @@
     "seed_FoldA_Q15_union": 1002,
     "seed_FoldA_Q50_question": 1058,
     "seed_FoldA_Q50_union": 1062,
-    "status": "R5_growth74_main_recount_reverse_pending",
+    "status": "R5_growth74_and_reverse_main_accepted",
     "NPU_calls": 0,
     "final_size": 74,
     "accepted_additions": 15,
@@ -606,7 +569,8 @@
     "followup_maximum_new_acceptances": 24,
     "total_accepted_additions": 15,
     "last_round_CPU_seconds": 92.44105488993227,
-    "last_stop": "71_full_single_deletion_pass_zero_accepted_not_global_minimum"
+    "last_stop": "74_full_single_deletion_zero_accepted_not_global_minimum",
+    "historical_growth_cost_fields_note": "CPU_wall_seconds and last_round_CPU_seconds predate R5; use group_policy_round5_formal_run and round5_reverse_prune for current costs."
   },
   "teacher_feedback_current": {
     "status": "S1_and_S2_CPU_complete_reference_verified",
@@ -723,12 +687,11 @@
   "minimum_seed_growth_policy": {
     "fixed_size_target": null,
     "seed_lower_bound": 59,
-    "current_candidate_size": 71,
+    "current_candidate_size": 74,
     "objective": "fixed_TopK_label_coverage_and_stability",
-    "next": "recompute71_candidates_safe_gain_early_accept_then_reserved_budget_and_joint_replacement",
     "seed_members_immutable": false,
     "TEST_tuning": false,
-    "maximum_additions_is_business_invariant": false,
+    "next": "new74_profile_and_causal_minimal_replacement_diagnostics",
     "acceptance_objectives": [
       "zero_regressions_and_Q15_gain",
       "zero_regressions_and_strictly_smaller_bank"
@@ -877,7 +840,7 @@
     "member_CPU_seconds": 106.560554,
     "default_promoted": false
   },
-  "updated_at": "2026-11-08T22:01:48.595690+00:00",
+  "updated_at": "2026-11-08T22:39:57.758969+00:00",
   "candidate_discovery_diagnostic": {
     "status": "fixed_cache_single_insertion_diagnostics_complete_no_new_accepted_bank",
     "seed": 70,
@@ -937,12 +900,12 @@
     "cards_each": 4,
     "instances": 2,
     "remaining": 0,
-    "next": "single_TP4_full1080_ON_container_started_first_response_pending",
-    "successor_model_start_verified": false,
+    "next": "W_running_X_generation_started",
+    "successor_model_start_verified": true,
     "other_four_cards_idle_reason": "driver requires full1080 and exact parent IDs; no duplicate inference for utilization"
   },
   "group_feedback_round4": {
-    "state": "terminal_valid_compiled_and_formal_CPU_running",
+    "state": "complete_teacher_formal_and_reverse_main_accepted",
     "actual_POST": 1,
     "automatic_retries": 0,
     "max_output_tokens": 131072,
@@ -1023,9 +986,9 @@
   "p_representative_thinking_transfer": {
     "state": "running_real_first64_verified",
     "queries": 1080,
-    "completed_snapshot": 64,
+    "completed_snapshot": 640,
     "valid_snapshot": 64,
-    "remaining_snapshot": 1016,
+    "remaining_snapshot": 568,
     "cards": 4,
     "instances": 1,
     "thinking_budget": 3072,
@@ -1037,8 +1000,8 @@
     "first64_input_tokens": 295039,
     "first64_output_tokens": 198314,
     "first64_reasoning_tokens_in_output": 197199,
-    "stable_seconds_per_sample": null,
-    "ETA_seconds": null,
+    "stable_seconds_per_sample": 4.6997586861252785,
+    "ETA_seconds": 2669.462933719158,
     "AICore_snapshot_percent_range": [
       38,
       43
@@ -1046,9 +1009,12 @@
     "AICore_average": null,
     "baseline": "V_OFF_981",
     "default_promoted": false,
+    "snapshot_at_unix": 1794177841.6953664,
+    "total": 1080,
+    "seconds_per_row_recent": 4.70083200186491,
+    "eta_seconds_at_snapshot": 2068.3660808205605,
     "status": "complete1080_main_paired_recount_report_in_progress",
     "completed": 1080,
-    "total": 1080,
     "top3": 1010,
     "top1": 922,
     "valid": 1080,
@@ -1060,66 +1026,130 @@
     "eta_seconds": 0,
     "promotion": false
   },
+  "group_policy_round5_formal_run": {
+    "state": "complete_main_full_hitsets_recount_passed",
+    "queries": 2783,
+    "initial_bank": 71,
+    "final_bank": 74,
+    "distinct_states": 576,
+    "accepted_actions": 3,
+    "Q15_question_repairs": [
+      3,
+      4,
+      5
+    ],
+    "Q15_union_repairs": [
+      2,
+      2,
+      4
+    ],
+    "Q50_question_repairs": [
+      1,
+      1,
+      0
+    ],
+    "Q50_union_repairs": [
+      0,
+      1,
+      0
+    ],
+    "all_regressions": 0,
+    "stop": "configured_three_round_action_cap_not_search_exhaustion",
+    "CPU_quota": 4,
+    "NPU_cards": 0
+  },
+  "round5_reverse_prune": {
+    "state": "complete_main_independent_acceptance",
+    "queries": 2783,
+    "initial_size": 74,
+    "final_size": 74,
+    "attempted": 74,
+    "accepted": 0,
+    "receipt_files_verified": 88,
+    "class_source_loss": 53,
+    "hit_loss_only": 21,
+    "all_members_deletable": true,
+    "minimum_size_floor": null,
+    "global_minimum_proven": false,
+    "CPU_quota": 4,
+    "NPU_cards": 0,
+    "wall_seconds": 14.013764,
+    "CPU_seconds": 14.445928
+  },
+  "minimum74_reanchor_diagnostic": {
+    "resource": "CPU",
+    "state": "scientific_outputs_main_verified_full_report_finalizing",
+    "depends_on": [
+      "group_policy_round5_formal_run",
+      "round5_reverse_prune"
+    ],
+    "does_not_depend_on": [
+      "p_representative_thinking_transfer",
+      "p_wide_supply_thinking_transfer"
+    ],
+    "max_causal_Replay_trials": 12,
+    "automatic_bank_acceptance": false,
+    "API_requests_authorized": 0,
+    "profiled_candidates": 6885,
+    "safe_positive_candidates": 4,
+    "safe_support_union": 5,
+    "causal_trials": 12,
+    "passing_replacements": 0,
+    "accepted_bank_size": 74,
+    "status": "complete_main_accepted",
+    "manifest_files": 117,
+    "bank_after": 74
+  },
   "p_wide_supply_thinking_transfer": {
-    "status": "running_snapshot578",
-    "completed_snapshot": 578,
-    "snapshot_at_unix": 1794180798.245924,
-    "remaining": 502,
-    "seconds_per_row_recent": 4.8586048195439,
-    "eta_seconds_at_snapshot": 2439.0196194110376
-  },
-  "round6_reverse_prune": {
-    "full_reports_main_accepted": true
-  },
-  "p_consumption_successor": {
-    "status": "complete_scored_main_pair_recount",
-    "candidate": "V_fixed_supply_fs0_to1_only",
-    "n": 1080,
-    "CPU_admission_seconds": 494.49,
-    "NPU_started": true,
-    "teacher": "complete_PROPOSE_existing_config_main_approved_one_run_not_promotion",
-    "test_used": false,
-    "duplicate_preparation_required": false,
-    "NPU_launch_started": true,
-    "launched_at": "2026-11-08T23:32:19.04926311Z",
-    "teacher_seconds": 301.21930459002033,
-    "teacher_input_tokens": 32308,
-    "teacher_output_tokens_including_reasoning": 25607,
-    "teacher_reasoning_tokens": 21336,
-    "teacher_total_tokens": 57915,
-    "first_response_valid": true,
-    "full_accuracy_pending": true,
-    "early_ETA_not_reported": true,
-    "completed": 1080,
-    "top3": 996,
-    "top1": 895,
-    "repairs": 32,
-    "regressions": 17,
-    "promotion": false
-  },
-  "joint_duty_proposal": {
-    "status": "formal_CPU_running_teacher_compiled_main_approved",
-    "final_state": "bank_minus_up_to_two_old_same_label_plus_one_real_TRAIN",
-    "base_size": 75,
-    "global_minimum_claim": false,
-    "formal_run_started": false,
-    "teacher_sent": true,
-    "source_label_correction": "both example representatives qa_factoid; no proven cross-intent replacement gain",
-    "starting_bank_size": 75,
-    "new_gain_unproven": true
+    "resource": "NPU_B_after_CPU_admission",
+    "state": "complete",
+    "queries": 1080,
+    "baseline_top3": 966,
+    "cards": 4,
+    "instances": 1,
+    "thinking_budget": 3072,
+    "answer_budget": 128,
+    "configured_inflight": 64,
+    "CPU_prepare_wall_seconds": 493.447761,
+    "depends_on": [],
+    "does_not_depend_on": [
+      "minimum74_reanchor_diagnostic",
+      "p_representative_thinking_transfer"
+    ],
+    "generation_started_at_utc": "2026-11-08T22:32:37.78652903Z",
+    "first_actual_POST_unix": 1794177449.9816473,
+    "HTTP_response_verified": true,
+    "status": "complete_paired_recount_accepted",
+    "completed_snapshot": 1080,
+    "total": 1080,
+    "first_response_at_unix": 1794177788.061468,
+    "steady_throughput": null,
+    "early_ETA_rejected": true,
+    "snapshot_at_unix": 1794183493.535446,
+    "remaining": 0,
+    "eta_seconds_at_snapshot": 0,
+    "top3": 1014,
+    "top1": 929,
+    "repairs": 64,
+    "regressions": 16,
+    "http_seconds_per_row": 5.465301855583352
   },
   "current_snapshot": {
-    "recall_bank": 75,
+    "recall_bank": 74,
     "bank_floor": null,
     "round6_formal": "complete_main_verified",
     "reverse76": "complete_75_main_verified",
     "P_W_completed_snapshot": 1080,
-    "P_W_top3": 1010,
-    "P_X_completed_snapshot": 578,
-    "P_X_snapshot_at_unix": 1794180798.245924,
+    "P_X_completed_snapshot": 1080,
     "NPU_sustained_80_percent_proven": false,
+    "P_W_top3": 1010,
+    "P_X_snapshot_at_unix": 1794183493.535446,
     "P_fs1_generation_started": true,
-    "P_fs1_first_model_request_verified": true
+    "P_fs1_first_model_request_verified": true,
+    "P_X_top3": 1014,
+    "P_X_remaining": 0,
+    "P_A_completed_snapshot": 20,
+    "P_A_snapshot_at_unix": 1794183761.9194286
   },
   "historical_active_tracks": [
     {
@@ -1358,6 +1388,122 @@
       ]
     }
   ],
+  "active_tracks": [
+    {
+      "id": "recall74-feedback",
+      "resource": "LOCAL_TEACHER_THEN_CPU",
+      "status": "teacher_dispatched",
+      "starting_bank_size": 74,
+      "blocks_NPU": false
+    },
+    {
+      "id": "P-X-successor",
+      "resource": "CPU",
+      "status": "X_inference_complete_successor_preparation",
+      "completed": 1080,
+      "total": 1080,
+      "NPU_started": false
+    },
+    {
+      "id": "P-example-use",
+      "resource": "NPU_A",
+      "status": "actual_first_response_observed",
+      "completed_snapshot": 20,
+      "total": 1080,
+      "snapshot_at_unix": 1794183761.9194286,
+      "cards": 4,
+      "instances": 1,
+      "configured_inflight": 64
+    }
+  ],
+  "round6_teacher_feedback": {
+    "resource": "CPU_local",
+    "state": "preparing_not_sent",
+    "depends_on": [
+      "minimum74_reanchor_diagnostic"
+    ],
+    "does_not_depend_on": [
+      "P-W",
+      "P-X"
+    ],
+    "API_calls": 0,
+    "template": "algorithm_specific_TFGRPO_inspired",
+    "objective": "joint_coverage_and_cross_class_competition_with_safe_incremental_growth",
+    "status": "terminal_exact_fence_extraction_strict_compile_pass",
+    "actual_API_posts": 1,
+    "formal_core_and_actual74_inputs_prepared": true,
+    "formal_run_started": true,
+    "terminal_owner": "Sol CLI",
+    "automatic_retry": false,
+    "HTTP_wall_seconds": 521.8420253302902,
+    "prompt_tokens": 13299,
+    "completion_tokens": 26660,
+    "total_tokens": 39959
+  },
+  "group_policy_round6_formal_run": {
+    "status": "complete_main_full_hit_recount_pass",
+    "queries": 2783,
+    "initial_size": 74,
+    "final_size": 76,
+    "new_states": 388,
+    "receipt_files_verified": 396,
+    "Q15_question_repairs": 3,
+    "Q15_union_repairs": 3,
+    "all_four_regressions": 0,
+    "joint_double_delete_paths": 0,
+    "member_wall_seconds": 64.0526695700828,
+    "member_CPU_seconds": 63.754760999999995,
+    "promoted": false
+  },
+  "round6_reverse_prune": {
+    "status": "complete_main_verified",
+    "initial_size": 76,
+    "final_size": 75,
+    "attempted_deletions": 151,
+    "accepted_deletions": 1,
+    "all_four_hitsets_unchanged": true,
+    "queries": 2783,
+    "receipt_files": 166,
+    "minimum_proven": false,
+    "full_reports_main_accepted": true
+  },
+  "p_consumption_successor": {
+    "status": "complete_scored_main_pair_recount",
+    "candidate": "V_fixed_supply_fs0_to1_only",
+    "n": 1080,
+    "CPU_admission_seconds": 494.49,
+    "NPU_started": true,
+    "teacher": "complete_PROPOSE_existing_config_main_approved_one_run_not_promotion",
+    "test_used": false,
+    "duplicate_preparation_required": false,
+    "NPU_launch_started": true,
+    "launched_at": "2026-11-08T23:32:19.04926311Z",
+    "teacher_seconds": 301.21930459002033,
+    "teacher_input_tokens": 32308,
+    "teacher_output_tokens_including_reasoning": 25607,
+    "teacher_reasoning_tokens": 21336,
+    "teacher_total_tokens": 57915,
+    "first_response_valid": true,
+    "full_accuracy_pending": true,
+    "early_ETA_not_reported": true,
+    "completed": 1080,
+    "top3": 996,
+    "top1": 895,
+    "repairs": 32,
+    "regressions": 17,
+    "promotion": false
+  },
+  "joint_duty_proposal": {
+    "status": "formal_CPU_running_teacher_compiled_main_approved",
+    "final_state": "bank_minus_up_to_two_old_same_label_plus_one_real_TRAIN",
+    "base_size": 75,
+    "global_minimum_claim": false,
+    "formal_run_started": false,
+    "teacher_sent": true,
+    "source_label_correction": "both example representatives qa_factoid; no proven cross-intent replacement gain",
+    "starting_bank_size": 75,
+    "new_gain_unproven": true
+  },
   "cross_component_coverage_review": {
     "n": 1080,
     "75_Q15_union": 1026,
@@ -1371,7 +1517,7 @@
     "sample_exclusions": 0
   },
   "p_example_use_successor": {
-    "status": "generation_container_started_first_response_pending",
+    "status": "actual_first_response_observed",
     "parent": "F_fs1",
     "axis": "template_only",
     "rows_prepared": 1080,
@@ -1383,7 +1529,9 @@
     "cards": 4,
     "instances": 1,
     "total": 1080,
-    "teacher_terminal": true
+    "teacher_terminal": true,
+    "completed_snapshot": 20,
+    "snapshot_at_unix": 1794183761.9194286
   },
   "joint_duty_formal_completed": {
     "status": "main_recount_accepted",
