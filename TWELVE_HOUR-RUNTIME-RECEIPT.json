@@ -1,782 +1,130 @@
 {
-  "schema": "s-rolling-12h-runtime-receipt-v5",
-  "at": 1794257215.4621277,
+  "schema": "public-rolling-aggregate-v2",
+  "generated_at": "2026-11-10T05:05:52+08:00",
   "window": {
-    "start_epoch": 1794255052.5882633,
-    "end_epoch": 1794298252.5882633,
-    "start_utc": "2026-11-09T20:10:52.588263+00:00",
-    "end_utc": "2026-11-10T08:10:52.588263+00:00",
-    "duration_seconds": 43200,
-    "stop_policy": "stop admitting new jobs at deadline; drain already admitted jobs",
-    "extension_of": {
-      "previous_start_epoch": 1794240980.648141,
-      "previous_end_epoch": 1794284180.648141,
-      "reason": "continuous 12-hour rolling coverage from current runtime"
-    }
+    "start": "2026-11-10T04:10:52+08:00",
+    "end": "2026-11-10T16:10:52+08:00",
+    "duration_hours": 12,
+    "admission_policy": "close at deadline; drain inflight"
   },
-  "driver": {
-    "pid": 2352894,
-    "ppid": 1,
-    "at": 1794252926.830536,
-    "boot": "cce12053-8db5-4a8c-a831-414c574f60df",
-    "window": {
-      "start_epoch": 1794240980.648141,
-      "end_epoch": 1794284180.648141,
-      "start_utc": "2026-11-09T16:16:20.648141+00:00",
-      "end_utc": "2026-11-10T04:16:20.648141+00:00",
-      "duration_seconds": 43200,
-      "stop_policy": "stop admitting new jobs at deadline; drain already admitted jobs"
-    },
-    "monitor_seconds": 600
-  },
+  "cards": 16,
+  "instances": 4,
+  "TP": 4,
   "lanes": {
     "A": {
-      "at": 1794257170.0028946,
-      "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110901",
-      "attempt_id": "v1",
-      "completed_branches": 1604,
-      "total_branches": 1635,
-      "completed_samples": 530,
+      "task": "grpo-fewshot-seed2026110905",
+      "state": "running",
+      "snapshot_at": 1794257894.5205908,
+      "completed_samples": 35,
       "total_samples": 545,
-      "invalid": 26,
-      "usage": {
-        "completion_tokens": 3369898,
-        "prompt_tokens": 7105156,
-        "total_tokens": 10475054
-      },
-      "finish_reasons": {
-        "stop": 1592,
-        "length": 12
-      },
-      "invalid_reasons": {
-        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 12,
-        "entity type and filler must be nonempty text": 14
-      },
-      "error_examples": [
-        {
-          "request_id": "S-4516fdd4da1cc5808e1eac24042e29dbda72a40584aa010f7c2a934b395a7821",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1217,
-            "total_tokens": 5313,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1558
-            }
-          },
-          "response_sha256": "f4a7537b1efcd2dce85a4bea5711c8f3a93ea3d88a6aa5aea83df470e44cbd84"
-        },
-        {
-          "request_id": "S-6e5aa85f066418939128199edfd06fdd9f7e03f1b3cccb7d4f2308fe2c5acba3",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1161,
-            "total_tokens": 5257,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 588
-            }
-          },
-          "response_sha256": "d693e5300cc981fad76518eb8435bb6c55e3b8077799095ac2c4189401f24404"
-        },
-        {
-          "request_id": "S-d0030ad8b4a762cbaae5fedf17ed555121b0e1439937c4e69a9a984087efb4d6",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1189,
-            "total_tokens": 5285,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 473
-            }
-          },
-          "response_sha256": "99e99c6acce345350fd0ee14fe77092c36135dfd48f9b5da830c1acfe689130b"
-        },
-        {
-          "request_id": "S-dea03370b489a1028f65acd53ee8729f3ab7f9939469a3f882f0648cd07540d7",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 4732,
-            "total_tokens": 8828,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 2976
-            }
-          },
-          "response_sha256": "9d159204a8e442fe6b1ad4b6756ff5fc6219568aca15fc597765bfc01f5d42d0"
-        },
-        {
-          "request_id": "S-4b9b6abe31b1d92ee642f7b26a7ad1acfb4c2b9b451c50f3e340628bb0e75f47",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1190,
-            "total_tokens": 5286,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 849
-            }
-          },
-          "response_sha256": "07076ebcc1226fc670f1ff681ba3c7e6a2702cede307483994412d5b7e4e4ed7"
-        },
-        {
-          "request_id": "S-c8003b00ce400e355f83dd06adc5b1bcea823d228dc554aa61363f6d07593569",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1193,
-            "total_tokens": 5289,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 3093
-            }
-          },
-          "response_sha256": "8f84158d54c619cfb0dd0258dce2330e79aa12e129d98f627b5973a14470d3da"
-        },
-        {
-          "request_id": "S-51667a20ecfbe8b39346fc6dacdd2a76fd7e1d9736bcc3eaa071d3759e895b7c",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 3531,
-            "total_tokens": 7627,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1217
-            }
-          },
-          "response_sha256": "c26fb8003fa22d244b762d21705f4bad50bf9a8546fe3cb7c0533b15efb7205c"
-        },
-        {
-          "request_id": "S-b056a76f93d6deef74735d2e7deb34cfbeeb23bf7f3050a28f015736005e0db0",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 7411,
-            "total_tokens": 11507,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 2249
-            }
-          },
-          "response_sha256": "bb58ce9529a71084c464ea647473d0b96d892787aab42850e2c3cf38814a22e2"
-        },
-        {
-          "request_id": "S-36c1331b770a5643a5ce596f2903c44abd3f8fb16424c45a51454f392115d97f",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1166,
-            "total_tokens": 5262,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 631
-            }
-          },
-          "response_sha256": "610e7d4dd844c3ced9433187c3d68edd17c818c7d6cd6a73a1582ba87cb03f93"
-        },
-        {
-          "request_id": "S-afedc2b835ec970db03e43e3b8d1ff564e760d712d229ed91665ffd6f1ca630c",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 6538,
-            "total_tokens": 10634,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1083
-            }
-          },
-          "response_sha256": "c9b2b2c0e54e984f0aadf086882ab1d8aff1c89f00573495e99971c44eafb53f"
-        },
-        {
-          "request_id": "S-81db7738b23e0319a918bfd24221a066586dca54d28532231785a68424f54710",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1156,
-            "total_tokens": 5252,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 509
-            }
-          },
-          "response_sha256": "2ed275cf13d34fc3dcd33d8fc1db56e3a1b05a4d4eef8d87d68c9b643cd2b521"
-        },
-        {
-          "request_id": "S-7b02ce384bd5edbd278b23f1915927a26c0918d74718afacdd164bfc08b6884e",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 2665,
-            "total_tokens": 6761,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 2356
-            }
-          },
-          "response_sha256": "e2929cd0185c59577fe51ffeb37435b06632e33d99a263b0a5ebe1d9988cf8eb"
-        }
-      ],
-      "elapsed_seconds": 6789.262694120407,
-      "seconds_per_branch": 4.232707415287037,
-      "remaining_seconds_estimate": 131.21392987389817,
-      "card_hours": 7.5436252156893415,
-      "terminal": null,
-      "inflight_or_unknown": 31,
-      "scheduler": {
-        "running": 31.0,
-        "waiting": 0.0
-      },
-      "interval": {
-        "seconds": 602.7708883285522,
-        "completed_branches": 134,
-        "valid_branches": 134,
-        "branches_per_second": 0.22230668831995853,
-        "valid_branches_per_second": 0.22230668831995853,
-        "seconds_per_completed_branch": 4.498290211407106,
-        "prompt_tokens_per_second": 1142.7194201597822,
-        "completion_tokens_per_second": 534.8333939848125,
-        "start_epoch": 1794256567.2320063,
-        "end_epoch": 1794257170.0028946,
-        "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
-      }
+      "completed_branches": 132,
+      "total_branches": 1635,
+      "seconds_per_branch": 4.5686151656237515,
+      "remaining_seconds": 6866.628593932499,
+      "invalid": 3,
+      "tokens": 682677,
+      "concurrency": 64,
+      "cards": 4,
+      "client_inflight_or_unknown": 64,
+      "server_running": 64.0,
+      "server_waiting": 0.0
     },
     "B": {
-      "at": 1794257169.1081219,
-      "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110906",
-      "attempt_id": "v1",
-      "completed_branches": 902,
-      "total_branches": 1635,
-      "completed_samples": 292,
+      "task": "grpo-fewshot-seed2026110906",
+      "state": "running",
+      "snapshot_at": 1794258372.0637376,
+      "completed_samples": 399,
       "total_samples": 545,
-      "invalid": 10,
-      "usage": {
-        "completion_tokens": 1740858,
-        "prompt_tokens": 3855580,
-        "total_tokens": 5596438
-      },
-      "finish_reasons": {
-        "stop": 899,
-        "length": 3
-      },
-      "invalid_reasons": {
-        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 3,
-        "entity type and filler must be nonempty text": 7
-      },
-      "error_examples": [
-        {
-          "request_id": "S-a39614fd41160ed650516d1139d77711dc3252a3ba7b9a26f138fcfb44e221cc",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 7387,
-            "total_tokens": 11483,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1668
-            }
-          },
-          "response_sha256": "cf2e8f40ea2c989b668ef8fc6e49374e23b6bc8b6a6365943d16a049aaa7455b"
-        },
-        {
-          "request_id": "S-2787b1b0d307b8ca46173edd1da748d567c3ef817af1f5e372fc49f0cf2477be",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1190,
-            "total_tokens": 5286,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1672
-            }
-          },
-          "response_sha256": "64c04afc5ab7cbba058df2573040bff4a77ec1d0fb0f648c2bac0c2b2d3e3c29"
-        },
-        {
-          "request_id": "S-85a9f9adb661425fcd52939733fac24a9759bf61328703febe0d5b06e0b313f4",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 2566,
-            "total_tokens": 6662,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1181
-            }
-          },
-          "response_sha256": "49a7017372d65880b29f74b44a7e34ec3b6745f485bd28fa0cd93c5a3f78194c"
-        }
-      ],
-      "elapsed_seconds": 3584.564943552017,
-      "seconds_per_branch": 3.9740187844257395,
-      "remaining_seconds_estimate": 2912.955768984067,
-      "card_hours": 3.9828499372800192,
-      "terminal": null,
-      "inflight_or_unknown": 64,
-      "scheduler": {
-        "running": 64.0,
-        "waiting": 0.0
-      },
-      "interval": {
-        "seconds": 602.3859176635742,
-        "completed_branches": 132,
-        "valid_branches": 132,
-        "branches_per_second": 0.21912862855754958,
-        "valid_branches_per_second": 0.21912862855754958,
-        "seconds_per_completed_branch": 4.563529679269502,
-        "prompt_tokens_per_second": 1091.7552696962193,
-        "completion_tokens_per_second": 552.939552922987,
-        "start_epoch": 1794256566.7222042,
-        "end_epoch": 1794257169.1081219,
-        "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
-      }
+      "completed_branches": 1219,
+      "total_branches": 1635,
+      "seconds_per_branch": 3.9274163756632627,
+      "remaining_seconds": 1633.8052122759173,
+      "invalid": 16,
+      "tokens": 7522330,
+      "concurrency": 64,
+      "cards": 4,
+      "client_inflight_or_unknown": 64,
+      "server_running": 64.0,
+      "server_waiting": 0.0
     },
     "C": {
-      "at": 1794257069.1857212,
-      "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110907",
-      "attempt_id": "v1",
-      "completed_branches": 295,
-      "total_branches": 1635,
-      "completed_samples": 93,
+      "task": "grpo-fewshot-seed2026110907",
+      "state": "running",
+      "snapshot_at": 1794257670.5672576,
+      "completed_samples": 150,
       "total_samples": 545,
-      "invalid": 4,
-      "usage": {
-        "completion_tokens": 487602,
-        "prompt_tokens": 1160231,
-        "total_tokens": 1647833
-      },
-      "finish_reasons": {
-        "stop": 293,
-        "length": 2
-      },
-      "invalid_reasons": {
-        "entity type and filler must be nonempty text": 2,
-        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 2
-      },
-      "error_examples": [
-        {
-          "request_id": "S-5dc038f7589e46bc22dff891ba34084d39738087e72c778d03705bec0dfb8173",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1179,
-            "total_tokens": 5275,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 280
-            }
-          },
-          "response_sha256": "a3dac90b55a934a6e31f754595bb7a976a785f4ada3407ffcfb4f238ef884b48"
-        },
-        {
-          "request_id": "S-3c9bd88341b74dbcbc133955ad8d5f37436eebeae719fe4edfdf4e3f7bf883d6",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1169,
-            "total_tokens": 5265,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 221
-            }
-          },
-          "response_sha256": "f2a5270eadda406a491328e4fc028a4034c537877684d5d1e4e5d6f2f9da20b1"
-        }
-      ],
-      "elapsed_seconds": 1206.5440623760223,
-      "seconds_per_branch": 4.089979872461092,
-      "remaining_seconds_estimate": 5480.573029097864,
-      "card_hours": 1.340604513751136,
-      "terminal": null,
-      "inflight_or_unknown": 64,
-      "scheduler": {
-        "running": 64.0,
-        "waiting": 0.0
-      },
-      "interval": {
-        "seconds": 601.0594348907471,
-        "completed_branches": 166,
-        "valid_branches": 163,
-        "branches_per_second": 0.2761790105335812,
-        "valid_branches_per_second": 0.27118782359622734,
-        "seconds_per_completed_branch": 3.6208399692213677,
-        "prompt_tokens_per_second": 1124.0585552455502,
-        "completion_tokens_per_second": 497.98403057162926,
-        "start_epoch": 1794256468.1262863,
-        "end_epoch": 1794257069.1857212,
-        "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
-      }
+      "completed_branches": 472,
+      "total_branches": 1635,
+      "seconds_per_branch": 3.8303508253420815,
+      "remaining_seconds": 4454.698009872841,
+      "invalid": 6,
+      "tokens": 2740189,
+      "concurrency": 64,
+      "cards": 4,
+      "client_inflight_or_unknown": 64,
+      "server_running": 64.0,
+      "server_waiting": 0.0
     },
     "D": {
-      "at": 1794257051.5098426,
-      "run_id": "S-ROLLING-GRPO-FEWSHOT-SEED2026110904",
-      "attempt_id": "v1",
-      "completed_branches": 1032,
-      "total_branches": 1635,
-      "completed_samples": 334,
+      "task": "grpo-fewshot-seed2026110904",
+      "state": "running",
+      "snapshot_at": 1794258254.5702991,
+      "completed_samples": 437,
       "total_samples": 545,
-      "invalid": 14,
-      "usage": {
-        "completion_tokens": 2112730,
-        "prompt_tokens": 4370892,
-        "total_tokens": 6483622
-      },
-      "finish_reasons": {
-        "stop": 1027,
-        "length": 5
-      },
-      "invalid_reasons": {
-        "entity type and filler must be nonempty text": 9,
-        "FrozenCoreRoleFiniteCompletionError: metered completion is non-authoritative because finish_reason is 'length'": 5
-      },
-      "error_examples": [
-        {
-          "request_id": "S-dfab9b23f5ebf00f0aed382afdd309c43ab7ca748b4bb191b27f29cd6bda556c",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1185,
-            "total_tokens": 5281,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 219
-            }
-          },
-          "response_sha256": "909c672795a1dd7670110e357879e9c57b43b0d30f034812a6278dc20e38d97d"
-        },
-        {
-          "request_id": "S-707873683f5ecd98bd76aedc18892f62d6b3740c4d6c42e37693feea4383417b",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1159,
-            "total_tokens": 5255,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 1463
-            }
-          },
-          "response_sha256": "3e31b6f5c8aa75f0b238f6328ce71bba6826179be918e100703beec1ea4e4c51"
-        },
-        {
-          "request_id": "S-e11caecfdaf6a7569f288b15fc61512ce51f13e6fe83be6ef164b6078ea16443",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1203,
-            "total_tokens": 5299,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 212
-            }
-          },
-          "response_sha256": "b34694c0f559adf813c802c281e4a6b623dd5a1991ea78a11bf63c597f20352e"
-        },
-        {
-          "request_id": "S-195567842bdd45277a1dbf6e20cada9996a30709d6b9a02c4ec6d83cec81d71b",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 1168,
-            "total_tokens": 5264,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 234
-            }
-          },
-          "response_sha256": "f424624f2cedd388015dfa5098cb915caf22ee7b1f0d6f63c00f7525d8f0bb0e"
-        },
-        {
-          "request_id": "S-d8b2e13dffe7115b86b856b058e47362962ed6779bfe4248c2c224ef3970b4f1",
-          "finish": "length",
-          "usage": {
-            "prompt_tokens": 6538,
-            "total_tokens": 10634,
-            "completion_tokens": 4096,
-            "prompt_tokens_details": null,
-            "completion_tokens_details": {
-              "reasoning_tokens": 721
-            }
-          },
-          "response_sha256": "3b300d004c125ff893c0876887b9f2100c2755832e6775d2f4c0942195de49c9"
-        }
-      ],
-      "elapsed_seconds": 4451.048232555389,
-      "seconds_per_branch": 4.313031233096307,
-      "remaining_seconds_estimate": 2600.7578335570734,
-      "card_hours": 4.945609147283766,
-      "terminal": null,
-      "inflight_or_unknown": 64,
-      "scheduler": {
-        "running": 64.0,
-        "waiting": 0.0
-      },
-      "interval": {
-        "seconds": 602.6213128566742,
-        "completed_branches": 170,
-        "valid_branches": 166,
-        "branches_per_second": 0.2821008755799388,
-        "valid_branches_per_second": 0.27546320791923434,
-        "seconds_per_completed_branch": 3.5448312520980836,
-        "prompt_tokens_per_second": 1152.3903738286258,
-        "completion_tokens_per_second": 530.3230954196421,
-        "start_epoch": 1794256448.8885298,
-        "end_epoch": 1794257051.5098426,
-        "note": "same run adjacent observations; includes any work in this interval; not causal96 comparison"
-      }
+      "completed_branches": 1338,
+      "total_branches": 1635,
+      "seconds_per_branch": 4.225790913329531,
+      "remaining_seconds": 1255.0599012588707,
+      "invalid": 18,
+      "tokens": 8500658,
+      "concurrency": 64,
+      "cards": 4,
+      "client_inflight_or_unknown": 64,
+      "server_running": 64.0,
+      "server_waiting": 0.0
     }
-  },
-  "ready_tasks": 15,
-  "ready_branches": 38664,
-  "cpu_preparing": 0,
-  "estimated_queue_wall_hours": 13.229114398704134,
-  "remaining_window_hours": 8.321293059256341,
-  "coverage_12h": "NOT_YET_PROVEN",
-  "ai_core_target": "monitor; current snapshots include cards below 80%, no stable >=80% proof",
-  "no_resend": [
-    "train-s_fit-single-fewshot-v1-retry2"
-  ],
-  "notes": [
-    "A/B/C/D authoritative snapshots refreshed directly from fixed-image read-only host_driver snapshot.",
-    "B seed06 has 143/1635 branches and 64 in-flight; D seed04 has 324/1635.",
-    "CPU preparation remains asynchronous and complete; S_valid tasks are evaluation_only and teacher_update_allowed=false.",
-    "Window extended from current runtime for a fresh 12-hour rolling guarantee; current evidence is an estimate until the window completes.",
-    "Four lanes remain detached; CPU preparation and scoring remain asynchronous.",
-    "C pre-model launch conflict had model_calls=0; preserved and followed by independent retry2.",
-    "D unknown terminal remains no-resend.",
-    "CPU window synchronized to active NPU window.",
-    "READY includes two role-evidence single-mechanism probes after fixed-image CPU verification; S_valid remains evaluation-only."
-  ],
-  "scheduler": {
-    "pid": 2356449,
-    "heartbeat": {
-      "at": 1794257145.9702184,
-      "pid": 2356449,
-      "workers": {
-        "lane-A": true,
-        "lane-B": true,
-        "lane-C": true,
-        "lane-D": true
-      },
-      "ready": 17
-    },
-    "monitor_seconds": 600
   },
   "queue": {
-    "reserve": {
-      "conditional_cpu_verified": 0,
-      "conditional_cpu_verified_branches": 0,
-      "at": 1794257145.8385699,
-      "window": {
-        "start_epoch": 1794255052.5882633,
-        "end_epoch": 1794298252.5882633,
-        "start_utc": "2026-11-09T20:10:52.588263+00:00",
-        "end_utc": "2026-11-10T08:10:52.588263+00:00",
-        "duration_seconds": 43200,
-        "stop_policy": "stop admitting new jobs at deadline; drain already admitted jobs",
-        "extension_of": {
-          "previous_start_epoch": 1794240980.648141,
-          "previous_end_epoch": 1794284180.648141,
-          "reason": "continuous 12-hour rolling coverage from current runtime"
-        }
-      },
-      "remaining_window_hours": 11.41854278975063,
-      "ready_tasks": 17,
-      "running_tasks": 4,
-      "adopted_running_tasks": 0,
-      "total_running": 4,
-      "cpu_preparing": 0,
-      "estimated_ready_lane_hours": 46.29069547391915,
-      "estimated_running_residual_lane_hours": 3.5315579310675558,
-      "estimated_queue_wall_hours": 12.455563351246676,
-      "estimated_CPU_pending_lane_hours": 0.0,
-      "unmaterialized_plan_only": [],
-      "ready_branches": 41934,
-      "seconds_per_branch_range": [
-        3.9740187844257395,
-        4.693679295769034
-      ],
-      "estimated_ready_lane_hours_range": [
-        46.29069547391915,
-        54.67354099688296
-      ],
-      "estimate_basis": "ready expected_rows * measured fastest/slowest lane seconds_per_branch; cross-policy estimate not guarantee; running residual measured",
-      "lanes": {
-        "A": {
-          "ready_reserved": 4,
-          "ready_eligible": 17,
-          "cpu_preparing": 0,
-          "running": true,
-          "completed_branches": 1604,
-          "total_branches": 1635,
-          "seconds_per_branch": 4.232707415287037,
-          "remaining_seconds_estimate": 131.21392987389817,
-          "reserved_lane_hours_fast": 11.561082980358547,
-          "reserved_lane_hours_slow": 13.654695351274748,
-          "next_staged": true
-        },
-        "B": {
-          "ready_reserved": 4,
-          "ready_eligible": 17,
-          "cpu_preparing": 0,
-          "running": true,
-          "completed_branches": 902,
-          "total_branches": 1635,
-          "seconds_per_branch": 3.9740187844257395,
-          "remaining_seconds_estimate": 2912.955768984067,
-          "reserved_lane_hours_fast": 11.084200726227458,
-          "reserved_lane_hours_slow": 13.091453835782463,
-          "next_staged": true
-        },
-        "C": {
-          "ready_reserved": 4,
-          "ready_eligible": 17,
-          "cpu_preparing": 0,
-          "running": true,
-          "completed_branches": 129,
-          "total_branches": 1635,
-          "seconds_per_branch": 4.693679295769034,
-          "remaining_seconds_estimate": 7068.681019428164,
-          "reserved_lane_hours_fast": 10.276150240060892,
-          "reserved_lane_hours_slow": 12.137072378976093,
-          "next_staged": true
-        },
-        "D": {
-          "ready_reserved": 5,
-          "ready_eligible": 17,
-          "cpu_preparing": 0,
-          "running": true,
-          "completed_branches": 1032,
-          "total_branches": 1635,
-          "seconds_per_branch": 4.313031233096307,
-          "remaining_seconds_estimate": 2600.7578335570734,
-          "reserved_lane_hours_fast": 13.36926152727226,
-          "reserved_lane_hours_slow": 15.790319430849658,
-          "next_staged": true
-        }
-      },
-      "minimum_simultaneous_ready_reserve": 4,
-      "minimum_cpu_reserve": 0,
-      "required_ready": 4,
-      "required_cpu": 4,
-      "coverage_12h": "NOT_YET_PROVEN",
-      "money": null
+    "ready_tasks": 16,
+    "ready_branches": 40299,
+    "running_residual_branches": 3379,
+    "remaining_window_hours": 11.083390618628925,
+    "estimated_wall_hours_by_seconds_per_branch": {
+      "3": 9.099583333333333,
+      "4": 12.132777777777777,
+      "5": 15.165972222222223
     },
-    "dispatch_priority": {
-      "at": 1794256005.7732875,
-      "window_only": true,
-      "tasks": {
-        "train-s_fit-single-fewshot-v1": {
-          "preferred_lane": "D",
-          "priority": 0
-        },
-        "compact-json-v1": {
-          "preferred_lane": "C",
-          "priority": 1
-        },
-        "absent-slot-v1": {
-          "preferred_lane": "D",
-          "priority": 1
-        },
-        "train-s_fit-single-fewshot-v1-retry2": {
-          "preferred_lane": "D",
-          "priority": 0
-        },
-        "train-remainder-part4-v1": {
-          "preferred_lane": "B",
-          "priority": 1
-        },
-        "grpo-fewshot-seed2026110908": {
-          "preferred_lane": "B",
-          "priority": 2
-        },
-        "train-remainder-part3-v1": {
-          "preferred_lane": "D",
-          "priority": 1
-        },
-        "train-remainder-part4-fewshot-v1": {
-          "preferred_lane": "D",
-          "priority": 2
-        }
-      },
-      "default_priority": 10,
-      "unready_priority_fallback": "immediate already staged ready",
-      "reason": "D per-lane reserve fallback: use staged real fewshot remainder after current D task"
-    }
+    "estimate_is_guarantee": false,
+    "cpu_pending": 0,
+    "preference_is_exclusive_reservation": false
   },
-  "exceptions": {
-    "C_pre_model_blocked": {
-      "at": 1794255738.3017755,
-      "error": "['docker', 'run', '-d', '--pull', 'never']: docker: Error response from daemon: Conflict. The container name \"/omni-s12-launch-96aecfe56655\" is already in use by container \"deb9860573b168ac0d4942505ec9a0c4fb4d95473faf2e0bb90b53cab4ad4668\". You have to remove (or rename) that container to be able to reuse that name.\n\nRun 'docker run --help' for more information\n"
-    },
-    "C_retry_admission": {
-      "at": 1794255923.8770597,
-      "task_id": "grpo-fewshot-seed2026110903-retry2",
-      "source_task": "grpo-fewshot-seed2026110903",
-      "source_model_calls": 0,
-      "new_attempt_only": true
-    },
-    "D_unknown_no_resend": {
-      "at": 1794252413.9525616,
-      "lane": "D",
-      "task_id": "train-s_fit-single-fewshot-v1-retry2",
-      "reason": "UNKNOWN_NO_RESEND",
-      "launch": {
-        "at": 1794246919.2453415,
-        "task_id": "train-s_fit-single-fewshot-v1-retry2",
-        "lane": "D",
-        "container_id": "aa0a378712b20591127749bd1dac3f2de85e689d4ff9ae5389f3308ac65e5eac",
-        "pid": 3012738,
-        "state": "/home/x00930083/omni-local-state/s-rolling-12h-v1/jobs/train-s_fit-single-fewshot-v1-retry2",
-        "run_id": "S-ROLLING-TRAIN-S_FIT-SINGLE-FEWSHOT-V1",
-        "attempt_id": "v1-c96-retry2",
-        "runtime": {
-          "TP": 4,
-          "boot_id": "6d4c6e49-edea-4db6-8ae2-e2f9a43458bd",
-          "capture_receipt": {
-            "path": "/home/x00930083/omni-local-state/s-rolling-12h-v1/jobs/train-s_fit-single-fewshot-v1-retry2/RUNTIME-CAPTURE.json",
-            "sha256": "7e1db9a3c847540b8e9f2e0ab8191c229eef38a60faf00134c2c68461b63f661"
-          },
-          "cards": 4,
-          "container_lane": "/home/x00930083/omni-local-state/s-d175-deployment-v1/D-lane",
-          "context_length": 65536,
-          "endpoint": "http://127.0.0.1:8206",
-          "fixed_image_sha256": "sha256:7e60208fb45e8af3f1ab777cf24df7a7a415d8d84e2972ee76def4daf5c0f026",
-          "instances": 1,
-          "native_fit_receipt": {
-            "path": "/home/x00930083/omni-local-state/s-rolling-12h-v1/jobs/train-s_fit-single-fewshot-v1/workspace/delivery/s-tfrl-rolling-v1/evidence/train-s_fit-single-fewshot-v1/budget.json",
-            "sha256": "ccc11dceefe5391076aceeec60eea8fedd10f6e0a2e994aadcb8c55f88e32817"
-          },
-          "predecessor_receipt": {
-            "path": "/home/x00930083/omni-local-state/s-rolling-12h-v1/jobs/train-s_fit-single-fewshot-v1-retry2/predecessor.json",
-            "sha256": "4f4d750533e56856a777ab6e87c40b19117842de770d4054574d9bdef465f3bf"
-          },
-          "service_id": "277595fa0252744204467823418aff553f3214595a89886a1dbeb01eec799d22",
-          "service_name": "saea-omni-npu175-d-contiguous-tp4-v1",
-          "service_pid": 2505608,
-          "serving_root": "/home/x00930083/omni-local-state/s-d175-deployment-v1/D-lane/serving",
-          "session_id": "npu175-d-single-intent-restart-2505608",
-          "shared_guard": "/home/x00930083/omni-local-state/s-d175-deployment-v1/D-lane/locks/generation.guard",
-          "shared_guard_inode": 22943720,
-          "status": "OWNER_RECONCILED",
-          "study_head": "83e41e860d8aad2d853409e9b672a1a63bc011d2"
-        },
-        "concurrency": 96,
-        "total": 3240,
-        "cards": [
-          4,
-          5,
-          6,
-          7
-        ],
-        "workspace": "/home/x00930083/omni-local-state/s-rolling-12h-v1/jobs/train-s_fit-single-fewshot-v1/workspace"
-      },
-      "no_resend": true
-    }
-  }
+  "resource": {
+    "snapshot_at": 1794258310.2233534,
+    "ai_core_percent": [
+      17,
+      34,
+      55,
+      6,
+      16,
+      64,
+      6,
+      52,
+      57,
+      7,
+      13,
+      42,
+      52,
+      6,
+      11,
+      46
+    ],
+    "mean_ai_core_percent": 30.25,
+    "continuous_80_percent_proven": false
+  },
+  "coverage_12h": "NOT_YET_PROVEN",
+  "observed_handoff_gaps": true,
+  "monitoring_seconds": 600,
+  "cpu_and_npu_async": true,
+  "unknown_request_replay": false,
+  "cost_scope": "tokens reflect current lane snapshots only; historical failures preserved privately; currency unknown"
 }
