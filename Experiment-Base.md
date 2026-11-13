@@ -1,5 +1,7 @@
 # 配置驱动实验基座
 
+当前存储约束覆盖下方旧共享部署说明：未修复175/181采用本地持久热状态并保留fsync，通过受控归档同步Ceph；禁止Ceph热写和目标文件/目录fsync。旧模板未完成适配前不能启动。见[存储规约](Hot-State-Storage-Policy)。
+
 当前工程修复已提交公共仓 `886bcf16c`。业务继续复用 FlightRuntime、TaskAdapter、原生 generation lease、ContactJournal 和官方评分器；新入口仅负责执行编排。
 
 - [统一运行约定与非功能约束](https://github.com/chaosxingxc-orion/omni/blob/main/docs/engineering/Experiment-Base.md)
