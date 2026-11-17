@@ -6,3 +6,5 @@
 - [研究现状、实验结果与 NPU 调度](https://github.com/chaosxingxc-orion/omni/wiki/Research-Status)
 
 记录完整实验结果、阶段进度、失败原因和工程验证，明确区分它们；不发布原始语音、逐样本推理文本、内部路径和凭据。所有时间默认 UTC。
+
+- [System RL 基线与验收状态](https://github.com/chaosxingxc-orion/omni/wiki/System-RL-Baseline)
