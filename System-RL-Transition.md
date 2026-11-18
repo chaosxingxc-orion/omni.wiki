@@ -1,3 +1,5 @@
+> 当前状态见 [System-RL-Baseline-Status](System-RL-Baseline-Status)：服务调用验收完成，真实音频轨迹采集进行中；有效RL更新0、DEV收益未知。连续采样恢复修复已通过CPU验证，尚未部署。以下按日期保留的记录为历史证据。
+
 # System RL：从TFRL封版到轨迹与LoRA训练
 
 ## 当前工程验收状态
