@@ -1,4 +1,4 @@
-现行拓扑为独立 8 卡训练主机与两组 TP4 推理。两组已完成真实语音服务验证；固定原始动作的单 token / 序列概率差仍超过 0.01，正式 RL overlay 与更新态验收待完成。P 有效 optimizer 更新为 0。当前方案见 [训练拓扑与精度门槛](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。以下旧运行仅供追溯。
+现行验收是同一组四卡上顺序执行 HF/FSDP4 与 vLLM TP4；旧双实例已排空释放。两端使用相同 BF16 gate/up 时，受控音频的固定动作 prefill 10/10、观测边界 98/98 精确一致，缓存解码最大单 token 差 0.10342、整段差 0.08436，均未达到 0.01 门槛；两路径 raw top-1 均 0/10 变化。实测首差已从原始提示移至生成历史，正在定位。P 有效 optimizer 更新仍为 0。见[同机四卡训推对照](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
 
 P 验收的采样范围已随训练目标缩减，新配置已由固定控制器启动。成功 optimizer 更新仍为 0，前三次 loss 尚未产生；正式镜像未发布，S1 训练未启动。
 
