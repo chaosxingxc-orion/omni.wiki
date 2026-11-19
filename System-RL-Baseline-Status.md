@@ -1,4 +1,4 @@
-现行验收是同一组四卡上顺序执行 HF/FSDP4 与 vLLM TP4；旧双实例已排空释放。两端使用相同 BF16 gate/up 时，受控音频的固定动作 prefill 10/10、观测边界 98/98 精确一致，缓存解码最大单 token 差 0.10342、整段差 0.08436，均未达到 0.01 门槛；两路径 raw top-1 均 0/10 变化。实测首差已从原始提示移至生成历史，正在定位。P 有效 optimizer 更新仍为 0。见[同机四卡训推对照](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
+同组四卡的同操作数对照已将首差定位到第 2 层 SDPA 的执行形状：4/4 rank 的 Q 和全部 4658 行 K/V 完全一致，完整显式因果 mask 仍复现差异。两端第 2 层接入同一 BF16 FIA 候选后，原位置的 Attention 和输出投影逐值一致，固定动作 prefill 仍 10/10 分数、98/98 边界精确一致。缓存 decode 最大单 token 差 0.07351、整段差 0.11362、raw top-1 0/10 变化，未通过 0.01 门槛。全 48 层同算术对照进行中；P 有效更新仍为 0。见[同机四卡训推对照](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
 
 P 验收的采样范围已随训练目标缩减，新配置已由固定控制器启动。成功 optimizer 更新仍为 0，前三次 loss 尚未产生；正式镜像未发布，S1 训练未启动。
 
