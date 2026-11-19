@@ -1,4 +1,4 @@
-同机同组四卡的 HF/FSDP4 与 vLLM TP4 在受控音频下通过语言链路复验：两端 48 层使用相同 BF16 grouped gate/up、TND FIA 和 grouped down，固定 prefill 与实际缓存 decode 的 10 个原动作分数均逐值一致，0/10 raw top-1 翻转。原始录音尚未过线：最大单 token 差 0.04818、整段差 0.01672；音频第 2 层的非因果注意力定点复验已归零，32 层候选正在复验。P 有效更新仍为 0。见[同机四卡训推对照](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
+同机同组四卡的 HF/FSDP4 与 vLLM TP4 已通过原始录音的整模前向对照：32 个音频层和拼接向量逐值一致，固定 prefill 与实际缓存 decode 的 10 个原动作分数均逐值相等，0/10 raw top-1 翻转。同机 HF FSDP8 的 8/8 rank 对照也通过，10 个动作与 98 个边界完全相同。冷暖缓存、训练反向与适配器更新重载仍待验收，P 有效更新为 0。见[同机四卡训推对照](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
 
 P 验收的采样范围已随训练目标缩减，新配置已由固定控制器启动。成功 optimizer 更新仍为 0，前三次 loss 尚未产生；正式镜像未发布，S1 训练未启动。
 
