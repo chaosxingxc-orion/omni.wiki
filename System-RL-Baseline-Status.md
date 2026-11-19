@@ -1,4 +1,4 @@
-同机同组四卡的 HF/FSDP4 与 vLLM TP4 已通过原始录音的整模前向对照：32 个音频层和拼接向量逐值一致，固定 prefill 与实际缓存 decode 的 10 个原动作分数均逐值相等，0/10 raw top-1 翻转。同机 HF FSDP8 的 8/8 rank 对照也通过，10 个动作与 98 个边界完全相同。冷暖缓存、训练反向与适配器更新重载仍待验收，P 有效更新为 0。见[同机四卡训推对照](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
+同机同四卡已验证原始录音的冷暖缓存（暖命中 4608/4656），并完成整模训练模式反向。10/10 个固定动作分数与冻结参考相等，6,684,672 个 LoRA 参数梯度覆盖完整；P optimizer 更新 0，更新态与多样本未验收。 [同机验收报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
 
 P 验收的采样范围已随训练目标缩减，新配置已由固定控制器启动。成功 optimizer 更新仍为 0，前三次 loss 尚未产生；正式镜像未发布，S1 训练未启动。
 
