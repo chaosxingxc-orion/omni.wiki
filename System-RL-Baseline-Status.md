@@ -106,3 +106,5 @@ The first complete P optimizer step used 8 TP4 trajectories and 86 actions. Four
 合作团队从 Omni 仓库的 [Omni System RL 首步交接说明与 CPU 复核脚本](https://github.com/chaosxingxc-orion/omni/tree/main/docs/operations/partner-handoff)开始。更新态重载与可恢复 checkpoint 可并行开发。
 
 跨录音部分前缀命中已有双 TP4 实际算子证据：四个 rank 上，第 30 层 O 投影输入相同而输出不同。归因仍需分离基座和 LoRA 增量。正式准备增加两端实装源码比对；8 项源码中 3 项现场差异可精确重建，并不表示新路径已通过训练验收。见[失败报告、回执及封存规则](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
+
+后续实测：同一第 30 层 O 的完整输入、基座输出与 adapter 索引四个 rank 全相等；LoRA A 输出有差异，继续传播到 B 和 O。底层原因及修复后数值验收仍待定点复验。
