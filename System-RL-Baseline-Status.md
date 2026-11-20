@@ -1,5 +1,9 @@
 八卡 FSDP 完成并恢复 P 节点第 1 步：loss 0.68749869，2 组、8 条真实轨迹、86 个动作 token。两套 TP4 均已装入第 1 步 LoRA 并失效旧缓存。用相同操作数重放证实第 0 层 Q/O 基础投影受实际 560 行分块影响。改成分组 GEMM 后，第 0 层已观测边界逐值相同，提示首差移到第 1 层。同动作最大 token / 整段 logprob 差为 0.108583 / 0.079442，零 top-1 翻转；仍未过 0.01 门槛，第 2、3 步尚未执行。[拓扑、对照与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
 
+**当前接手点：** 原八卡首步更新后的权重在一条真实语音、两次 TP4 自然解码上，与恢复后的 FSDP8 训练及评估前向逐值一致。独立的严格确定性首步中，四卡与八卡的全部 LoRA 梯度、Adam 状态和更新量也逐值一致。原双机服务已经释放。尚无连续训练及 DEV 收益。 [合作交接](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/README.md)。
+
+以下为此前的实验记录。
+
 以下为历史记录。
 
 最新两条录音批量对照 4/8 个请求通过；第二条未对齐，P optimizer 更新 0。此前同机同四卡已验证单条原始录音的冷暖缓存（暖命中 4608/4656），并完成整模训练模式反向。10/10 个固定动作分数与冻结参考相等，6,684,672 个 LoRA 参数梯度覆盖完整；P optimizer 更新 0，更新态与多样本未验收。 [同机验收报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
