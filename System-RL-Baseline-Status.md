@@ -114,3 +114,5 @@ The first complete P optimizer step used 8 TP4 trajectories and 86 actions. Four
 两套实例的 3072 个 LoRA 分片与 checkpoint 相符。第 30 层 O LoRA A 在冷、热公共后缀有 9 个 BF16 元素不同，同卡重放可完全复现。单独改变 token 的批内位置即可产生舍入差异。分组矩阵乘消除了本窗口的冷、热差异，整模验收仍需双端实测。[算子回执](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-rollout-o-row-replay.json)
 
 48 层 O LoRA A 的双端 grouped BF16 对照已完成。第 30 层冷、热公共后缀在 O 的已测边界一致，第 31 层 post 仍有差异。冷请求训推评分逐值相同，部分前缀命中请求的最大单 token / 整段差为 0.042679 / 0.041136。两者门槛均为 0.01。此次对照没有优化器更新。详见[整模对照回执](https://github.com/chaosxingxc-orion/omni/blob/b03930919/docs/operations/partner-handoff/p-rollout-o-grouped-control.json)。
+
+P 节点更新态校准：保留 QKV 和 O 各自的分片，48 层的四支 LoRA A 在服务和 actor 均采用 grouped BF16。原失败热请求 11 个动作保持不变，单 token/整段误差从 0.042679/0.041136 降为 0。定点复验、原失败批次及历史回归共 16 次请求、191 个动作，HF train/eval 的两项概率差和全词表翻转全为 0。正式 Clock 仍为 1。见[源码与逐请求回执](https://github.com/chaosxingxc-orion/omni/blob/142943af9/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
