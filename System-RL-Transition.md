@@ -1,4 +1,4 @@
-> 当前状态见 [System-RL-Baseline-Status](System-RL-Baseline-Status)：真实采集因跨机索引身份误判终止，原服务已恢复并完成对账；修复及真实/合成输入验证通过，固定执行客户端已重新启动。有效RL更新0、DEV收益未知。以下按日期保留的记录为历史证据。
+> 当前进展见 [System-RL-Baseline-Status](System-RL-Baseline-Status)：P 八卡首步和 checkpoint 恢复已完成，双 TP4 基础服务可用，跨机更新态待验。以下按时间保留历史证据。
 
 # System RL：从TFRL封版到轨迹与LoRA训练
 

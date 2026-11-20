@@ -1,3 +1,7 @@
+当前八卡 FSDP 已完成 P 节点第 1 步，并在独立进程用 8/8 rank 恢复同一 checkpoint。全局 loss 0.68749869，分母 8 条轨迹、86 个动作 token；两套 TP4 基础服务均已通过实际 P 音频请求。下一步是两实例装载新 LoRA 并通过更新后的跨机概率验收。第 2 步与 DEV 收益尚未取得。[拓扑、实测与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
+
+以下为历史记录。
+
 最新两条录音批量对照 4/8 个请求通过；第二条未对齐，P optimizer 更新 0。此前同机同四卡已验证单条原始录音的冷暖缓存（暖命中 4608/4656），并完成整模训练模式反向。10/10 个固定动作分数与冻结参考相等，6,684,672 个 LoRA 参数梯度覆盖完整；P optimizer 更新 0，更新态与多样本未验收。 [同机验收报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/same-host-training-parity.md)。以下为历史记录。
 
 P 验收的采样范围已随训练目标缩减，新配置已由固定控制器启动。成功 optimizer 更新仍为 0，前三次 loss 尚未产生；正式镜像未发布，S1 训练未启动。
