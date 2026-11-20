@@ -110,3 +110,5 @@ The first complete P optimizer step used 8 TP4 trajectories and 86 actions. Four
 跨录音部分前缀命中已有双 TP4 实际算子证据：四个 rank 上，第 30 层 O 投影输入相同而输出不同。归因仍需分离基座和 LoRA 增量。正式准备增加两端实装源码比对；8 项源码中 3 项现场差异可精确重建，并不表示新路径已通过训练验收。见[失败报告、回执及封存规则](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
 
 后续实测：同一第 30 层 O 的完整输入、基座输出与 adapter 索引四个 rank 全相等；LoRA A 输出有差异，继续传播到 B 和 O。底层原因及修复后数值验收仍待定点复验。
+
+两套实例的 3072 个 LoRA 分片与 checkpoint 相符。第 30 层 O LoRA A 在冷、热公共后缀有 9 个 BF16 元素不同，同卡重放可完全复现。单独改变 token 的批内位置即可产生舍入差异。分组矩阵乘消除了本窗口的冷、热差异，整模验收仍需双端实测。[算子回执](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-rollout-o-row-replay.json)
