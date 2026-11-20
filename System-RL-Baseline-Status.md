@@ -1,4 +1,4 @@
-当前八卡 FSDP 已完成 P 节点第 1 步，并在独立进程用 8/8 rank 恢复同一 checkpoint。全局 loss 0.68749869，分母 8 条轨迹、86 个动作 token；两套 TP4 基础服务均已通过实际 P 音频请求。下一步是两实例装载新 LoRA 并通过更新后的跨机概率验收。第 2 步与 DEV 收益尚未取得。[拓扑、实测与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
+八卡 FSDP 完成并恢复 P 节点第 1 步：loss 0.68749869，2 组、8 条真实轨迹、86 个动作 token。两套 TP4 均已实际装入第 1 步 LoRA 并失效旧缓存。跨机同动作最大 token / 整段 logprob 差为 0.102120 / 0.156538，零 top-1 翻转，未过 0.01 门槛。已排除导出舍入，首个可见差异在第 0 层 Q 投影；第 2、3 步尚未执行。[拓扑、对照与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
 
 以下为历史记录。
 
