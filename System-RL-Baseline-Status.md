@@ -85,4 +85,4 @@ The first bounded TRAIN cohort now passes the original consumer: two recordings,
 
 The first complete P optimizer step used 8 TP4 trajectories and 86 actions. Four FSDP ranks report global loss 0.68749869, gradient norm 8.51780, and the same updated BF16 adapter identity (384 tensors). This bounded step does not measure DEV improvement or verify inference reload.
 
-合作团队从[首步交接说明与 CPU 复核脚本](https://github.com/chaosxingxc-orion/omni/tree/main/docs/operations/partner-handoff)开始。更新态重载与可恢复 checkpoint 可并行开发。
+合作团队从 Omni 仓库的 [Omni System RL 首步交接说明与 CPU 复核脚本](https://github.com/chaosxingxc-orion/omni/tree/main/docs/operations/partner-handoff)开始。更新态重载与可恢复 checkpoint 可并行开发。
