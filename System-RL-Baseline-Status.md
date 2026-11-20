@@ -1,3 +1,5 @@
+真实 P rollout 更新态复验：在同机，冷请求 12 动作与 HF 逐值一致；跨录音部分命中时热请求 11 动作的最大单 token 差 0.042679，整段差 0.041136，固定 4096 行没有修复。正式训练仍为 step 1。本次将实际 LoRA 投影实现补入统一源码锁；发布副本 9/9 匹配，历史现场仍有 3 项不同。[发布和复验](https://github.com/chaosxingxc-orion/omni/blob/a67a28bab/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
+
 实际 P rollout：同机更换请求历史后，跨录音共享 2,176 个文本前缀 token 可逐值复现原来的 11 个动作及行为概率。正式训练仍为 step 1。对照原发布与现场的 8 项关键源码，5 项一致，3 项不同。已发布[复现结论、源码审计和验收口径](https://github.com/chaosxingxc-orion/omni/blob/17c1071cb/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
 
 2026-11-20：独立推理主机上的两套 TP4 已排空并正常退出。当前批次的 8 个请求均已对账，推理租约已释放，8 张 NPU 卡均无运行进程。该主机暂停派发和自动恢复。
