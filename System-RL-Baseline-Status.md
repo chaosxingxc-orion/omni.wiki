@@ -1,3 +1,5 @@
+实际 P rollout：同机更换请求历史后，跨录音共享 2,176 个文本前缀 token 可逐值复现原来的 11 个动作及行为概率。正式训练仍为 step 1。对照原发布与现场的 8 项关键源码，5 项一致，3 项不同。已发布[复现结论、源码审计和验收口径](https://github.com/chaosxingxc-orion/omni/blob/17c1071cb/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
+
 2026-11-20：独立推理主机上的两套 TP4 已排空并正常退出。当前批次的 8 个请求均已对账，推理租约已释放，8 张 NPU 卡均无运行进程。该主机暂停派发和自动恢复。
 
 此前验收中，两套 TP4 在独立推理主机部署并启用 KV 和 prefix cache，每个 rank 读回 384 个严格首步 LoRA 张量。两实例对同一条真实录音各完成一次请求，共 20 个实际动作。训练主机从同一 checkpoint 恢复，8/8 rank 正常结束；训练和评估前向的最大单 token 和整段 logprob 差均为 0，top-1 无翻转。两条诊断耗时 105.58 / 107.66 秒，含适配器装载和全词表观测。训练仍为 1/3，尚未测量常规 rollout 吞吐。 [跨机复核回执](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/cross-host-active-parity.json)。
