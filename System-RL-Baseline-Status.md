@@ -1,4 +1,4 @@
-八卡 FSDP 完成并恢复 P 节点第 1 步：loss 0.68749869，2 组、8 条真实轨迹、86 个动作 token。两套 TP4 均已实际装入第 1 步 LoRA 并失效旧缓存。跨机同动作最大 token / 整段 logprob 差为 0.102120 / 0.156538，零 top-1 翻转，未过 0.01 门槛。已排除导出舍入，首个可见差异在第 0 层 Q 投影；第 2、3 步尚未执行。[拓扑、对照与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
+八卡 FSDP 完成并恢复 P 节点第 1 步：loss 0.68749869，2 组、8 条真实轨迹、86 个动作 token。两套 TP4 均已实际装入第 1 步 LoRA 并失效旧缓存。跨机同动作最大 token / 整段 logprob 差为 0.102120 / 0.156538，零 top-1 翻转，未过 0.01 门槛。第 0 层 Q 的 BF16 base GEMM 在实际 560 行 prefill 块出现 131 处差异，同机复算确认了行数的影响。复用分组 GEMM 后 Q 与注意力输出逐值对齐，误差降到 0.025441 / 0.022942，首差移到第 0 层 O 投影；第 2、3 步尚未执行。[拓扑、对照与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
 
 以下为历史记录。
 
