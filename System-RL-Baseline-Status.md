@@ -82,3 +82,5 @@ P 验收的采样范围已随训练目标缩减，新配置已由固定控制器
 配置化 FSDP4 actor 已实测：两条 TRAIN 录音，每条四个 seed，启用梯度的训练前向和 eval 都与自然 TP4 解码精确一致（冷 87/87、共享前缀 86/86 动作；无 argmax 翻转）。权重冻结，optimizer 更新 0。[对应回执](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/configured-actor-parity.json)。
 
 The first bounded TRAIN cohort now passes the original consumer: two recordings, four new samples each, 86 action tokens. Both actor modes and an independently evaluated frozen base reference exactly match TP4. Pre-update reward was 0.875; one protocol failure and one constant-reward group remain in the denominator. The data release is ready; optimizer updates remain zero. The scope excludes updated weights, DEV gains, and throughput.
+
+The first complete P optimizer step used 8 TP4 trajectories and 86 actions. Four FSDP ranks report global loss 0.68749869, gradient norm 8.51158, and the same updated BF16 adapter identity (384 tensors). This bounded step does not measure DEV improvement or verify inference reload.
