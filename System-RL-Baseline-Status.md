@@ -1,3 +1,11 @@
+P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每步使用两组 TRAIN 录音和 8 条轨迹，三步分别有 86、98、91 个动作，全局 loss 分别为 0.6874986886978149、0.8127936070072792、0.8128709792945301。每步 8 个 rank 正常退出。第 3 步 checkpoint 保留原 Adam、scheduler、RNG 状态，Clock 为 3，累计消费 6 组。
+
+两套 TP4 均已在线，依次在常驻基础模型中热切到第 2、3 步 LoRA。第 3 步切换确认卸载旧 adapter、重置缓存，每实例四个 rank 各读回 384 个张量。两条新权重语音请求共 20 个动作。从第 3 步恢复的 FSDP8 在训练与评估模式下，最大单 token 差、整段 logprob 差及全词表 top-1 翻转均为 0。正式 TRAIN 和 DEV 评测仍待完成。 [三步与部署验收](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
+
+第 3 步采样均值 75.68 秒／请求，包含全词表取证和实例内串行。FSDP8 容器耗时 400.21 秒，从模型就绪到更新意图约 191 秒，从更新意图到 loss 约 43 秒。两条热切后的诊断请求首 token 为 54.18／52.95 秒，预处理缓存各命中一次。常规吞吐仍待独立测量。
+
+以下为历史记录。
+
 真实 P rollout 更新态复验：在同机，冷请求 12 动作与 HF 逐值一致；跨录音部分命中时热请求 11 动作的最大单 token 差 0.042679，整段差 0.041136，固定 4096 行没有修复。正式训练仍为 step 1。本次将实际 LoRA 投影实现补入统一源码锁；发布副本 9/9 匹配，历史现场仍有 3 项不同。[发布和复验](https://github.com/chaosxingxc-orion/omni/blob/a67a28bab/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
 
 实际 P rollout：同机更换请求历史后，跨录音共享 2,176 个文本前缀 token 可逐值复现原来的 11 个动作及行为概率。正式训练仍为 step 1。对照原发布与现场的 8 项关键源码，5 项一致，3 项不同。已发布[复现结论、源码审计和验收口径](https://github.com/chaosxingxc-orion/omni/blob/17c1071cb/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
