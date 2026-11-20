@@ -1,6 +1,10 @@
+严格确定性 P 首步的同一份八卡 checkpoint 已完成同机更新态校准。四卡/八卡的 384 个 LoRA 张量、梯度及 Adam 更新逐值一致。两套 TP4 在旧版请求排空后切到新权重，清除旧缓存；两条录音共 6 个新权重请求、70 个动作，HF train/eval 与 vLLM 的单 token 差、整段差和 argmax 翻转均为 0。本次未执行连续训练或 DEV 评测。 [配置与回执](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/README.md)。
+
+历史记录：
+
 八卡 FSDP 完成并恢复 P 节点第 1 步：loss 0.68749869，2 组、8 条真实轨迹、86 个动作 token。两套 TP4 均已装入第 1 步 LoRA 并失效旧缓存。用相同操作数重放证实第 0 层 Q/O 基础投影受实际 560 行分块影响。改成分组 GEMM 后，第 0 层已观测边界逐值相同，提示首差移到第 1 层。同动作最大 token / 整段 logprob 差为 0.108583 / 0.079442，零 top-1 翻转；仍未过 0.01 门槛，第 2、3 步尚未执行。[拓扑、对照与恢复入口](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
 
-**当前接手点：** 原八卡首步更新后的权重在一条真实语音、两次 TP4 自然解码上，与恢复后的 FSDP8 训练及评估前向逐值一致。独立的严格确定性首步中，四卡与八卡的全部 LoRA 梯度、Adam 状态和更新量也逐值一致。原双机服务已经释放。尚无连续训练及 DEV 收益。 [合作交接](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/README.md)。
+**当时的接手点：** 原八卡首步更新后的权重在一条真实语音、两次 TP4 自然解码上，与恢复后的 FSDP8 训练及评估前向逐值一致。独立的严格确定性首步中，四卡与八卡的全部 LoRA 梯度、Adam 状态和更新量也逐值一致。原双机服务已经释放。尚无连续训练及 DEV 收益。 [合作交接](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/README.md)。
 
 以下为此前的实验记录。
 
