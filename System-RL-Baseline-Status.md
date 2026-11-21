@@ -1,5 +1,7 @@
 正式 P 训练当前为 0/5,000，正式 loss 为 0/3。同一控制器在 Clock 4、5、6 分别完成参数更新、记录全局 loss、提交可恢复 checkpoint 后，还须确认它已封闭或消费下一批正式 rollout。届时只结束独立观察器，控制器继续处理冻结的 5,000 条。Clock 1–3 是工程验收，不计入。
 
+P 节点正式训练接续：固定镜像已用原八卡 checkpoint 验证 Clock 3 的续训启动契约，尚无本轮正式 loss。启动器按发布清单读取回执模块，Git 对象库只读挂载。[复现条件与修复补丁](https://github.com/chaosxingxc-orion/omni/blob/230e7847c50ad5bcf2e2916f79bb7e09947a8262/docs/operations/partner-handoff/README.md)。
+
 锁定的 TP4 基线与 FSDP8 已用 Clock 3 复验：两条真实录音，5 条自然响应、54 个动作；训练和评估的单 token 及整段 logprob 最大差均为 0，top‑1 零翻转。独立诊断回放取 top‑1，正式服务保持原协议。此证据仅适用于该 checkpoint 和已覆盖的输入。
 
 P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每步使用两组 TRAIN 录音和 8 条轨迹，三步分别有 86、98、91 个动作，全局 loss 分别为 0.6874986886978149、0.8127936070072792、0.8128709792945301。每步 8 个 rank 正常退出。第 3 步 checkpoint 保留原 Adam、scheduler、RNG 状态，Clock 为 3，累计消费 6 组。
