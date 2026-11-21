@@ -2,6 +2,8 @@ P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每
 
 P decode 同机对照：跳过 MoE 空专家权重块后，真实语音串行 ITL 5.427 → 3.797 秒，22 个动作及概率逐值一致；并发 4 为 5.989 → 5.685 秒，有 3/8 对采样序列分叉，候选待完整验收。上游 [#10631](https://github.com/vllm-project/vllm-omni/pull/10631) 的 55.84 ms 实测使用 vLLM 0.33.0、Ascend commit 221fb096c、CANN 9.2.1、Runner V2。[版本与实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
 
+本次补测并发 2／8 的 ITL 为 6.087 → 5.566／8.617 → 7.301 秒，32 个真实请求已排空。三个独立采样的纯 decode 步在 rank 0 每步均有 5,040 次 all-gather 和 1,488 次 grouped matmul。Qwen 首发公开安装分支配 vLLM 0.9.2 CUDA wheel，技术报告 Thinker 单并发 75 tokens/s 未披露实测版本。
+
 两套 TP4 均已在线，依次在常驻基础模型中热切到第 2、3 步 LoRA。第 3 步切换确认卸载旧 adapter、重置缓存，每实例四个 rank 各读回 384 个张量。两条新权重语音请求共 20 个动作。从第 3 步恢复的 FSDP8 在训练与评估模式下，最大单 token 差、整段 logprob 差及全词表 top-1 翻转均为 0。正式 TRAIN 和 DEV 评测仍待完成。 [三步与部署验收](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/system-rl-training-topology.md)。
 
 第 3 步采样均值 75.68 秒／请求，包含全词表取证和实例内串行。FSDP8 容器耗时 400.21 秒，从模型就绪到更新意图约 191 秒，从更新意图到 loss 约 43 秒。两条热切后的诊断请求首 token 为 54.18／52.95 秒，预处理缓存各命中一次。常规吞吐仍待独立测量。
