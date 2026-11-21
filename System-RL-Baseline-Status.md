@@ -4,6 +4,8 @@ P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每
 
 第 3 步采样均值 75.68 秒／请求，包含全词表取证和实例内串行。FSDP8 容器耗时 400.21 秒，从模型就绪到更新意图约 191 秒，从更新意图到 loss 约 43 秒。两条热切后的诊断请求首 token 为 54.18／52.95 秒，预处理缓存各命中一次。常规吞吐仍待独立测量。
 
+前置审查实测：两批从训练配置落盘到容器启动约 10 秒；合并远程读写后，控制端提交到无卡预检通过中位数由 7.02 秒降为 6.68 秒。约 5.5 分钟的更新前等待，主要发生在容器启动后的模型加载、恢复和同动作评分。[阶段分解及后续方案](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-training-preflight-latency.md)。
+
 以下为历史记录。
 
 真实 P rollout 更新态复验：在同机，冷请求 12 动作与 HF 逐值一致；跨录音部分命中时热请求 11 动作的最大单 token 差 0.042679，整段差 0.041136，固定 4096 行没有修复。正式训练仍为 step 1。本次将实际 LoRA 投影实现补入统一源码锁；发布副本 9/9 匹配，历史现场仍有 3 项不同。[发布和复验](https://github.com/chaosxingxc-orion/omni/blob/a67a28bab/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
