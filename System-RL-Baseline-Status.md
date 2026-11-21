@@ -1,5 +1,7 @@
 正式 P 训练当前为 0/5,000，正式 loss 为 0/3。同一控制器在 Clock 4、5、6 分别完成参数更新、记录全局 loss、提交可恢复 checkpoint 后，还须确认它已封闭或消费下一批正式 rollout。届时只结束独立观察器，控制器继续处理冻结的 5,000 条。Clock 1–3 是工程验收，不计入。
 
+P 筛样按域和召回排名估算全池错例，优先派发的历史难例单列。见[报告方法](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/screen-population-yield.patch)，完成时间以实际封存为准。
+
 正式 P 窗口现用同一逻辑源码路径跨机传递消费者引用，恢复接口复用已验收 Clock 3 实现；[CPU 复验及范围](https://github.com/chaosxingxc-orion/omni/blob/3eae8731bf7f33d642faf7c722ce1bc7bbbadd6a/docs/operations/partner-handoff/README.md)。正式更新仍以训练回执计。
 
 P rollout 的官方 TRAIN 标注索引已按数据源复用。在两域四条标注上，预热后绑定耗时 0.16 秒；独立窗口重建时 4.45 秒。详见[配置及测量范围](https://github.com/chaosxingxc-orion/omni/blob/c1ff5ec763c76051962f36f476f3231d2698edfa/docs/operations/partner-handoff/README.md)。
