@@ -1,5 +1,7 @@
 P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每步使用两组 TRAIN 录音和 8 条轨迹，三步分别有 86、98、91 个动作，全局 loss 分别为 0.6874986886978149、0.8127936070072792、0.8128709792945301。每步 8 个 rank 正常退出。第 3 步 checkpoint 保留原 Adam、scheduler、RNG 状态，Clock 为 3，累计消费 6 组。
 
+昇腾上游 55.84 ms/token 使用 vLLM 0.33.0；当前本机无探针串行最好 1.242 秒/token。组合路径三次 decode 的 all-gather 每步 48 次，原路径 5,040 次。首次分层图候选地址空间分配失败，不能计入性能；已启动同批大小共用图内存池的复验。
+
 P decode 同机对照：跳过 MoE 空专家权重块后，真实语音串行 ITL 5.427 → 3.797 秒，22 个动作及概率逐值一致；并发 4 为 5.989 → 5.685 秒，有 3/8 对采样序列分叉，候选待完整验收。上游 [#10631](https://github.com/vllm-project/vllm-omni/pull/10631) 的 55.84 ms 实测使用 vLLM 0.33.0、Ascend commit 221fb096c、CANN 9.2.1、Runner V2。[版本与实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
 
 本次补测并发 2／8 的 ITL 为 6.087 → 5.566／8.617 → 7.301 秒，32 个真实请求已排空。三个独立采样的纯 decode 步在 rank 0 每步均有 5,040 次 all-gather 和 1,488 次 grouped matmul。Qwen 首发公开安装分支配 vLLM 0.9.2 CUDA wheel，技术报告 Thinker 单并发 75 tokens/s 未披露实测版本。
