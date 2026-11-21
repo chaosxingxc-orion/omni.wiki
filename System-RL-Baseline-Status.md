@@ -2,6 +2,8 @@ P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每
 
 同机 TP4、step 3 LoRA 的真实语音 decode，单并发 5,422 → 322 ms/token，22 个输出 token 和概率逐值一致。图与输入都预热后，5,526 → 190 ms/token（29.1 倍），26 个 token 与概率一致。并发 4 为 6,965 → 1,638 ms/token，8 请求用时 241.79 → 117.24 秒，其中 2 对采样序列出现分叉。上游昇腾 55.84 ms/token 实测用 vLLM 0.33.0，硬件与请求长度不同。正式训练仍为 0/5,000。[实测版本、分母和原始回执摘要](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
 
+第二台同机复验：串行热缓存 5,395 → 197 ms/token，26 个动作与概率相同；热并发 4 为 7,448 → 1,448 ms/token，8 对共 90 个动作与概率相同，墙钟 215.55 → 67.36 秒。两台均达到串行目标，并发仍需优化。
+
 P decode 同机对照：跳过 MoE 空专家权重块后，真实语音串行 ITL 5.427 → 3.797 秒，22 个动作及概率逐值一致；并发 4 为 5.989 → 5.685 秒，有 3/8 对采样序列分叉，候选待完整验收。上游 [#10631](https://github.com/vllm-project/vllm-omni/pull/10631) 的 55.84 ms 实测使用 vLLM 0.33.0、Ascend commit 221fb096c、CANN 9.2.1、Runner V2。[版本与实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
 
 本次补测并发 2／8 的 ITL 为 6.087 → 5.566／8.617 → 7.301 秒，32 个真实请求已排空。三个独立采样的纯 decode 步在 rank 0 每步均有 5,040 次 all-gather 和 1,488 次 grouped matmul。Qwen 首发公开安装分支配 vLLM 0.9.2 CUDA wheel，技术报告 Thinker 单并发 75 tokens/s 未披露实测版本。
