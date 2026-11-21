@@ -1,4 +1,4 @@
-正式 P 训练当前为 0/5,000，正式 loss 为 0/3。同一控制器在 Clock 4、5、6 分别完成参数更新、记录全局 loss、提交可恢复 checkpoint 后，还须确认它已封闭或消费下一批正式 rollout。届时只结束独立观察器，控制器继续处理冻结的 5,000 条。Clock 1–3 是工程验收，不计入。
+正式 P 训练当前为 0/5,000，正式 loss 为 0/3。同一控制器在 Clock 4、5、6 分别完成参数更新、记录全局 loss、提交可恢复 checkpoint 后，观察器核对同一正式配置的 iteration 进程仍持有运行锁并处于后续训练阶段，即可退出。控制器继续处理冻结的 5,000 条。固定镜像已复验此交接逻辑。Clock 1–3 是工程验收，不计入。
 
 P 筛样按域和召回排名估算全池错例，优先派发的历史难例单列。见[报告方法](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/screen-population-yield.patch)，完成时间以实际封存为准。
 
