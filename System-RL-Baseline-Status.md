@@ -140,3 +140,5 @@ The first complete P optimizer step used 8 TP4 trajectories and 86 actions. Four
 P 节点更新态校准：保留 QKV 和 O 各自的分片，48 层的四支 LoRA A 在服务和 actor 均采用 grouped BF16。原失败热请求 11 个动作保持不变，单 token/整段误差从 0.042679/0.041136 降为 0。定点复验、原失败批次及历史回归共 16 次请求、191 个动作，HF train/eval 的两项概率差和全词表翻转全为 0。正式 Clock 仍为 1。见[源码与逐请求回执](https://github.com/chaosxingxc-orion/omni/blob/142943af9/docs/operations/partner-handoff/p-rollout-cache-parity.md)。
 
 合作团队接入时请从[LoRA 更新态训推偏差排查与复用指南](https://github.com/chaosxingxc-orion/omni/blob/c5c913159/docs/operations/partner-handoff/lora-parity-playbook.md)开始。指南列出逐项排除分片错误、定位 BF16 行位置效应的证据，并提供两端共用的配置和 CPU 复核命令。
+
+四卡推理工程基线锁定为 tp4-fullgraph-v1，锁清单摘要 d7d638c141a3。正式构建从已测包继承运行源码和配置并校验声明的改动。该包热串行 197 ms/token。分块候选的连续并发四首轮和热轮分别为 599 和 369 ms/token，固定动作回放及重复测量完成后决定是否晋级。
