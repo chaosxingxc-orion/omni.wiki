@@ -1,5 +1,7 @@
 正式 P 训练当前为 0/5,000，正式 loss 为 0/3。同一控制器在 Clock 4、5、6 分别完成参数更新、记录全局 loss、提交可恢复 checkpoint 后，观察器核对同一正式配置的 iteration 进程仍持有运行锁并处于后续训练阶段，即可退出。控制器继续处理冻结的 5,000 条。固定镜像已复验此交接逻辑。Clock 1–3 是工程验收，不计入。
 
+四实例真实 TRAIN 筛样累计 5,861 个引擎请求，平均 queue/prefill/decode 分别为 2.05/8.55/32.58 秒，请求计权 TPOT 3.306 秒/token。该流量与两条录音反复使用的并发 8 基准不同。[指标、分母及适用范围](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
+
 P 筛样按域和召回排名估算全池错例，优先派发的历史难例单列。见[报告方法](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/screen-population-yield.patch)，完成时间以实际封存为准。
 
 正式 P 窗口现用同一逻辑源码路径跨机传递消费者引用，恢复接口复用已验收 Clock 3 实现；[CPU 复验及范围](https://github.com/chaosxingxc-orion/omni/blob/3eae8731bf7f33d642faf7c722ce1bc7bbbadd6a/docs/operations/partner-handoff/README.md)。正式更新仍以训练回执计。
