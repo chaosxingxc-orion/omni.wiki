@@ -1,6 +1,6 @@
 P 节点在同一严格确定性 FSDP8 谱系完成三次 optimizer 更新。每步使用两组 TRAIN 录音和 8 条轨迹，三步分别有 86、98、91 个动作，全局 loss 分别为 0.6874986886978149、0.8127936070072792、0.8128709792945301。每步 8 个 rank 正常退出。第 3 步 checkpoint 保留原 Adam、scheduler、RNG 状态，Clock 为 3，累计消费 6 组。
 
-昇腾上游 55.84 ms/token 使用 vLLM 0.33.0；当前本机无探针串行最好 1.242 秒/token。组合路径三次 decode 的 all-gather 每步 48 次，原路径 5,040 次。首次分层图候选地址空间分配失败，不能计入性能；已启动同批大小共用图内存池的复验。
+同机 TP4、step 3 LoRA 的真实语音 decode，单并发 5,422 → 322 ms/token，22 个输出 token 和概率逐值一致。并发 4 为 6,965 → 1,638 ms/token，8 请求用时 241.79 → 117.24 秒，其中 2 对采样序列出现分叉。上游昇腾 55.84 ms/token 实测用 vLLM 0.33.0，硬件与请求长度不同。正式训练仍为 0/5,000。[实测版本、分母和原始回执摘要](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
 
 P decode 同机对照：跳过 MoE 空专家权重块后，真实语音串行 ITL 5.427 → 3.797 秒，22 个动作及概率逐值一致；并发 4 为 5.989 → 5.685 秒，有 3/8 对采样序列分叉，候选待完整验收。上游 [#10631](https://github.com/vllm-project/vllm-omni/pull/10631) 的 55.84 ms 实测使用 vLLM 0.33.0、Ascend commit 221fb096c、CANN 9.2.1、Runner V2。[版本与实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-rollout-inference-performance.md)。
 
