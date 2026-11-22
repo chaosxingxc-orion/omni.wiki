@@ -29,3 +29,5 @@ A0已经13,078/13,078完成且正式评分封存，不再安排重跑。Reflexio
 同一 BF16 adapter 在 32 条新录音、并发 8 下，原生与对齐引擎单条平均 decode 为 3.15 与 29.07 秒。单请求首 token 后的独立采集见[时延与逐层算子数据](https://github.com/chaosxingxc-orion/omni/blob/da201e415c2d5e23bab11fc80c704610929b1fe5/docs/operations/p-node-bf16-engine-comparison.md)。
 
 第二组 32 条新录音经过实际筛样消费者，原生/定制端到端 4.50/43.66 秒，decode 3.05/26.56 秒。[训练、发布与服务端的 LoRA 精度，以及 KV 读页计时](https://github.com/chaosxingxc-orion/omni/blob/0dc8003aad8b331ece7828f31e897969f9854f89/docs/operations/p-node-bf16-engine-comparison.md)。
+
+单改 KV 读页后，32 条新录音的定制/原生 decode 仍为 25.68/3.14 秒。原生与当前恢复训练端的 43 个同动作中 11 个概率超限；[计时、精度诊断与分母](https://github.com/chaosxingxc-orion/omni/blob/fc9b26544199b0bac0c9fe08d60e86528f50b6a3/docs/operations/p-node-bf16-engine-comparison.md)。
