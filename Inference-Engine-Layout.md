@@ -87,3 +87,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐 token 和整段 logprob 差零。366 个非并列位置 top‑1 差零；另外两个位置只回放所在的完整一批。[训练前向汇总](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-tiles-replay-forward-public.json)。
 
 两个并列位置已由四个 TP rank 独立核清。新基线 step‑3 八卡训练、评估前向：32/32 条，368/368 动作，逐 token 与整段 logprob 最大差 0，top‑1 翻转 0。[最终回执](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-argmax-forward-public.json)。
+
+2,048 行基线上削减无效专家使每条 prefill 1.054→0.953 s，但整批 6.579→6.613 s；首批收尾拖慢，暂不晋级。同轮冷音频原生实测 4.916 s/批。[配对台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-owned-same-round-native.json)。
