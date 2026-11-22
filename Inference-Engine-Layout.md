@@ -97,3 +97,5 @@ step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐
 真实 C8 下已对齐基线从 7.641 降至 6.579 秒/批，较旧版省 13.90%，相对匹配冷音频原生仍慢 19.52%。10% 容差对应 6.055 秒/批，还差 0.524 秒。32 条共 368 个动作的 train/eval 前向概率差均为零。[完整报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
 
 把跨卡通信放入纯 decode 图后，收尾快 0.089 秒，首条完整回复却晚 0.239 秒，整批由 6.579 增至 6.729 秒。此候选未晋级。[实验结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-decode-collective-cold-train.json)。
+
+4,096 调度预算在 32 条真实录音上只省 0.042 秒/批，且 8/279 个共同动作超出训练误差阈值，不采用。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-budget4096-cold-train.json)。
