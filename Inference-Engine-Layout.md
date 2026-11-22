@@ -101,3 +101,5 @@ step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐
 4,096 调度预算在 32 条真实录音上只省 0.042 秒/批，且 8/279 个共同动作超出训练误差阈值，不采用。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-budget4096-cold-train.json)。
 
 只清零 KV 末页比原基线慢 0.198 秒/批。原基线和匹配冷原生在第二批由同一条 20-token 回复收尾，首条到末条相差 1.059 秒。[分批数据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-wide-packed-qkv-paired-tail.json)。
+
+跨层共享 RoPE 与 LoRA mask 实测 6.609 秒/批，沿用已验收的 6.579 秒/批基线。诊断中单步在剩 7 个请求时为 125.12 ms，剩 1 个时仍为 118.53 ms。[按批内剩余请求数分解](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-boundaries-widths.json)。
