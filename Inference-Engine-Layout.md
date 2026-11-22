@@ -35,3 +35,5 @@ A0已经13,078/13,078完成且正式评分封存，不再安排重跑。Reflexio
 P 节点锁定[原生分段图 decode 性能参照](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-native-piecewise-c8-v1.json)。双 TP4、并发 8，64 条筛样与 32 条 RL 新录音；RL decode 3.28 → 2.65 秒、首 token 1.49 → 2.05 秒。相同动作概率 15/44 超过容差，未切换正式 RL。详见[实测报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
 
 同一引擎、同一条录音和相同动作历史，原生 eager/分段图均有 4 个重复键的 raw logprob 跨度超过 0.02；已与 HF 对齐的参考 22 个重复键全部一致。详见[同历史复核](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
+
+已核实同一发布件 384/384 个 LoRA 张量是 BF16。第 2→3 步保持观察到的更新量，单步改为从 BF16 权重起算并写回，LoRA A 中 84.71% 的非零更新会被舍入，B 为 0.28%。保留 FP32 主参数供优化器累积。另取 32 条新 RL 录音，定制 tile512 与原生分段图 decode 为 10.63 / 2.76 秒；精度诊断及其覆盖范围见[报告与复核入口](https://github.com/chaosxingxc-orion/omni/blob/df9fc04a/docs/operations/p-node-bf16-engine-comparison.md)。
