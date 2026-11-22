@@ -31,3 +31,5 @@ A0已经13,078/13,078完成且正式评分封存，不再安排重跑。Reflexio
 第二组 32 条新录音经过实际筛样消费者，原生/定制端到端 4.50/43.66 秒，decode 3.05/26.56 秒。[训练、发布与服务端的 LoRA 精度，以及 KV 读页计时](https://github.com/chaosxingxc-orion/omni/blob/0dc8003aad8b331ece7828f31e897969f9854f89/docs/operations/p-node-bf16-engine-comparison.md)。
 
 单改 KV 读页后，32 条新录音的定制/原生 decode 仍为 25.68/3.14 秒。原生与当前恢复训练端的 43 个同动作中 11 个概率超限；[计时、精度诊断与分母](https://github.com/chaosxingxc-orion/omni/blob/fc9b26544199b0bac0c9fe08d60e86528f50b6a3/docs/operations/p-node-bf16-engine-comparison.md)。
+
+P 节点锁定[原生分段图 decode 性能参照](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-native-piecewise-c8-v1.json)。双 TP4、并发 8，64 条筛样与 32 条 RL 新录音；RL decode 3.28 → 2.65 秒、首 token 1.49 → 2.05 秒。相同动作概率 15/44 超过容差，未切换正式 RL。详见[实测报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
