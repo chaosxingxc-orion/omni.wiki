@@ -105,3 +105,5 @@ step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐
 跨层共享 RoPE 与 LoRA mask 实测 6.609 秒/批，沿用已验收的 6.579 秒/批基线。诊断中单步在剩 7 个请求时为 125.12 ms，剩 1 个时仍为 118.53 ms。[按批内剩余请求数分解](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-boundaries-widths.json)。
 
 交错 KV 取页使四批首条完整回复均提前，但整批延至 6.818 秒；未晋级。[测量](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-kv-interleaved-cold-train.json)。
+
+只在 prefill 交错读 KV 页后，4 个真实八并发批次都更快，均值 6.390 秒，对比已验收版 6.579 秒、匹配冷原生 5.505 秒。仍慢于原生 16.08%，未替换基线。[性能和精度覆盖](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-kv-interleaved-prefill-cold-train.json)。
