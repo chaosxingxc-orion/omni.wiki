@@ -93,3 +93,5 @@ step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐
 已验收版本距冷原生的 1.075 s/批，65% 在第一条完整回复之后。合并纯 decode 的 Q/K/V 投影没缩短单请求 decode（2.664→2.694 s）；整批只一批改善，不晋级。[批次分解](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-wide-packed-qkv-critical-path.json)。
 
 单分块省略重复拼接也未改善整批（6.754 对 6.579 s）；继续在已验收版本的独立诊断实例定位收尾时延。[结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-single-piece-cold-train.json)。
+
+真实 C8 下已对齐基线从 7.641 降至 6.579 秒/批，较旧版省 13.90%，相对匹配冷音频原生仍慢 19.52%。10% 容差对应 6.055 秒/批，还差 0.524 秒。32 条共 368 个动作的 train/eval 前向概率差均为零。[完整报告](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
