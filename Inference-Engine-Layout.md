@@ -99,3 +99,5 @@ step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐
 把跨卡通信放入纯 decode 图后，收尾快 0.089 秒，首条完整回复却晚 0.239 秒，整批由 6.579 增至 6.729 秒。此候选未晋级。[实验结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-decode-collective-cold-train.json)。
 
 4,096 调度预算在 32 条真实录音上只省 0.042 秒/批，且 8/279 个共同动作超出训练误差阈值，不采用。[实测](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-packed-budget4096-cold-train.json)。
+
+只清零 KV 末页比原基线慢 0.198 秒/批。原基线和匹配冷原生在第二批由同一条 20-token 回复收尾，首条到末条相差 1.059 秒。[分批数据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-wide-packed-qkv-paired-tail.json)。
