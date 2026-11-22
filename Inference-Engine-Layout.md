@@ -73,3 +73,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 1,024 行基线在 8 并发下每批 7.641 秒。2,048 行四批均快，平均 6.934 秒，同组原生 4.965 秒。复用实际 FSDP8 train/eval，第 3 步上 326/376 个同历史动作、27 条完整序列概率差零。单内核读取 K/V 则增加到每批 10.821 秒。两项均未晋级。候选自身的全动作精度及独立 top‑1 仍需单独验收。[配对测量和逐项精度](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
 
 2,048 行的定制与原生两端音频缓存命中都是 0/32。单内核 K/V 实验的定制与原生两端分别为 0/32 和 32/32，因此该轮原生时延受热音频影响。已在逐轮汇总加入两端缓存计数。
+
+直接写专家输出缓冲后每批 7.831 秒，两快两慢，未晋级；344/379 个同历史动作、29 条完整序列的训练前向概率差零。[测量数据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-output-buffers-performance-train.json)。
