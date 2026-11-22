@@ -37,3 +37,5 @@ P 节点锁定[原生分段图 decode 性能参照](https://github.com/chaosxing
 同一引擎、同一条录音和相同动作历史，原生 eager/分段图均有 4 个重复键的 raw logprob 跨度超过 0.02；已与 HF 对齐的参考 22 个重复键全部一致。详见[同历史复核](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
 
 已核实同一发布件 384/384 个 LoRA 张量是 BF16。第 2→3 步保持观察到的更新量，单步改为从 BF16 权重起算并写回，LoRA A 中 84.71% 的非零更新会被舍入，B 为 0.28%。保留 FP32 主参数供优化器累积。另取 32 条新 RL 录音，定制 tile512 与原生分段图 decode 为 10.63 / 2.76 秒；精度诊断及其覆盖范围见[报告与复核入口](https://github.com/chaosxingxc-orion/omni/blob/df9fc04a/docs/operations/p-node-bf16-engine-comparison.md)。
+
+两组 32 段新录音、TP4、并发 8：原生 batch-invariant 开/关 decode 3.33/2.89 秒，重复历史概率在本轮稳定，但相对 HF 的 36 个共同动作中 12 个超限；减小 MoE 归约的定制候选与配对原生的 decode 是 11.94/2.60 秒，二者都不替换正式 RL。[逐 token 时延分布和诊断分母](https://github.com/chaosxingxc-orion/omni/blob/1cf04dd6/docs/operations/p-node-bf16-engine-comparison.md)。
