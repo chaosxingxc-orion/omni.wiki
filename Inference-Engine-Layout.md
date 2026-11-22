@@ -81,3 +81,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 在锁定基线上，合并 Q/K/V 投影使每批从 7.641 降至 7.292 秒（−4.57%），同输入冷音频原生为 5.505 秒。候选 318/383 个同历史动作与 FSDP8 train/eval 概率差零；尚无完整精度准入。[配对数据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-packed-prefill-qkv-cold-train.json)。
 
 在完整 1,024 行 tile 图内减少无效专家计算，四批均快，平均 7.212 秒（−5.62%），同输入冷音频原生 5.505 秒。331/376 个共同动作和 27 条完整序列与 FSDP8 两种模式概率同值。[结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-owned-routes-cold-train.json)。
+
+锁定 [p-graph-wide-packed-qkv-c8-v1](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-graph-wide-packed-qkv-c8-v1.json)：2,048 行＋合并 Q/K/V，C8 四批均快，平均 7.641→6.579 秒（−13.90%），decode 3.142→2.664 秒，同输入冷音频原生为 5.505 和 2.335 秒。训练概率目前覆盖 298/368 个动作；全动作独立验收由原控制器接续，正式训练未切换。
