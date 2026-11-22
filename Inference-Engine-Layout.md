@@ -49,3 +49,5 @@ prefill 只计算本卡专家的候选在 50 个共同动作上与 HF 的概率�
 逐步计量对账了 32 条 RL 新录音的全部 344 个后续 token。纯 decode 步中位 113 ms，混合步中位 1,515 ms；混合步贡献 351.31 / 390.46 请求秒。并发输出确实共享同一步，但同一步有其他请求的 prefill 时也会一起等待。详见[逐迭代分解](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
 
 前向内复用逻辑 KV 页地址，32 对新录音并发 8：候选 / 原生 decode 9.69 / 3.10 秒，50 个共同动作与 HF 相同，4 个完整序列同值。此前逐步窗口中，纯 decode 批大小首次出现均超过 1 秒，之后所有 29 步为 105–156 ms；计时中首遇形状仅占平均 0.89 秒/条以内。见[配对计时与分解](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
+
+不同录音持续 8 并发下，定制侧平均有 7.75 条 HTTP 请求在途，抢占为零，70 个生成步有 64 个同时生成多条。混合步占累计相邻 token 等待的 90%；每步调度预算设为 1,024 后，与同组原生的平均 decode 仍为 9.150 / 2.742 秒，HTTP 为 20.261 / 4.742 秒，未锁为基线。[逐步实例及配额对照](https://github.com/chaosxingxc-orion/omni/blob/982fc98e/docs/operations/p-node-bf16-engine-comparison.md)。
