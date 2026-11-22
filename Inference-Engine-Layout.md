@@ -69,3 +69,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 [1,024 行 prefill 性能基线](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-graph-tile1024-c8-v1.json)：同样 32 条真实录音固定 8 并发，512→1,024 行后每批 9.270→7.641 秒，四批均快；同组原生 5.505 秒。性能锁不授权正式 RL。相同 checkpoint 的 FSDP8 train/eval 验收使用自然产生的全部 371 个动作，按原序回放核对独立 top‑1。[逐层台账与训练精度口径](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
 
 该基线已通过第 3 步 checkpoint 的训练前向验收：32 条自然录音、371 个动作，FSDP8 train/eval 与 TP4 的逐动作、整段 logprob 差均为零，top‑1 无翻转。唯一并列位置由隔离实例的全词表实测确认。没有执行 optimizer 更新，正式 RL 未切换。[验收数据](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-graph-tile1024-c8-step3-forward-parity.json)。
+
+1,024 行基线在 8 并发下每批 7.641 秒。2,048 行四批均快，平均 6.934 秒，同组原生 4.965 秒。复用实际 FSDP8 train/eval，第 3 步上 326/376 个同历史动作、27 条完整序列概率差零。单内核读取 K/V 则增加到每批 10.821 秒。两项均未晋级。候选自身的全动作精度及独立 top‑1 仍需单独验收。[配对测量和逐项精度](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
