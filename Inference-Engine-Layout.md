@@ -107,3 +107,5 @@ step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐
 交错 KV 取页使四批首条完整回复均提前，但整批延至 6.818 秒；未晋级。[测量](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-kv-interleaved-cold-train.json)。
 
 只在 prefill 交错读 KV 页后，4 个真实八并发批次都更快，均值 6.390 秒，对比已验收版 6.579 秒、匹配冷原生 5.505 秒。仍慢于原生 16.08%，未替换基线。[性能和精度覆盖](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-kv-interleaved-prefill-cold-train.json)。
+
+两个独立诊断窗口都完成了 32 条真实录音，展开后的 prompt token、并发、prefix 命中和冷音频条件一致。按纯 decode 步中实际剩余的请求数比较，两端各有 52 步。8 条时，原生 43.68 ms（6 步），定制 126.65 ms（5 步）。剩 1 条时，原生 41.44 ms（11 步），定制 117.89 ms（15 步）。各宽度中位数相差 76–84 ms，计时覆盖模型结果等待及条件采样，含打桩和同步开销。已部署单 query 行的隔离候选，检查能否削减每层对齐到 128 行的工作。正式验收仍取无桩整批时间和同 checkpoint 的完整精度。[逐宽度计数与时延](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/native-vs-custom-step-widths.json)。
