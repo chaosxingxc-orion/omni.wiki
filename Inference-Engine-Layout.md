@@ -79,3 +79,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 锁定 1,024 行的独立诊断：97 步中，35 个混合步累计 19.44 秒，单步中位 584 ms；53 个纯 decode 步中位 125 ms，已生成请求漏调 0 次。混合步七个实测层以后半段输出投影、路由和专家计算区间最大。[逐步与逐层台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/locked-tile-boundaries-device.csv)。
 
 在锁定基线上，合并 Q/K/V 投影使每批从 7.641 降至 7.292 秒（−4.57%），同输入冷音频原生为 5.505 秒。候选 318/383 个同历史动作与 FSDP8 train/eval 概率差零；尚无完整精度准入。[配对数据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-packed-prefill-qkv-cold-train.json)。
+
+在完整 1,024 行 tile 图内减少无效专家计算，四批均快，平均 7.212 秒（−5.62%），同输入冷音频原生 5.505 秒。331/376 个共同动作和 27 条完整序列与 FSDP8 两种模式概率同值。[结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-owned-routes-cold-train.json)。
