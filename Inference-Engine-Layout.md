@@ -67,3 +67,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 后半层图回放已在固定 8 并发的同样本对照中验证：稠密取页父版 / 新版 11.625 / 9.032 秒每批，配对下降 22.3%；原生 5.409 秒。302 个共同动作差零，25/32 完整序列一致，有效 30/32 与 27/32。下一轮优化锁定在 [p-dense-tile-graph-c8-v1](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-dense-tile-graph-c8-v1.json)，未切换正式 RL。
 
 [1,024 行 prefill 性能基线](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-graph-tile1024-c8-v1.json)：同样 32 条真实录音固定 8 并发，512→1,024 行后每批 9.270→7.641 秒，四批均快；同组原生 5.505 秒。性能锁不授权正式 RL。相同 checkpoint 的 FSDP8 train/eval 验收使用自然产生的全部 371 个动作，按原序回放核对独立 top‑1。[逐层台账与训练精度口径](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/p-node-bf16-engine-comparison.md)。
+
+该基线已通过第 3 步 checkpoint 的训练前向验收：32 条自然录音、371 个动作，FSDP8 train/eval 与 TP4 的逐动作、整段 logprob 差均为零，top‑1 无翻转。唯一并列位置由隔离实例的全词表实测确认。没有执行 optimizer 更新，正式 RL 未切换。[验收数据](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-graph-tile1024-c8-step3-forward-parity.json)。
