@@ -41,3 +41,5 @@ P 节点锁定[原生分段图 decode 性能参照](https://github.com/chaosxing
 两组 32 段新录音、TP4、并发 8：原生 batch-invariant 开/关 decode 3.33/2.89 秒，重复历史概率在本轮稳定，但相对 HF 的 36 个共同动作中 12 个超限；减小 MoE 归约的定制候选与配对原生的 decode 是 11.94/2.60 秒，二者都不替换正式 RL。[逐 token 时延分布和诊断分母](https://github.com/chaosxingxc-orion/omni/blob/1cf04dd6/docs/operations/p-node-bf16-engine-comparison.md)。
 
 定制分块路径换回原生语言注意力：另外 32 条新录音，候选/原生 decode 6.014/2.817 秒，HTTP 9.988/4.752 秒。候选 338 个相邻 token 间隔中 186 个仍为 0.75–1 秒；39 个共同动作有 11 个概率差超限，不作正式 RL 基线。[配对时延和概率数据](https://github.com/chaosxingxc-orion/omni/blob/ecd19871/docs/operations/p-node-bf16-engine-comparison.md)。
+
+prefill 只计算本卡专家的候选在 50 个共同动作上与 HF 的概率一致，32 段新录音的 decode 为 14.872 秒，同组原生为 2.802 秒；264/344 个后续间隔超过 1 秒。该项不锁定。[实测、分母和下一项注意力对照](https://github.com/chaosxingxc-orion/omni/blob/3c0254f9/docs/operations/p-node-bf16-engine-comparison.md)。
