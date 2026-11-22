@@ -83,3 +83,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 在完整 1,024 行 tile 图内减少无效专家计算，四批均快，平均 7.212 秒（−5.62%），同输入冷音频原生 5.505 秒。331/376 个共同动作和 27 条完整序列与 FSDP8 两种模式概率同值。[结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-owned-routes-cold-train.json)。
 
 锁定 [p-graph-wide-packed-qkv-c8-v1](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/performance-baselines/p-graph-wide-packed-qkv-c8-v1.json)：2,048 行＋合并 Q/K/V，C8 四批均快，平均 7.641→6.579 秒（−13.90%），decode 3.142→2.664 秒，同输入冷音频原生为 5.505 和 2.335 秒。训练概率目前覆盖 298/368 个动作；全动作独立验收由原控制器接续，正式训练未切换。
+
+step‑3 的八卡 train/eval 前向已覆盖全部 32 条、368 个动作，逐 token 和整段 logprob 差零。366 个非并列位置 top‑1 差零；另外两个位置只回放所在的完整一批。[训练前向汇总](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/wide-tiles-replay-forward-public.json)。
