@@ -57,3 +57,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 固定批 4×8 的 92 个真实引擎步已与 4 个 TP rank、363 个输出 token 对账。定制端纯 decode 中位 112 ms，混合 prefill 时 1,447 ms。36 个混合步全部在各批首条完成前发生；已开始输出的请求无漏调，输出上限 128 未触发。[首条关键路径、逐请求与逐步台账](https://github.com/chaosxingxc-orion/omni/blob/613c911a/docs/operations/p-node-bf16-engine-comparison.md)。
 
 每步 token 预算提至 4,096 后，四个不同录音批共有 20 个混合步，累计 46.23 秒，中位 2.401 秒。定制与原生每批 15.790 / 5.363 秒，有效吞吐 0.443 / 1.351 条每秒。5 条 HF 参考的 54 个共同动作及 5 个完整序列同值。[真实样本配对与每步明细](https://github.com/chaosxingxc-orion/omni/blob/62b110e6/docs/operations/p-node-bf16-engine-comparison.md)。
+
+定制 prefill 的七层 NPU 区间中，attention/KV 是最大单项；另有专家归并与跨卡等待。按完整 token 归并、只算本卡 QKV 输出列、原生局部路由三项实测都未改善整批时延。正在验证同一调度步内把各请求的绝对 query/KV 边界合并为一次 TND FIA。[设备计时与候选结果](https://github.com/chaosxingxc-orion/omni/blob/9620b2cf/docs/operations/p-node-bf16-engine-comparison.md)。
