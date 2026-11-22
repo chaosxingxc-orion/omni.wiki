@@ -27,3 +27,5 @@ A0已经13,078/13,078完成且正式评分封存，不再安排重跑。Reflexio
 通用配置入口`configured_engine_merge.py`复用已有deployment配置、卡占用校验、实际进程身份和resident注册流程，单独支持多lane合并；context-only入口限制保持。固定镜像83项测试通过、3项跳过；旧全目录profile测试将partition误作profile的既有失败单独记录。部署0生成、0教师调用、0benchmark；4卡/1新实例，整体2个TP4，样本0/0、秒/条不适用、剩余0，精确启动成本未知。服务健康不证明实验满载或精度收益。
 
 同一 BF16 adapter 在 32 条新录音、并发 8 下，原生与对齐引擎单条平均 decode 为 3.15 与 29.07 秒。单请求首 token 后的独立采集见[时延与逐层算子数据](https://github.com/chaosxingxc-orion/omni/blob/da201e415c2d5e23bab11fc80c704610929b1fe5/docs/operations/p-node-bf16-engine-comparison.md)。
+
+第二组 32 条新录音经过实际筛样消费者，原生/定制端到端 4.50/43.66 秒，decode 3.05/26.56 秒。[训练、发布与服务端的 LoRA 精度，以及 KV 读页计时](https://github.com/chaosxingxc-orion/omni/blob/0dc8003aad8b331ece7828f31e897969f9854f89/docs/operations/p-node-bf16-engine-comparison.md)。
