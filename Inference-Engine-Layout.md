@@ -75,3 +75,5 @@ RL/评测按上游整批交付计时：每批从提交到最后一条响应，�
 2,048 行的定制与原生两端音频缓存命中都是 0/32。单内核 K/V 实验的定制与原生两端分别为 0/32 和 32/32，因此该轮原生时延受热音频影响。已在逐轮汇总加入两端缓存计数。
 
 直接写专家输出缓冲后每批 7.831 秒，两快两慢，未晋级；344/379 个同历史动作、29 条完整序列的训练前向概率差零。[测量数据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/graph-output-buffers-performance-train.json)。
+
+锁定 1,024 行的独立诊断：97 步中，35 个混合步累计 19.44 秒，单步中位 584 ms；53 个纯 decode 步中位 125 ms，已生成请求漏调 0 次。混合步七个实测层以后半段输出投影、路由和专家计算区间最大。[逐步与逐层台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/engine-profile-bf16/locked-tile-boundaries-device.csv)。
