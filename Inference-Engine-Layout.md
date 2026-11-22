@@ -25,3 +25,5 @@ A0已经13,078/13,078完成且正式评分封存，不再安排重跑。Reflexio
 合并前A/B生产者分别退出0/1；240/80次生成响应与对应FIT封存和端点日志均验证，未知请求0。B旧租约在核验原PID消失、生产者身份及请求完整性后保留并清算。旧guard保留，新lane复用原A guard inode；旧lane保持退役标记，后继须使用新lane和新预检绑定。第一TP4的容器、PID及启动时间保持原值。
 
 通用配置入口`configured_engine_merge.py`复用已有deployment配置、卡占用校验、实际进程身份和resident注册流程，单独支持多lane合并；context-only入口限制保持。固定镜像83项测试通过、3项跳过；旧全目录profile测试将partition误作profile的既有失败单独记录。部署0生成、0教师调用、0benchmark；4卡/1新实例，整体2个TP4，样本0/0、秒/条不适用、剩余0，精确启动成本未知。服务健康不证明实验满载或精度收益。
+
+同一 BF16 adapter 在 32 条新录音、并发 8 下，原生与对齐引擎单条平均 decode 为 3.15 与 29.07 秒。单请求首 token 后的独立采集见[时延与逐层算子数据](https://github.com/chaosxingxc-orion/omni/blob/da201e415c2d5e23bab11fc80c704610929b1fe5/docs/operations/p-node-bf16-engine-comparison.md)。
