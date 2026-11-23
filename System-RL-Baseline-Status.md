@@ -1,5 +1,7 @@
 **DEV 特征准备已完成。** 175、69 各用 8 卡、单卡每批最多 128 条，补齐 6,572 条新向量；复用 129 条原回执与 1,989 条同录音向量。派发至双机完成 109.1 秒，至本地封存 198.4 秒。固定镜像验证 8,690/8,690 条特征读取与召回，耗时 106.9 秒；每种来源各抽一条，均生成 1 个 P 和 10 个 S1 请求包。本次验收未调用模型；完整 DEV 推理及正式参数更新仍待执行。[验收台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/dev-feature-consumption.json)
 
+**Clock 4 已正式提交。** 独立观察器从已封闭的八卡 checkpoint 读回全局 loss 0.20355810781084194（正式新增 1/3），累计消费 32/2,949 条录音。本步含 128 条独立采样、1,331 个动作 token；每卡 microbatch 16，全局 128。后续窗口须从更新后的 actor 重新采样。
+
 **P 专项进入第一个正式更新窗口。** 11 月 23 日 23:03，八个 rank 均已接收 32 组、128 条真实轨迹和 1331 个动作 token，并写入 Clock 4 的更新意图。已补齐录音索引，复用了全部 32 组评分。当时新增全局 loss 为 0/3。[首步故障与耗时台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-formal-startup-incident-20261123.md)
 
 P 知识库 v2 的动态 Top‑5 命中 106,018/107,060（99.0267%）。四套 TP4 筛完全部 106,018 条，均有有效 P 结果。正式训练集封存并由固定镜像读回 2,949 条：真实错例 1,290、真实命中 422、合成错例 659、合成命中 578。5,000 是采样上限，缺额来自真实错例 399 条和合成错例 1,652 条。正式续训断点为 Clock 3。 [交接说明](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/README.md)。
