@@ -1,3 +1,5 @@
+**Clock 5 已提交。** 全局 loss 为 0.13397837143478242（分母 128），累计 64/2949 条录音。八卡 checkpoint 已返回控制端，独立观察器已核实连续两次正式 loss。控制器已使用本次提交的新权重启动下一窗采样前的真实音频验证。
+
 Clock 5 已收齐更新后 actor 的 128 条真实采样（32 条录音），首个派发至最后回执约 173 秒。八卡评分前 23 组的平均间隔为 77.1 秒。128 条含 88 个不同的组内评分键；候选可省 129419/402182 个 actor 无梯度评分 token，未测得 NPU 墙钟提速。正式已提交 loss 为 1/3。[完整耗时台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-formal-startup-incident-20261123.md)
 
 **Clock 4 更新后已通过训推验证，Clock 5 已开始采样。** 同一台机器分时运行 TP4 推理和 FSDP8 评分。5 条真实音频、58 个动作 token，训练态和评估态的逐 token 及整段 logprob 最大绝对误差均为 0，top-1 翻转为 0。校验通过后，原控制器通过新实例发送了下一窗的正式 P 请求。这次校验没有增加 optimizer step。
