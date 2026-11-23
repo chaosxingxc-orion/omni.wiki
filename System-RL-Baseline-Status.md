@@ -1,3 +1,5 @@
+Clock 5 已收齐更新后 actor 的 128 条真实采样（32 条录音），首个派发至最后回执约 173 秒。八卡评分前 23 组的平均间隔为 77.1 秒。128 条含 88 个不同的组内评分键；候选可省 129419/402182 个 actor 无梯度评分 token，未测得 NPU 墙钟提速。正式已提交 loss 为 1/3。[完整耗时台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-formal-startup-incident-20261123.md)
+
 **Clock 4 更新后已通过训推验证，Clock 5 已开始采样。** 同一台机器分时运行 TP4 推理和 FSDP8 评分。5 条真实音频、58 个动作 token，训练态和评估态的逐 token 及整段 logprob 最大绝对误差均为 0，top-1 翻转为 0。校验通过后，原控制器通过新实例发送了下一窗的正式 P 请求。这次校验没有增加 optimizer step。
 
 **DEV 特征准备已完成。** 175、69 各用 8 卡、单卡每批最多 128 条，补齐 6,572 条新向量；复用 129 条原回执与 1,989 条同录音向量。派发至双机完成 109.1 秒，至本地封存 198.4 秒。固定镜像验证 8,690/8,690 条特征读取与召回，耗时 106.9 秒；每种来源各抽一条，均生成 1 个 P 和 10 个 S1 请求包。本次验收未调用模型；完整 DEV 推理及正式参数更新仍待执行。[验收台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/dev-feature-consumption.json)
