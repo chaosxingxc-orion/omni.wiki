@@ -216,3 +216,5 @@ On three historical rollout windows, peak client concurrency was 4 and average c
 The continuous rollout now resolves the pinned ranked-reply parser inside its release. A CPU replay of 128 recorded replies matched all original statuses and rankings with the old parser environment variable removed. The latest formal TP4 launch configuration limits the engine to eight scheduled sequences per iteration; the current optimizer window contains 128 requests.
 
 训练效率实验已开始实际采样。实验持有一个推理资源租约，worker 按本机心跳准入，原并发远端探测已移出请求路径。历史三窗的新增分解显示，训练提交到更新回执占 53.9–54.4 分钟，更新回执到新策略发布另占 23.2–23.7 分钟；各自是区间总耗时。训练候选尚未通过连续三个真实更新各 ≤600 秒的验收。
+
+P 节点 rank 128、alpha 256、dropout 0.1 已在原显存不足的 128 条轨迹上完成一次隔离更新。8 卡每卡 microbatch 8，累积两次，最慢卡更新耗时 234.13 秒，最高显存预留 35.69 GiB。同一批数据的 CPU 输入构建从 44.47 秒降到 29.30 秒，输出张量、轨迹和报告一致。正式训练最近一次提交为旧策略第 9 步。新策略的端到端效率仍待连续三步实测。
