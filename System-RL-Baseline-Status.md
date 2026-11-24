@@ -1,3 +1,5 @@
+**Clock 1 的 r128 LoRA 已在两套在线 TP4 上热切成功。** 各 4 个 rank 回读，逐 rank 比较 384 个张量，旧 adapter 卸载、缓存失效均成功。原控制器按新策略完成下一窗 128/128 个真实请求，首派到末回 58.444 秒，未知 0。八卡训练恢复使用已提交的命令级 checkpoint；上述采样时间不等于端到端优化步耗时。连续三步各 ≤600 秒仍未验收。[恢复实现](https://github.com/chaosxingxc-orion/omni/commit/175bdbe)
+
 **P 节点训练包、推理包和控制器现在共享一份实验配置。** 固定训练镜像与推理机组包确认同一摘要；64 条轨迹配置联动测试、拒绝旧权重读取器、环境变化后恢复不漂移均已通过。双 TP4 服务返回初始策略 READY。r128 训练累计一次真实更新，尚未验证新包线上使用 Clock 1 或连续三步达标。[配置及部署入口](https://github.com/chaosxingxc-orion/omni/blob/8cc2d06/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)
 
 **七档计算图通过 Clock 8 训推数值验收。** 128 条请求、1,382 个动作 token 与恢复的训练态分数零差，原始 argmax 无翻转。新图热诊断整批 50.00 秒；真实训练是否连续三步各 ≤600 秒尚待验证。[测量范围与对照条件](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-clock8-seven-graphs.md)
