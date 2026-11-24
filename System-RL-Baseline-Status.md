@@ -222,3 +222,5 @@ P 节点 rank 128、alpha 256、dropout 0.1 已在原显存不足的 128 条轨�
 同一批 32 个输入、128 条真实轨迹的固定镜像 CPU 对照：消费者接管刚解码的私有轨迹；校验音频形状后复用已验证的维度。原部署版本 43.47 秒，新版本 25.93 秒，节省 17.53 秒（40.3%）。张量、轨迹和报告相等，错配 draw 仍被拒绝。此耗时仅覆盖输入构建。
 
 [部署配置与恢复说明](https://github.com/chaosxingxc-orion/omni/blob/a3449de/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)：启动时只读取 profile 声明的环境变量，恢复使用首次解析快照。固定镜像已验证两套部署、类型错误和旧配置兼容；实际分支准备的输入与原封存配置逐字段一致。此项未改变训练批大小或 LoRA 超参。
+
+P 节点新 LoRA 已接入正式采样和常驻训练入口。首次使用可以从已发布权重启动新的 Adam 与 Clock，恢复则读取原 checkpoint。两路常驻 TP4 从实际激活回执核对卡号。真实训练首窗含 32 条录音，每条采样 4 次，两路各返回 64 条，首派到末回应为 70.29 秒。八卡训练进程在同一 guard 下启动，预检和提交合计 9.24 秒。连续三个完整更新的 600 秒目标仍待实测。[部署文档](https://github.com/chaosxingxc-orion/omni/blob/226d7d0/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)
