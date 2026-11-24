@@ -234,3 +234,5 @@ P 节点 rank 128、alpha 256、dropout 0.1 已在原显存不足的 128 条轨�
 P 节点新 LoRA 已接入正式采样和常驻训练入口。首次使用可以从已发布权重启动新的 Adam 与 Clock，恢复则读取原 checkpoint。两路常驻 TP4 从实际激活回执核对卡号。真实训练首窗含 32 条录音，每条采样 4 次，两路各返回 64 条，首派到末回应为 70.29 秒。八卡训练进程在同一 guard 下启动，预检和提交合计 9.24 秒。连续三个完整更新的 600 秒目标仍待实测。[部署文档](https://github.com/chaosxingxc-orion/omni/blob/226d7d0/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)
 
 正式 r128 第一批完成：8 rank、128 条真实轨迹，Clock 1 的 checkpoint 与优化器状态均已提交，总 loss 1.404713。首次冷启动超过 600 秒。首次尝试发布更新时，旧推理包保留了 rank 8 的 checkpoint 元素数检查；在实际容器中，配对版本的读取模块已通过同一 rank 128 checkpoint 的校验。实际热切回执和连续三步时延单独验收。
+
+训练控制器的回包容量预算改为按整包核一次。对同一份 218081280 字节的正式 checkpoint 回包做隔离回放，38 个文件逐个比对均一致；按对象分段盘点时封存用时 78.31 秒，整包预算用时 17.40 秒，完整容量盘点一次用时 0.95 秒。写入时保留文件系统余量与 inode 检查。常驻训练输入在接收与投影回执均确认后回收传输 tar，恢复使用原数据和 checkpoint。上述数字仅衡量 CPU 回放，不代表端到端单步已低于 600 秒。
