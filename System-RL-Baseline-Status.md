@@ -1,3 +1,5 @@
+**P 节点训练包、推理包和控制器现在共享一份实验配置。** 固定训练镜像与推理机组包确认同一摘要；64 条轨迹配置联动测试、拒绝旧权重读取器、环境变化后恢复不漂移均已通过。双 TP4 服务返回初始策略 READY。r128 训练累计一次真实更新，尚未验证新包线上使用 Clock 1 或连续三步达标。[配置及部署入口](https://github.com/chaosxingxc-orion/omni/blob/8cc2d06/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)
+
 **七档计算图通过 Clock 8 训推数值验收。** 128 条请求、1,382 个动作 token 与恢复的训练态分数零差，原始 argmax 无翻转。新图热诊断整批 50.00 秒；真实训练是否连续三步各 ≤600 秒尚待验证。[测量范围与对照条件](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-clock8-seven-graphs.md)
 
 **P 节点正式训练已连续提交三次更新。** 从 Clock 3 恢复后，Clock 4、5、6 的全局 loss 分别为 0.20355810781084194、0.13397837143478242、0.1484938485412215。每步 32 条录音、128 条 actor 轨迹；累计消费 96/2949 条录音。独立观察器核对了三次参数更新、八卡 checkpoint 和样本游标。原控制器已使用 Clock 6 的新权重启动下一窗的真实音频验收，后续训练由原脚本驱动。
