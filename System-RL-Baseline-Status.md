@@ -1,3 +1,7 @@
+**常驻 worker 已完成第 3 个正式更新，loss 0.0322433。** 本步 32 条录音、128 条轨迹，从首派到下批首派为 804.536 秒，训练输入组装和发布占 88.352 秒。原控制器已接续第 4 批。
+
+训练输入候选按录音在各 rank 分工，组内复用静态音频和逐样本召回；服务热切支持按配置并发。32 组真实数据 CPU 回放中，各组还原后的内容摘要全部一致，组内音频字段的紧凑编码从 84.86 MiB 降至 21.21 MiB。两路历史服务各 4 份回执逐文件一致。新版本已经组包，正式运行的端到端提速待测。[实现](https://github.com/chaosxingxc-orion/omni/commit/1edf147)
+
 **Clock 1 的 r128 LoRA 已在两套在线 TP4 上热切成功。** 各 4 个 rank 回读，逐 rank 比较 384 个张量，旧 adapter 卸载、缓存失效均成功。原控制器按新策略完成下一窗 128/128 个真实请求，首派到末回 58.444 秒，未知 0。八卡训练恢复使用已提交的命令级 checkpoint；上述采样时间不等于端到端优化步耗时。连续三步各 ≤600 秒仍未验收。[恢复实现](https://github.com/chaosxingxc-orion/omni/commit/175bdbe)
 
 **P 节点训练包、推理包和控制器现在共享一份实验配置。** 固定训练镜像与推理机组包确认同一摘要；64 条轨迹配置联动测试、拒绝旧权重读取器、环境变化后恢复不漂移均已通过。双 TP4 服务返回初始策略 READY。r128 训练累计一次真实更新，尚未验证新包线上使用 Clock 1 或连续三步达标。[配置及部署入口](https://github.com/chaosxingxc-orion/omni/blob/8cc2d06/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)
