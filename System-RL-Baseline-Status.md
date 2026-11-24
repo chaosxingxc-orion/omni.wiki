@@ -214,3 +214,5 @@ The next training candidate reuses the original restored bundle for publication.
 On three historical rollout windows, peak client concurrency was 4 and average concurrency was 3.06–3.27. There were 25.8–29.3 s per window with no request in flight. The candidate now schedules the full optimizer batch (32 recordings × 4 samples) with a configurable limit of eight outstanding requests per lane. A recorded-request CPU replay covered continuous refill despite a straggler, a partial resumed batch, and refusal to send fresh requests after an unknown intent. No model throughput or end-to-end timing is claimed from this replay.
 
 The continuous rollout now resolves the pinned ranked-reply parser inside its release. A CPU replay of 128 recorded replies matched all original statuses and rankings with the old parser environment variable removed. The latest formal TP4 launch configuration limits the engine to eight scheduled sequences per iteration; the current optimizer window contains 128 requests.
+
+训练效率实验已开始实际采样。实验持有一个推理资源租约，worker 按本机心跳准入，原并发远端探测已移出请求路径。历史三窗的新增分解显示，训练提交到更新回执占 53.9–54.4 分钟，更新回执到新策略发布另占 23.2–23.7 分钟；各自是区间总耗时。训练候选尚未通过连续三个真实更新各 ≤600 秒的验收。
