@@ -204,3 +204,5 @@ P 知识库刷新后，用新召回结果重筛旧训练样本。实际供给发
 
 
 正式控制器常驻训练候选已组装为独立运行包。原正式启动器离线读取最后一次成功提交的实际八卡回执，通过续训配置检查。控制端接收 128 条轨迹对应的历史 loss 与 LoRA，未传输 Adam 分片；本验证不含真实 NPU 训练。旧版三步实测：rollout 159–175 秒、带梯度前后向 233–241 秒、集合通信就绪至轨迹收尾 2642–2691 秒（包含模型构建与恢复）。目标仍为真实三窗每窗 ≤600 秒。
+
+For an archived 32-recording / 128-trajectory window, one CPU process took 50.324 s to rebuild accepted inputs. The new path took 0.687 s to seal these inputs, and eight concurrent readers took 0.826–0.836 s each. Every field matched the old implementation. The original consumer acceptance still took 49.084 s. These measurements cover input preparation only. Three consecutive real optimizer windows under 600 s have not been demonstrated.
