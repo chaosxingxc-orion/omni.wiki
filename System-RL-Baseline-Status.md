@@ -220,3 +220,5 @@ The continuous rollout now resolves the pinned ranked-reply parser inside its re
 P 节点 rank 128、alpha 256、dropout 0.1 已在原显存不足的 128 条轨迹上完成一次隔离更新。8 卡每卡 microbatch 8，累积两次，最慢卡更新耗时 234.13 秒，最高显存预留 35.69 GiB。同一批数据的 CPU 输入构建从 44.47 秒降到 29.30 秒，输出张量、轨迹和报告一致。正式训练最近一次提交为旧策略第 9 步。新策略的端到端效率仍待连续三步实测。
 
 同一批 32 个输入、128 条真实轨迹的固定镜像 CPU 对照：消费者接管刚解码的私有轨迹；校验音频形状后复用已验证的维度。原部署版本 43.47 秒，新版本 25.93 秒，节省 17.53 秒（40.3%）。张量、轨迹和报告相等，错配 draw 仍被拒绝。此耗时仅覆盖输入构建。
+
+[部署配置与恢复说明](https://github.com/chaosxingxc-orion/omni/blob/a3449de/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)：启动时只读取 profile 声明的环境变量，恢复使用首次解析快照。固定镜像已验证两套部署、类型错误和旧配置兼容；实际分支准备的输入与原封存配置逐字段一致。此项未改变训练批大小或 LoRA 超参。
