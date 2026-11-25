@@ -1,3 +1,5 @@
+KB v2 有效 TRAIN 的 P 前 Top‑5 已达 **106,018 / 107,060（99.0267%）**；S1 的 94,533 条为两份名单的交集。详见[实验总账](Experiment-Tracking)。
+
 S1 可用静态录音 106,646 条；按现行 RL 的 P 前召回准入取交集后为 94,533 条。首轮 480 条已准备原始音频和官方标签，当前冻结回复为 0/480。训练候选名单仅在真实回复收齐后封存。[计数与读取验证](https://github.com/chaosxingxc-orion/omni/blob/5c5e69d/docs/operations/partner-handoff/s1-sampled-training.md)
 
 训练目标和 checkpoint 来源现可分别配置。同一 S1 目标用基座 adapter 和真实 step 80 权重完成 CPU 读回，训练与推理包摘要一致。发布扫描按源码清单和 checkpoint 各 rank 文件清单执行。S1 冻结面板的 NPU 采样和实训仍待验收。[配置与发布范围](https://github.com/chaosxingxc-orion/omni/blob/c1efcb8/tools/system_rl/continuous_training/package/rl-ready-window-configuration/DEPLOYMENT-ENV.md)
