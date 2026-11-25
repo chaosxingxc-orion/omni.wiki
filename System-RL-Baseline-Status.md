@@ -250,3 +250,5 @@ P 节点新 LoRA 已接入正式采样和常驻训练入口。首次使用可以
 训练控制器的回包容量预算改为按整包核一次。对同一份 218081280 字节的正式 checkpoint 回包做隔离回放，38 个文件逐个比对均一致；按对象分段盘点时封存用时 78.31 秒，整包预算用时 17.40 秒，完整容量盘点一次用时 0.95 秒。写入时保留文件系统余量与 inode 检查。常驻训练输入在接收与投影回执均确认后回收传输 tar，恢复使用原数据和 checkpoint。上述数字仅衡量 CPU 回放，不代表端到端单步已低于 600 秒。
 
 P 节点已按 128 条录音准备静态页；每个完整策略步处理 32 条录音 × 4 次新采样，8 张训练卡各按 8 条轨迹消费两轮。第 66 步更新至 loss 为 253.124 秒，封组后至整批发布为 26.588 秒。CPU 回放的首轮字段在 1.095 秒就绪，含 dropout 的测试头前向、梯度和 RNG 逐值一致；八卡整模与热步收益待验。控制器已修复第 66 步回传的 SSH 单参数上限；从该 checkpoint 继续消费已封闭的下一批，不重复采样。[工程说明与复现入口](https://github.com/chaosxingxc-orion/omni/blob/ef69cdd/docs/operations/partner-handoff/p-recording-wave-consumption.md)
+
+正式第 68 步已核实：宏批按 128 条录音准备，32 条录音对应 128 条真实轨迹，每卡两轮各 8 条；2,176/2,949 条已消费。生产回包只检查本次 30 个引用，盘点用 0.053 秒；完整步首派到首派 719.680 秒。第 69 批两路各 64 个请求，首派前本路材料准备跨度约 46 秒。首轮提前前向仍为 CPU 验证的可选候选，本轮保持已验收八卡 worker。[分段台账与切换依据](https://github.com/chaosxingxc-orion/omni/blob/7675a9e/docs/operations/partner-handoff/p-recording-wave-consumption.md)
