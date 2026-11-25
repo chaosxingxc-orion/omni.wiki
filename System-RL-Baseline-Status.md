@@ -256,3 +256,5 @@ P 节点已按 128 条录音准备静态页；每个完整策略步处理 32 条
 第 71 批采用已验收的采样写入配置，每路 64 个请求均取得对应响应，未知 0。首份供给到首派 2.980 秒，最近正常窗口为 4.476–4.752 秒；端到端仍需继续观察。配置只复用挂载类型检查，每次空间和 inode 门限仍实时核对。固定镜像同批 384 个文件全部相同。[第 71 批验收及台账](https://github.com/chaosxingxc-orion/omni/blob/b34a8e1/docs/operations/partner-handoff/p-recording-wave-consumption.md)
 
 第 72 步 checkpoint 已提交，第 73 批复用原两路服务、按新策略完成 32 条录音 × 4 次采样，128 个响应与请求匹配。LoRA 改为清单加原始字节传输，原始文件和设备回读均已核验。连续两窗的待发布策略到远端标记为 13.748 → 3.924 秒，checkpoint 返回至首派为 110.336 → 101.952 秒。此为首个真实切换窗。服务端重复计算另有 CPU 对照，本轮保持当前服务。[配置、台账及切换依据](https://github.com/chaosxingxc-orion/omni/blob/6642c87/docs/operations/partner-handoff/p-recording-wave-consumption.md)
+
+S1 首轮选出 480 条不同 TRAIN 录音，每条只处理一个 fold。按来源组件切成 388 条筛选和 92 条独立检查，组件交集为零。历史 1,810 个已知回复中，396 次仅误报、13 次仅漏报、2 次两者兼有。新面板对应的冻结策略回复为 0/480，正式 S1 训练集和 NPU 精度仍待实测。[采样配置、原始回复核对与适用范围](https://github.com/chaosxingxc-orion/omni/blob/8a462f6/docs/operations/partner-handoff/s1-sampled-training.md)
