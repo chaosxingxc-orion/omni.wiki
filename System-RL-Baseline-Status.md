@@ -252,3 +252,5 @@ P 节点新 LoRA 已接入正式采样和常驻训练入口。首次使用可以
 P 节点已按 128 条录音准备静态页；每个完整策略步处理 32 条录音 × 4 次新采样，8 张训练卡各按 8 条轨迹消费两轮。第 66 步更新至 loss 为 253.124 秒，封组后至整批发布为 26.588 秒。CPU 回放的首轮字段在 1.095 秒就绪，含 dropout 的测试头前向、梯度和 RNG 逐值一致；八卡整模与热步收益待验。控制器已修复第 66 步回传的 SSH 单参数上限；从该 checkpoint 继续消费已封闭的下一批，不重复采样。[工程说明与复现入口](https://github.com/chaosxingxc-orion/omni/blob/ef69cdd/docs/operations/partner-handoff/p-recording-wave-consumption.md)
 
 正式第 68 步已核实：宏批按 128 条录音准备，32 条录音对应 128 条真实轨迹，每卡两轮各 8 条；2,176/2,949 条已消费。生产回包只检查本次 30 个引用，盘点用 0.053 秒；完整步首派到首派 719.680 秒。第 69 批两路各 64 个请求，首派前本路材料准备跨度约 46 秒。首轮提前前向仍为 CPU 验证的可选候选，本轮保持已验收八卡 worker。[分段台账与切换依据](https://github.com/chaosxingxc-orion/omni/blob/7675a9e/docs/operations/partner-handoff/p-recording-wave-consumption.md)
+
+第 71 批采用已验收的采样写入配置，每路 64 个请求均取得对应响应，未知 0。首份供给到首派 2.980 秒，最近正常窗口为 4.476–4.752 秒；端到端仍需继续观察。配置只复用挂载类型检查，每次空间和 inode 门限仍实时核对。固定镜像同批 384 个文件全部相同。[第 71 批验收及台账](https://github.com/chaosxingxc-orion/omni/blob/b34a8e1/docs/operations/partner-handoff/p-recording-wave-consumption.md)
