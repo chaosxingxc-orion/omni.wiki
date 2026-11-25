@@ -254,3 +254,5 @@ P 节点已按 128 条录音准备静态页；每个完整策略步处理 32 条
 正式第 68 步已核实：宏批按 128 条录音准备，32 条录音对应 128 条真实轨迹，每卡两轮各 8 条；2,176/2,949 条已消费。生产回包只检查本次 30 个引用，盘点用 0.053 秒；完整步首派到首派 719.680 秒。第 69 批两路各 64 个请求，首派前本路材料准备跨度约 46 秒。首轮提前前向仍为 CPU 验证的可选候选，本轮保持已验收八卡 worker。[分段台账与切换依据](https://github.com/chaosxingxc-orion/omni/blob/7675a9e/docs/operations/partner-handoff/p-recording-wave-consumption.md)
 
 第 71 批采用已验收的采样写入配置，每路 64 个请求均取得对应响应，未知 0。首份供给到首派 2.980 秒，最近正常窗口为 4.476–4.752 秒；端到端仍需继续观察。配置只复用挂载类型检查，每次空间和 inode 门限仍实时核对。固定镜像同批 384 个文件全部相同。[第 71 批验收及台账](https://github.com/chaosxingxc-orion/omni/blob/b34a8e1/docs/operations/partner-handoff/p-recording-wave-consumption.md)
+
+第 72 步 checkpoint 已提交，第 73 批复用原两路服务、按新策略完成 32 条录音 × 4 次采样，128 个响应与请求匹配。LoRA 改为清单加原始字节传输，原始文件和设备回读均已核验。连续两窗的待发布策略到远端标记为 13.748 → 3.924 秒，checkpoint 返回至首派为 110.336 → 101.952 秒。此为首个真实切换窗。服务端重复计算另有 CPU 对照，本轮保持当前服务。[配置、台账及切换依据](https://github.com/chaosxingxc-orion/omni/blob/6642c87/docs/operations/partner-handoff/p-recording-wave-consumption.md)
