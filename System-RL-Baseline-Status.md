@@ -1,3 +1,5 @@
+正式训练控制器现在可按封存的 S1 录音、fold 和实测错误类型读入名单，按窗口供给 rollout；抽样比例、seed 及每层纳入概率保留，P 的历史 80/20 协议不变。固定训练镜像 CPU 回放：10 个不同来源组件的历史录音，1 条独立检查，9 条按原顺序进入三个 3 条窗口；逐条读取了与筛样一致的请求、音频和标注。错学习阶段、错分母、错 seed 和不完整面板均拒绝。入口为 check_s1_controller_window.py；ROSTER.json、SAMPLING.json、NODE-POOL.json 仅由完整筛样结果封存。正式面板仍是 0/480；本次未派发 S1。正式 DATA 回执与成本登记、同动作 NPU 验收及首次优化器更新尚未完成。
+
 KB v2 有效 TRAIN 的 P 前 Top‑5 已达 **106,018 / 107,060（99.0267%）**；S1 的 94,533 条为两份名单的交集。详见[实验总账](Experiment-Tracking)。
 
 S1 可用静态录音 106,646 条；按现行 RL 的 P 前召回准入取交集后为 94,533 条。首轮 480 条已准备原始音频和官方标签，当前冻结回复为 0/480。训练候选名单仅在真实回复收齐后封存。[计数与读取验证](https://github.com/chaosxingxc-orion/omni/blob/5c5e69d/docs/operations/partner-handoff/s1-sampled-training.md)
