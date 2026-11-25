@@ -258,3 +258,5 @@ P 节点已按 128 条录音准备静态页；每个完整策略步处理 32 条
 第 72 步 checkpoint 已提交，第 73 批复用原两路服务、按新策略完成 32 条录音 × 4 次采样，128 个响应与请求匹配。LoRA 改为清单加原始字节传输，原始文件和设备回读均已核验。连续两窗的待发布策略到远端标记为 13.748 → 3.924 秒，checkpoint 返回至首派为 110.336 → 101.952 秒。此为首个真实切换窗。服务端重复计算另有 CPU 对照，本轮保持当前服务。[配置、台账及切换依据](https://github.com/chaosxingxc-orion/omni/blob/6642c87/docs/operations/partner-handoff/p-recording-wave-consumption.md)
 
 S1 首轮选出 480 条不同 TRAIN 录音，每条只处理一个 fold。按来源组件切成 388 条筛选和 92 条独立检查，组件交集为零。历史 1,810 个已知回复中，396 次仅误报、13 次仅漏报、2 次两者兼有。新面板对应的冻结策略回复为 0/480，正式 S1 训练集和 NPU 精度仍待实测。[采样配置、原始回复核对与适用范围](https://github.com/chaosxingxc-orion/omni/blob/8a462f6/docs/operations/partner-handoff/s1-sampled-training.md)
+
+S1 已独立生成冻结基座的 rank-256 LoRA；在正式训练镜像中，原 actor reader 读回 384 个张量，差值为零。480 个音频请求经原处理器计算，输入 P95 为 2,509 token，最长 2,557，现行 S1 输入和上下文上限均容纳。启动器在资源部署前拒绝 S1 使用 P 的学习阶段或训练名册。仍需 S1 真实同动作精度、面板结果、正式名册与 worker 验收。[工程与适用范围](https://github.com/chaosxingxc-orion/omni/blob/75fe148/docs/operations/partner-handoff/s1-sampled-training.md)
