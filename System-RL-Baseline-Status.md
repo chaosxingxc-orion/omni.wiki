@@ -1,3 +1,5 @@
+P 训练仍使用每页 128 条录音的正式基线。微批生产者已回放 3 个真实更新；首轮只读 16 个封闭录音组，整批验收独立运行。固定镜像 CPU 对照通过，尚未替换正式 FSDP8 worker。[调用链、时间分解与验收范围](https://github.com/chaosxingxc-orion/omni/blob/fadf77b83b1a1ee848fe6a6292963dd07379fa32/docs/operations/partner-handoff/p-recording-wave-consumption.md)
+
 **P 节点已切换为每 128 条录音准备一页静态材料。** 第 55 步已在原实验提交，8 卡实际消费 32 条录音的 128 条新轨迹；输入发布耗时由旧三步均值 38.60 秒降到 26.73 秒。[线上时延台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-recording-macros.md)
 
 **原 P 训练已接入按版本复用的派发输入，八卡完成第 7 步更新。** 优化前 checkpoint 返回至下批首派为 244.624、242.984 秒，首次切换后为 100.668 秒；128 个真实请求均已返回。工程版本包括对导出文件的内容摘要核验，后续实验由同一配置入口启用。[时延台账](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/p-checkpoint-dispatch.md)
