@@ -1,5 +1,7 @@
 # 实验总账
 
+2026-11-30｜采样和封包改到同一生产主机。原控制器先准备所有来源，再按真实 boot、run、Clock 和 endpoint 放行，生产端使用本机服务端口和原 guard。固定镜像验证重启复用请求与归档不足拦截，实机隔离 guard 和跨机登记、乱序封包传输均通过。首代 256 条录音输入已读回；正式 READY 与新作业更新仍为 0（验收 0/3），共享归档可用约 8.5%，可用 inode 未知。[配置与验收](https://github.com/chaosxingxc-orion/omni/blob/bd475c41/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)
+
 ## 轨迹包流水线（2026-11-29，设计已发布，尚未运行）
 
 [设计与示例配置](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/producer-consumer.md)：每包独立归档、通知并按序消费；每 N 包提交候选，采用后同步 LoRA。内容、消费契约和校验器版本未变时共用校验回执，槽位和策略来源另作登记。
