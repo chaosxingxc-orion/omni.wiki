@@ -7,3 +7,5 @@
 [系统 RL 是否需要 rollout：统一的单轨迹候选与适用边界](https://github.com/chaosxingxc-orion/omni/blob/b950f82d/docs/decisions/System-RL-Rollout-Choice.md)。这是研究建议，现行 G4 GRPO 未切换。
 
 [后续算法设计：可验证的离线策略改进](https://github.com/chaosxingxc-orion/omni/tree/6805d226/docs/decisions/Harness-Offline-Policy)。包含统一目标、未覆盖回报下界、CPU 反例、可配置示例和 S2 第 19–23 步的只读实测；尚未发布新策略。
+
+[依赖与归因](https://github.com/chaosxingxc-orion/omni/blob/9e71a19e/docs/decisions/Harness-Offline-Policy/dependencies.md)：实际外部供给、路由、D 证据汇合及官方指标如何进入同一设计。
