@@ -19,3 +19,5 @@
 [录音消费模板、局部截断和真实路径 loss](https://github.com/chaosxingxc-orion/omni/blob/5080e92b/docs/decisions/Harness-Offline-Policy/consumption-contract.md)：S1 以实际 fold 和去重类型标签直接建包，不依赖 S2/D；真实系统结果未观测时保留未知。只在剩余证据不可达且终局目标可证明时折叠失败子树；正式评测仍按原 harness 终态。
 
 [分节点计奖、跨节点合并 loss](https://github.com/chaosxingxc-orion/omni/blob/450024d8/docs/decisions/Harness-Offline-Policy/mixed-node-loss.md)：第三阶段以冻结 openJiuwen/TFRL 为环境。每个录音先均衡有效节点，再均衡同节点状态；P 和 S1 不跨任务比较分值。
+
+2026-11-30｜[八卡有限候选 RL 与逐包交接验收](https://github.com/chaosxingxc-orion/omni/blob/2f28c66b101b767937529b624855d3db6bcfdc2d/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)：真实 P 历史包 32 条录音、128 个回包，1 次更新，global loss 0.01349008；384/384 LoRA 张量变化，8/8 rank 正常退出，本地恢复点已提交。加载、更新、保存、退出分别为 182.640 / 240.644 / 50.228 / 11.972 秒，仅此单包。CPU 小模型三步和分代恢复另行验证。正式新轨迹 0/3；共享归档容量和 inode 准入未满足，未开展跨机实际热切及 DEV 收益验收。
