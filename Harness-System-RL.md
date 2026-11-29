@@ -17,3 +17,5 @@
 [训练工程设计](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/producer-consumer.md)和[工程与算法的七轮对抗审查](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/adversarial-review.md)：首包就绪即训，未变的内容按契约复用回执。每 N 包提交候选；只有拟合后的策略通过代末判断才同步。CPU 反例、待做的两代闭环和适用范围见[实验总账](Experiment-Tracking)。
 
 [录音消费模板、局部截断和真实路径 loss](https://github.com/chaosxingxc-orion/omni/blob/5080e92b/docs/decisions/Harness-Offline-Policy/consumption-contract.md)：S1 以实际 fold 和去重类型标签直接建包，不依赖 S2/D；真实系统结果未观测时保留未知。只在剩余证据不可达且终局目标可证明时折叠失败子树；正式评测仍按原 harness 终态。
+
+[分节点计奖、跨节点合并 loss](https://github.com/chaosxingxc-orion/omni/blob/450024d8/docs/decisions/Harness-Offline-Policy/mixed-node-loss.md)：第三阶段以冻结 openJiuwen/TFRL 为环境。每个录音先均衡有效节点，再均衡同节点状态；P 和 S1 不跨任务比较分值。

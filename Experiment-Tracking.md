@@ -109,3 +109,5 @@ P 的固定知识卡只有两张：`general_quirky` 和 `qa_factoid`。两批实
 [研究现状与计划](Research-Status) · [探索队列](TFRL-Exploration-Queue) · [thinking对照完整证据](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/Perception-Thinking-Comparison.md) · [全量终态断点证据](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/a0-poff-terminal-progress.json)
 
 [TRAIN 奖励校准与消费模板](https://github.com/chaosxingxc-orion/omni/blob/5080e92b/docs/decisions/Harness-Offline-Policy/consumption-contract.md)：P/S1/S2 共 1,504 组，6,016 次历史回复，无新增业务采样；CPU 复核及留出估算不是 DEV 收益。S1 目标为 0.25 类型 F₂ + 0.75 类型集合全对。联合路径 CPU 教学例有限差分最大误差 9.1e-12，不代表新基座已实卡闭环。
+
+[分节点计奖、跨节点合并 loss](https://github.com/chaosxingxc-orion/omni/blob/450024d8/docs/decisions/Harness-Offline-Policy/mixed-node-loss.md)：固定镜像、两 CPU rank、原生 verl actor 连续消费三个教学包，与独立按录音计算的梯度最大误差 7.11e−14。不是正式模型的启动验收或业务增益。
