@@ -3,3 +3,5 @@
 [完整设计与六轮反例审查（定版）](https://github.com/chaosxingxc-orion/omni/blob/4a0d76c3/docs/decisions/Harness-System-RL.md)
 
 节点与系统共用 on-policy GRPO；节点在真实供给范围内计本地奖励，系统沿真实 DAG 计算终局回报。P 排名、S1 识别类型、S2 提取值及次数、D 在已有证据内取舍。上游漏供保留在系统分母，未执行的节点没有动作。当前通用 D 评分与完整金标比较，面向真实可达证据的 D 局部分量属于落实项。此条为设计结论，不是新训练作业或系统收益报告。
+
+[系统 RL 是否需要 rollout：统一的单轨迹候选与适用边界](https://github.com/chaosxingxc-orion/omni/blob/b950f82d/docs/decisions/System-RL-Rollout-Choice.md)。这是研究建议，现行 G4 GRPO 未切换。
