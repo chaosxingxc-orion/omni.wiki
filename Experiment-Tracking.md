@@ -8,7 +8,7 @@
 
 S2 正式训练在 6 次成功更新后切换为整窗 rollout（32 个录音 × 槽类型分支，128 条轨迹，一波采样）。同一窗口按旧/新/新/旧对照，初始权重耗时减少 55.0%；第 6 步权重在修复 LoRA B 的算术差异后，由 265–267 秒降至 96.6–96.7 秒，耗时减少 63.54%，相同 token、EOS、行为和训练打分最大差 0。原恢复尝试在第 7 步更新前失败；正式恢复后首个整批在 98.612 秒内生成，八卡同动作最大差 0。第 7 步已提交，loss 0.175731，整步 496.796 秒。累计 224 / 7,350 个分支，第 8 步已使用新权重发起采样。每卡训练 microbatch 16 不变。[八卡对照与精度证据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s2-resident-efficiency.md)。
 
-S2 源头按完整宏批封存并通过 CPU 回读。229 个满批各 32 分支，末批 22；满批补齐输入 token 范围从 18,684–28,084 收窄到 17,592–18,500。当前训练继续使用旧顺序，NPU 实际时延待测。[配置、范围和原始结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s2-source-macro.md)。
+S2 源头按完整宏批封存并通过 CPU 回读。229 个满批各 32 分支，末批 22；满批补齐输入 token 范围从 18,684–28,084 收窄到 17,592–18,500。正式作业已从第 18 步 checkpoint 接续，576 个已消费分支不重放，余下 6,774 个分支使用源头分桶清单。整步时延待测。[配置、范围和原始结果](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s2-source-macro.md)。
 
 ## S1 同一 actor 采样与训练（2026-11-29）
 
