@@ -9,3 +9,5 @@
 [后续算法设计：可验证的离线策略改进](https://github.com/chaosxingxc-orion/omni/tree/6805d226/docs/decisions/Harness-Offline-Policy)。包含统一目标、未覆盖回报下界、CPU 反例、可配置示例和 S2 第 19–23 步的只读实测；尚未发布新策略。
 
 [依赖与归因](https://github.com/chaosxingxc-orion/omni/blob/9e71a19e/docs/decisions/Harness-Offline-Policy/dependencies.md)：实际外部供给、路由、D 证据汇合及官方指标如何进入同一设计。
+
+[分阶段策略改进](https://github.com/chaosxingxc-orion/omni/blob/21d78038/docs/decisions/Harness-Offline-Policy/stagewise.md)：P/S1 并行、S2 接冻结 S1、D 在固定上游上使用系统终局奖励，组合收益按完整系统验收。
