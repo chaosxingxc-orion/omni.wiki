@@ -113,3 +113,5 @@ P 的固定知识卡只有两张：`general_quirky` 和 `qa_factoid`。两批实
 [分节点计奖、跨节点合并 loss](https://github.com/chaosxingxc-orion/omni/blob/450024d8/docs/decisions/Harness-Offline-Policy/mixed-node-loss.md)：固定镜像、两 CPU rank、原生 verl actor 连续消费三个教学包，与独立按录音计算的梯度最大误差 7.11e−14。不是正式模型的启动验收或业务增益。
 
 2026-11-30｜[八卡有限候选 RL 与逐包交接验收](https://github.com/chaosxingxc-orion/omni/blob/2f28c66b101b767937529b624855d3db6bcfdc2d/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)：真实 P 历史包 32 条录音、128 个回包，1 次更新，global loss 0.01349008；384/384 LoRA 张量变化，8/8 rank 正常退出，本地恢复点已提交。加载、更新、保存、退出分别为 182.640 / 240.644 / 50.228 / 11.972 秒，仅此单包。CPU 小模型三步和分代恢复另行验证。正式新轨迹 0/3；共享归档容量和 inode 准入未满足，未开展跨机实际热切及 DEV 收益验收。
+
+2026-11-30｜[有限候选逐包工程复核](https://github.com/chaosxingxc-orion/omni/blob/e227e3e555b110994f3afdacec1b425e29219f40/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)：锁定 P TRAIN 名单前三窗 96 条录音通过输入读回；按每包 32 条录音 × G4 和八卡 micro 8 × 累积 2 在派发前检查容量。预留绑定以 128 个真实历史回包做身份对拍，旧窗口拒绝重新登记。归档写入器在固定镜像通过首次复制、复用、损坏及容量不足反例。三步脚本只认同一新运行连续成功的 optimizer 回执及对应归档包。新跨机运行仍为 0/3；两台计算主机空闲，共享归档可用空间约 8.5%，可用 inode 未知，暂未派发。
