@@ -107,3 +107,5 @@ P 的固定知识卡只有两张：`general_quirky` 和 `qa_factoid`。两批实
 吞吐秒/条与单请求延迟分开。H2已用于开发选择，不能称未见测试；完整TEST13078不参与调优，不因历史采样汇报自动失效。当前冻结全量P-off/S3072与原A0知识；探索候选不得混入完整测试。精度晋升必须有固定小集真实配对、repair/break及后续开发回归。
 
 [研究现状与计划](Research-Status) · [探索队列](TFRL-Exploration-Queue) · [thinking对照完整证据](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/Perception-Thinking-Comparison.md) · [全量终态断点证据](https://github.com/chaosxingxc-orion/omni/blob/main/studies/speech-aware-evidence-acquisition/docs/results/a0-poff-terminal-progress.json)
+
+[TRAIN 奖励校准与消费模板](https://github.com/chaosxingxc-orion/omni/blob/5080e92b/docs/decisions/Harness-Offline-Policy/consumption-contract.md)：P/S1/S2 共 1,504 组，6,016 次历史回复，无新增业务采样；CPU 复核及留出估算不是 DEV 收益。S1 目标为 0.25 类型 F₂ + 0.75 类型集合全对。联合路径 CPU 教学例有限差分最大误差 9.1e-12，不代表新基座已实卡闭环。
