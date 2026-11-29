@@ -6,7 +6,7 @@
 
 2026-11-29｜S2 八卡共卡作业连续完成三步真实优化器更新，global loss 0.357148 / 0.830117 / 0.437222，梯度范数 13.25082 / 10.39952 / 9.92486。累计 96 个分支、384 条轨迹、3,058 个动作；每步八卡回执和可恢复 checkpoint 均通过核对。第 2、3 步分别为 1,018.0 和 683.2 秒，其中采样占 642.0 和 293.6 秒。第四窗已使用第三步更新后的 LoRA 生成真实动作，三步启动验收通过，原作业继续后台训练。[分阶段耗时、并发与优化优先级](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s2-resident-efficiency.md)
 
-S2 正式训练在 6 次成功更新后切换为整窗 rollout（32 个录音 × 槽类型分支，128 条轨迹，一波采样）。同一窗口按旧/新/新/旧对照，初始权重耗时减少 55.0%；第 6 步权重在修复 LoRA B 的算术差异后，由 265–267 秒降至 96.6–96.7 秒，耗时减少 63.54%，相同 token、EOS、行为和训练打分最大差 0。原恢复尝试在第 7 步更新前失败；新作业已通过预检并从原数据游标重新派发。每卡训练 microbatch 16 不变。[八卡对照与精度证据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s2-resident-efficiency.md)。
+S2 正式训练在 6 次成功更新后切换为整窗 rollout（32 个录音 × 槽类型分支，128 条轨迹，一波采样）。同一窗口按旧/新/新/旧对照，初始权重耗时减少 55.0%；第 6 步权重在修复 LoRA B 的算术差异后，由 265–267 秒降至 96.6–96.7 秒，耗时减少 63.54%，相同 token、EOS、行为和训练打分最大差 0。原恢复尝试在第 7 步更新前失败；正式恢复后首个整批在 98.612 秒内生成，八卡同动作最大差 0。第 7 步已提交，loss 0.175731，整步 496.796 秒。累计 224 / 7,350 个分支，第 8 步已使用新权重发起采样。每卡训练 microbatch 16 不变。[八卡对照与精度证据](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s2-resident-efficiency.md)。
 
 ## S1 同一 actor 采样与训练（2026-11-29）
 
