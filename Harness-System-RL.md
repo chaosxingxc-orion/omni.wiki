@@ -5,3 +5,5 @@
 节点与系统共用 on-policy GRPO；节点在真实供给范围内计本地奖励，系统沿真实 DAG 计算终局回报。P 排名、S1 识别类型、S2 提取值及次数、D 在已有证据内取舍。上游漏供保留在系统分母，未执行的节点没有动作。当前通用 D 评分与完整金标比较，面向真实可达证据的 D 局部分量属于落实项。此条为设计结论，不是新训练作业或系统收益报告。
 
 [系统 RL 是否需要 rollout：统一的单轨迹候选与适用边界](https://github.com/chaosxingxc-orion/omni/blob/b950f82d/docs/decisions/System-RL-Rollout-Choice.md)。这是研究建议，现行 G4 GRPO 未切换。
+
+[后续算法设计：可验证的离线策略改进](https://github.com/chaosxingxc-orion/omni/tree/6805d226/docs/decisions/Harness-Offline-Policy)。包含统一目标、未覆盖回报下界、CPU 反例、可配置示例和 S2 第 19–23 步的只读实测；尚未发布新策略。
