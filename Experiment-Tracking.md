@@ -2,7 +2,9 @@
 
 ## 轨迹包流水线（2026-11-29，设计已发布，尚未运行）
 
-[设计与示例配置](https://github.com/chaosxingxc-orion/omni/blob/05135db5/docs/decisions/Harness-Offline-Policy/producer-consumer.md)：每个包独立归档、通知并按序消费，消费 N 包才同步 LoRA。内容、消费契约和校验器版本未变时，训练进程、各 rank 和微批共用同一校验回执；槽位和策略来源按次登记。
+[设计与示例配置](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/producer-consumer.md)：每包独立归档、通知并按序消费；每 N 包提交候选，采用后同步 LoRA。内容、消费契约和校验器版本未变时共用校验回执，槽位和策略来源另作登记。
+
+[七轮审查与复现程序](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/adversarial-review.md)。CPU 有限队列中，四包、两个预取位，24 种到达顺序在未留缺口位置时有 16 种停滞，预留后为 0。独立并行决策反例中理想联合成功率 0.881，最佳乘积策略拟合仍为 0.5。S2 历史五窗 140/160 组同分；没有用新算法拟合 LoRA 或测得 DEV 增益。
 
 待验两项：① 扣住末包和代末通知，记录前序包归档就绪到首个 microbatch 的时延；② 重投同一包并重启消费者，检查命中可信回执后额外全包扫描为 0、为校验额外读取的载荷为 0 字节。此处记录验收目标；尚无新链路实测吞吐。
 

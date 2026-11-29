@@ -14,4 +14,4 @@
 
 [局部最优、可达上界与批量离线训练](https://github.com/chaosxingxc-orion/omni/blob/aec4e9f9/docs/decisions/Harness-Offline-Policy/global-and-batch.md)：分解成立条件、覆盖缺口与按录音构造分支包的要求。
 
-[训练工程设计：逐批封存、按序消费、每 N 包同步 LoRA](https://github.com/chaosxingxc-orion/omni/blob/05135db5/docs/decisions/Harness-Offline-Policy/producer-consumer.md)。首包归档就可开始训练；写入时完成内容校验，归档时随复制核对摘要，消费者按内容摘要、消费契约和校验器版本复用回执。故障演练与运行状态记录在[实验总账](Experiment-Tracking)。
+[训练工程设计](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/producer-consumer.md)和[工程与算法的七轮对抗审查](https://github.com/chaosxingxc-orion/omni/blob/00624837/docs/decisions/Harness-Offline-Policy/adversarial-review.md)：首包就绪即训，未变的内容按契约复用回执。每 N 包提交候选；只有拟合后的策略通过代末判断才同步。CPU 反例、待做的两代闭环和适用范围见[实验总账](Experiment-Tracking)。
