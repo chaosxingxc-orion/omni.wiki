@@ -6,6 +6,8 @@
 
 两次完整常驻窗口为 879.88 和 887.21 秒，采样至进入消费者分别为 325.23 和 322.45 秒；其中没有单算子计时。每卡同时处理 1 条录音、4 个分支，全机并发 8 条录音 / 32 条分支，32 条录音分四轮。每窗 44 次增量前向，实际有效行 1,320 / 1,408 和 1,312 / 1,408；其中同一录音同一 token 历史的唯一有效行是 499 和 388。多录音批处理与相同历史共享计算需单独通过同动作精度和整窗计时后再切换。[工程实现](https://github.com/chaosxingxc-orion/omni/commit/abedabcfa8b19727ae42ac076299fbeb041b64c3)
 
+[S1 训练时延拆解与优化方案](https://github.com/chaosxingxc-orion/omni/blob/main/docs/operations/partner-handoff/s1-resident-performance-plan.md)：第 2–4 步训练输入接收到 loss 为 412–448 秒，采样至消费者入口 322–325 秒；完整 checkpoint 提交约 50 秒，下一窗用内存权重。每 5 个成功步保存一次是待验证方案，预计稳态每步最多省约 40 秒。
+
 ## System RL 实验台账（2026-11-25，北京时间）
 
 | 实验 | 完成量及结果 | 证据与判定 |
