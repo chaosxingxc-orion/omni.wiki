@@ -11,3 +11,5 @@
 [依赖与归因](https://github.com/chaosxingxc-orion/omni/blob/9e71a19e/docs/decisions/Harness-Offline-Policy/dependencies.md)：实际外部供给、路由、D 证据汇合及官方指标如何进入同一设计。
 
 [分阶段策略改进](https://github.com/chaosxingxc-orion/omni/blob/21d78038/docs/decisions/Harness-Offline-Policy/stagewise.md)：P/S1 并行、S2 接冻结 S1、D 在固定上游上使用系统终局奖励，组合收益按完整系统验收。
+
+[局部最优、可达上界与批量离线训练](https://github.com/chaosxingxc-orion/omni/blob/aec4e9f9/docs/decisions/Harness-Offline-Policy/global-and-batch.md)：分解成立条件、覆盖缺口与按录音构造分支包的要求。
