@@ -1,11 +1,11 @@
-# 工程复现
+# 工程复现与扩展
 
-从 [Omni 主仓](https://github.com/chaosxingxc-orion/omni) 根目录运行 CPU 接入演练：
+从 [Omni 主仓](https://github.com/chaosxingxc-orion/omni) 根目录运行：
 
 ```bash
 python3 scripts/experiments/onboarding_drill.py
 ```
 
-正式实验绑定源码、数据、图、权重、镜像与评分器。部署信息经逻辑宏解析，状态和缓存落本地持久盘。统一工程负责生产、消费、归档、恢复和适配器采用。直接 PG 实卡复现需使用项目的对应封版和实际资产。
+公开仓的演练检查配置、控制流、互斥和恢复观察。归一化 P 回包可通过[离线全量评分](https://github.com/chaosxingxc-orion/omni/blob/main/docs/engineering/Reproduction.md#离线复核全量-p-评测)核对名单并重算指标。直接 PG 实卡复现绑定项目的固定封版、只读输入、镜像、模型、训练和评分策略。以模板配置新节点、新站点和数据，复用原入口。
 
-[完整复现与扩展指南](https://github.com/chaosxingxc-orion/omni/blob/main/docs/engineering/Reproduction.md) · [资产锁](https://github.com/chaosxingxc-orion/omni/blob/main/docs/datasets.lock.json)。
+[完整工程指南](https://github.com/chaosxingxc-orion/omni/blob/main/docs/engineering/Reproduction.md) · [资产锁](https://github.com/chaosxingxc-orion/omni/blob/main/docs/datasets.lock.json)

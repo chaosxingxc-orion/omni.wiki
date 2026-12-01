@@ -1,5 +1,7 @@
-# 系统基线
+# 系统与推理基线
 
-统一业务基座为 Qwen3-Omni-30B-A3B-Instruct、thinking OFF。正式三臂使用同一个 Instruct 基座、官方录音和评分器，分别测基模直出、冻结系统和 system RL LoRA。以完整 DEV 选模后冻结，最终使用完整 TEST。历史 Thinking 结果有独立证据和适用范围。
+现行 P/S1/S2/D 统一使用 **Qwen3-Omni-30B-A3B-Instruct，thinking OFF**。推理工程继承 **`tp4-batched-decode-v2`** 的源码、镜像、精度、权重和缓存设置。新版本从明确的差量出发，验收固定动作概率、缓存以及同负载吞吐。
 
-当前推理工程版本为 `tp4-batched-decode-v2`。后续候选按同负载的显式差量验收。 [当前性能锁](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/decode-baselines/CURRENT.json) · [验收结论](Experiment-Tracking)。
+直接策略梯度使用配置选择 P、S1、S2、D 和 system 的作用域。实际运行身份、恢复点、采用门和各实例回执在同一链路核对。
+
+[性能锁](https://github.com/chaosxingxc-orion/omni/blob/main/tools/system_rl/instruct_activation/decode-baselines/CURRENT.json) · [工程验收](https://github.com/chaosxingxc-orion/omni/blob/main/docs/system-rl-baseline-status.md) · [工程复现](Reproduction)

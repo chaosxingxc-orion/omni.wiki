@@ -1,13 +1,14 @@
 # Omni 研究 Wiki
 
-Omni 研究从原始语音获取证据、完成语义判决，并用可验证反馈优化整条系统。以 openJiuwen 组织意图排序、槽位类型识别、槽值抽取和终局决策，在统一的 Qwen3-Omni Instruct 基座上区分系统组织、知识优化和参数学习的贡献。
+Omni 用真实语音和可核验证据完成意图与槽位判决，并在同一工作流上研究冻结知识策略和参数学习。现行系统由 openJiuwen 编排，使用 Qwen3-Omni-30B-A3B-Instruct、thinking OFF。
 
-| 想了解什么 | 阅读入口 |
+| 阅读入口 | 内容 |
 | --- | --- |
-| 研究问题、方法和最终成果 | [研究总结](Research-Status) |
-| 绝对动作概率、残余质量和系统路径奖励 | [策略梯度与工作流](Harness-System-RL) |
-| 完整 TEST 的已验收结论和适用范围 | [实验结论](Experiment-Tracking) |
-| 模型谱系、训练作用域与性能锁 | [系统基线](System-RL-Baseline) |
-| 从 CPU 演练到固定镜像和跨机恢复 | [工程复现](Reproduction) |
+| [研究总结](Research-Status) | 研究问题、创新与工程方案 |
+| [策略梯度与工作流](Harness-System-RL) | 合法动作、剩余概率、真实路径奖励 |
+| [知识供给与完整评测](Knowledge-and-Evaluation) | 来源约束、节点职责和官方评测 |
+| [最终实验结论](Experiment-Tracking) | 已验指标、策略采用及覆盖范围 |
+| [系统与推理基线](System-RL-Baseline) | 固定模型和推理性能锁 |
+| [工程复现与扩展](Reproduction) | CPU 演练、离线评分、实卡工程入口 |
 
-可复用实现、配置与正式正文维护在 [Omni 主仓](https://github.com/chaosxingxc-orion/omni)。
+[项目主仓](https://github.com/chaosxingxc-orion/omni) · [历史资料](Historical-Archive)
