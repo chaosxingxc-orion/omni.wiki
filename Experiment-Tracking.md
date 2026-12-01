@@ -1,5 +1,9 @@
 # 实验总账
 
+2026-12-01｜openJiuwen DAG 完成有界实卡验收。两套 TP4 封闭 8 条真实 TRAIN 录音、32 个 episode、487 个已知回包，本窗口新增未决为零。固定镜像的八卡直接 policy gradient 完成 P/S1/S2 混编连续 3 次更新，启动到三个 loss 为 371、566、718 秒。D 单训和系统联合各有一条具备训练信号的录音，各完成一次八卡更新。三个验证范围均已独立归档完整恢复点。
+
+D 在输入超过两万 token 时遇到显存不足。统一消费者按配置的每卡 token 预算调整微批和波次，保留完整训练包的一次更新。原归档入口沿登记的接续链找到此次恢复点。下一项验收为独立业务配对和正式多代部署，LoRA 加载回执为 0/3。
+
 2026-11-30｜[生产者固定镜像封版验收](https://github.com/chaosxingxc-orion/omni/blob/8f134c74/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)：在生产机核对 1,298 个已登记文件及实际模块路径，修复 CPU 封包误探测 NPU 驱动；用真实 Omni 模型目录初始化 tokenizer、音频处理器和位置编码入口。无业务推理、无正式 READY，正式连续更新 0/3。共享归档可用 8.50%，距 10% 约差 0.98 TiB（未计作业预算），可用 inode 未知。
 
 2026-11-30｜采样和封包改到同一生产主机。原控制器先准备所有来源，再按真实 boot、run、Clock 和 endpoint 放行，生产端使用本机服务端口和原 guard。固定镜像验证重启复用请求与归档不足拦截，实机隔离 guard 和跨机登记、乱序封包传输均通过。首代 256 条录音输入已读回；正式 READY 与新作业更新仍为 0（验收 0/3），共享归档可用约 8.5%，可用 inode 未知。[配置与验收](https://github.com/chaosxingxc-orion/omni/blob/bd475c41/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)
