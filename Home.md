@@ -1,10 +1,13 @@
-# Omni 实验追踪
+# Omni 研究 Wiki
 
-本目录保存可审阅、可版本追踪的 Wiki 页面源文件，与 [GitHub Wiki](https://github.com/chaosxingxc-orion/omni/wiki) 同步。代码和工程文档合入主仓 main；实验结果、运行进展及失败记录同时发布到独立 Wiki。
+Omni 研究从原始语音获取证据、完成语义判决，并用可验证反馈优化整条系统。以 openJiuwen 组织意图排序、槽位类型识别、槽值抽取和终局决策，在统一的 Qwen3-Omni Instruct 基座上区分系统组织、知识优化和参数学习的贡献。
 
-- [实验总账](https://github.com/chaosxingxc-orion/omni/wiki/Experiment-Tracking)
-- [研究现状、实验结果与 NPU 调度](https://github.com/chaosxingxc-orion/omni/wiki/Research-Status)
+| 想了解什么 | 阅读入口 |
+| --- | --- |
+| 研究问题、方法和最终成果 | [研究总结](Research-Status) |
+| 绝对动作概率、残余质量和系统路径奖励 | [策略梯度与工作流](Harness-System-RL) |
+| 完整 TEST 的已验收结论和适用范围 | [实验结论](Experiment-Tracking) |
+| 模型谱系、训练作用域与性能锁 | [系统基线](System-RL-Baseline) |
+| 从 CPU 演练到固定镜像和跨机恢复 | [工程复现](Reproduction) |
 
-记录完整实验结果、阶段进度、失败原因和工程验证，明确区分它们；不发布原始语音、逐样本推理文本、内部路径和凭据。所有时间默认 UTC。
-
-- [System RL 基线与验收状态](https://github.com/chaosxingxc-orion/omni/wiki/System-RL-Baseline)
+可复用实现、配置与正式正文维护在 [Omni 主仓](https://github.com/chaosxingxc-orion/omni)。

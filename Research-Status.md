@@ -1,15 +1,9 @@
-# 当前研究状态
+# Omni 研究总结
 
-更新：2026-11-07 22:42（北京时间）。详细进度、成本和限制见[当前任务与下一计划](TFRL-Current-Status-and-Next-Plan)，方法及冻结规则见[逐节点阶段方案](Sequential-Node-Optimization)。
+研究目标是提升原始语音到结构化业务答案的质量，分别测量工作流和强化学习的增益。openJiuwen 将真实检索和意图排序 P、槽位类型判断 S1、槽值抽取 S2 及终局决策 D 组织成可追溯的图。当前四个节点共享 Qwen3-Omni-30B-A3B-Instruct，关闭 thinking。
 
-当前只优化P：多轮验证收益并冻结P配置及真实输出后优化S；冻结P/S后优化D，最后组合系统。同阶段并行多个算法候选，不并行调优三个节点。默认P OFF/S ON/D ON。
+- 节点按真实供给和原生输出契约做决策，训练有独立节点效用，最终以完整语音理解任务验收。
+- 有限候选策略梯度使用实际 token 概率，并为未枚举动作集中保留概率质量。系统目标按真实路由重建条件输入。
+- TFRL 在冻结模型下优化知识供给；LoRA 更新主模型适配器。共用配置、训练、归档与恢复链路。
 
-原Fold A1080的P独立复核为1079有效、977候选集合召回（90.4630%），不是top1意图准确率。新P-only运行尚未派发；执行封存仍在完成；GEPA3/Reflexion c1/c2真实父配置编译已验收。GEPA6、Reflexion消费4/构建5、ACE消费3个候选已收到，均尚无新NPU收益结论。
-
-历史A至22:41:30完成1020/1080；B失败181条已结算；C失败122条已完成原生unknown退休，正在按用户方案迁移181稳定镜像；归档已验证，175精确镜像加载完成、服务后继部署中，业务故障尚未验收修复。12卡授权资源不等于持续满载。既有全链后继HOLD；优先派发原父P控制，不等待所有算法准备完毕。
-
-历史系统参照：completeON的Intent84.0741%、SLU70.9703%、合法1077/1080；紧凑P为SLU71.5145%、合法1080/1080，尚未证明稳定提升；P→Solver同Fold A的SLU73.3139%保留参考。这些不能作为P独立奖励。
-
-没有新增用户决策。TEST/LoRA后置，CPU三条Codex子进程异步推进；[任务图](TFRL-Execution-DAG)与[实验队列](TFRL-Exploration-Queue)原位维护。
-
-P知识供给CPU结果：[供给候选审查](P-Retrieval-Supply-Review)。12/16张卡有真实覆盖增量，tau0.1完全无变化不派NPU；供给提升不等于P模型精度提升。
+[研究正文](https://github.com/chaosxingxc-orion/omni/blob/main/docs/research/Research-Summary.md) · [最终结论](Experiment-Tracking) · [工程复现](Reproduction)。
