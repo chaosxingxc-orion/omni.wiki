@@ -127,3 +127,5 @@ P 的固定知识卡只有两张：`general_quirky` 和 `qa_factoid`。两批实
 2026-11-30｜[生产主机输入与只读传输复核](https://github.com/chaosxingxc-orion/omni/blob/c9eddf11c87528e65ff4d687e1b8ccfd96c64830/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/engineering-acceptance.md)：8 个 P TRAIN 窗、256 条录音、1,291 个文件已实际搬入生产机本地盘，通过固定镜像逐文件摘要读回。生产机到独立客户端的实机 SSH 测试通过乱序、重复回执复用、坏包及远程失败拒绝；仅本地 CPU 测试。共享归档仍未准入，未开展新采样或正式训练，启动验收 0/3。
 
 2026-11-30｜[三类包的运行口径](https://github.com/chaosxingxc-orion/omni/blob/0e6dec78533bb8107aba6f1b65a8c145c3ee0274/delivery/system-rl-transition-v1/jev-system-rl/offline-policy-design/finite-run.md)：轨迹包供消费者训练；恢复归档包含完整训练状态和游标；推理同步包只含两个 PEFT 文件和轻量清单。CPU 验证原归档入口在提交中断时保留队列、接续后仅清理 checkpoint 覆盖的包；二进制原入口通过三成员传输、跨多个 step 以及错父版本和坏内容拒绝测试。共享归档字节门槛改为 100 GB 加待写预算，当前字节已满足；挂载不提供可用 inode 数，正式实卡热切和新的连续三步仍未验收（0/3）。
+
+2026-12-01｜独立 system 锚臂完成 7/7 条官方 TRAIN 验收录音、110 个实际回包；4/7 有效答案，意图和联合正确均为 0/7。固定镜像用只读证据重评分，未新增模型请求。评分端从统一配置绑定本地可写标签索引。候选侧未跑，结果只用于工程验收，正式 LoRA 生效仍为 0/3。
