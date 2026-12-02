@@ -8,6 +8,8 @@
 | 强化后的 P 完成 **13,078/13,078** | step 93，P@1 **80.85%**、P@3 **90.07%**。未过覆盖保护项，维持原策略。 |
 | 直接 PG 完成实卡更新与归档 | 八卡 P/S1/S2 混编连续三次，D 和 system 各一次有界更新。固定运行镜像另通过跨机锚评分、单次更新和恢复点核验。 |
 
+| 固定镜像更新态 LoRA 训推对齐 | FSDP8 / TP4，r256，7 条真实 P 录音、86 个固定动作，冷暖缓存下最大 logprob 差 **0**（门槛 1e-8），top‑1 无翻转。并发上限 8。 [工程验收](https://github.com/chaosxingxc-orion/omni/blob/main/docs/engineering/Updated-LoRA-Parity.md) |
+
 强化后的 S1 尚无全量分数。Instruct 三臂、正式多代采用及 system RL 的业务收益仍待验收。
 
 [证据、分母和适用范围](https://github.com/chaosxingxc-orion/omni/blob/main/docs/research/Research-Summary.md#最终结论)
