@@ -5,6 +5,7 @@ Omni 用真实语音和可核验证据完成意图与槽位判决，并在同一
 | 阅读入口 | 内容 |
 | --- | --- |
 | [研究总结](Research-Status) | 研究问题、创新与工程方案 |
+| [Training-Free RL 算法与贡献](Training-Free-RL) | 组内反馈、经验更新、策略晋级及实测贡献 |
 | [策略梯度与工作流](Harness-System-RL) | 合法动作、剩余概率、真实路径奖励 |
 | [知识供给与完整评测](Knowledge-and-Evaluation) | 来源约束、节点职责和官方评测 |
 | [SLURP：Instruct 直推与 Omni System](SLURP-Instruct-vs-Omni-System) | 同一批完整 TEST 的质量对照和整帧误差分析 |

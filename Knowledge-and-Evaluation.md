@@ -6,4 +6,4 @@ P 在实际收到的供给中排序。S1 从原始音频判断类型；S2 在实
 
 完整 DEV 用于选模。策略冻结后评估同人口的完整 TEST 13,078 条。正式三臂固定为 Instruct 直出、同基座冻结工作流、工作流加 system RL LoRA。S1 的训练后节点成绩绑定实际 adapter，按录音报告覆盖。未决录音保留在官方分母。
 
-[节点接口和评分](https://github.com/chaosxingxc-orion/omni/blob/main/docs/research/Research-Summary.md#节点接口) · [正式评测口径](https://github.com/chaosxingxc-orion/omni/blob/main/docs/research/Research-Summary.md#正式评测口径) · [最终实验结论](Experiment-Tracking)
+[Training-Free RL 算法与贡献](Training-Free-RL) · [节点接口和评分](https://github.com/chaosxingxc-orion/omni/blob/main/docs/research/Research-Summary.md#节点接口) · [正式评测口径](https://github.com/chaosxingxc-orion/omni/blob/main/docs/research/Research-Summary.md#正式评测口径) · [最终实验结论](Experiment-Tracking)

@@ -1,6 +1,7 @@
 [首页](Home)
 
 - [研究总结](Research-Status)
+- [Training-Free RL 算法与贡献](Training-Free-RL)
 - [策略梯度与工作流](Harness-System-RL)
 - [知识供给与完整评测](Knowledge-and-Evaluation)
 - [最终实验结论](Experiment-Tracking)
