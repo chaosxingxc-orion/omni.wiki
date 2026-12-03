@@ -1,6 +1,7 @@
 [首页](Home)
 
-- [研究总结](Research-Status)
+- [语音理解研究进展](Research-Status)
+- [强化学习与多模态对齐技术方案](Speech-Alignment-Technical-Report)
 - [Training-Free RL 算法与贡献](Training-Free-RL)
 - [策略梯度与工作流](Harness-System-RL)
 - [知识供给与完整评测](Knowledge-and-Evaluation)
